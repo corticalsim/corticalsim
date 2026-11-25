@@ -96,23 +96,23 @@ void DLList<T, I>::removeAll()
 }
 
 template <class T, int I>
-inline T* DLList<T, I>::linkElement(T* newElement)
+inline T* DLList<T, I>::linkElement(T* new_element)
 // Inserts a new element into the linked list.
 // Insertion takes place at the back of the list for memory-traversal speed considerations.
 {
     numElements++;
-    newElement->previousElement = lastElement;
-    newElement->nextElement = NULL;
+    new_element->previousElement = lastElement;
+    new_element->nextElement = NULL;
     if (lastElement != NULL)
     {
-        lastElement->nextElement = newElement;
+        lastElement->nextElement = new_element;
     }
     else // if list was empty
     {
-        firstElement = newElement;
+        firstElement = new_element;
     }
-    lastElement = newElement;
-    return newElement;
+    lastElement = new_element;
+    return new_element;
 }
 
 template <class T, int I>
@@ -183,25 +183,25 @@ inline T* DLList<T, I>::create(Q par1, R par2, S par3)
 
 template <class T, int I>
 // This functions transfers 'element' from 'oldList' to this list.
-inline void DLList<T, I>::import(DLList<T, I>& oldList, T* element)
+inline void DLList<T, I>::import(DLList<T, I>& old_list, T* element)
 {
-    oldList.unlinkElement(element);
+    old_list.unlinkElement(element);
     linkElement(element);
 }
 
 template <class T, int I>
-inline void DLList<T, I>::importSet(DLList<T, I>& oldList, T* firstElement, T* lastElement)
+inline void DLList<T, I>::importSet(DLList<T, I>& old_list, T* first_element, T* last_element)
 // This functions transfers a number of elements from 'oldList' to this list.
 // WARNING: not efficient at all!
 {
-    T* current = firstElement;
+    T* current = first_element;
     T* temp;
     while (current != NULL)
     {
         temp = current;
         current = current->next();
-        import(oldList, temp);
-        if (temp == lastElement)
+        import(old_list, temp);
+        if (temp == last_element)
         {
             break;
         }
