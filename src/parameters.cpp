@@ -351,10 +351,20 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
             load_param(recognized, par_file, id, "movieEnabled", movie_enabled);
             load_param(recognized, par_file, id, "movieFrameInterval", movie_frame_interval);
             load_param(recognized, par_file, id, "geometryScaleFactor", geometry_scale_factor);
-            load_param_enum_text<NucleationType>(
-            recognized, par_file, id, "nucleationType", nucleation_type, nucleation_type_text, NucleationType::COUNT_LAST);
-            load_param_enum_text<InteractionType>(
-            recognized, par_file, id, "interactionType", interaction_type, interaction_type_text, InteractionType::COUNT_LAST);
+            load_param_enum_text<NucleationType>(recognized,
+                                                 par_file,
+                                                 id,
+                                                 "nucleationType",
+                                                 nucleation_type,
+                                                 nucleation_type_text,
+                                                 NucleationType::COUNT_LAST);
+            load_param_enum_text<InteractionType>(recognized,
+                                                  par_file,
+                                                  id,
+                                                  "interactionType",
+                                                  interaction_type,
+                                                  interaction_type_text,
+                                                  InteractionType::COUNT_LAST);
             load_param_enum_text<BundleType>(
             recognized, par_file, id, "bundleType", bundle_type, bundle_type_text, BundleType::COUNT_LAST);
             load_param(recognized, par_file, id, "showOutput", show_output);
@@ -611,7 +621,8 @@ bool Parameters::calc_theory_parameters(void)
             break;
 
         default:
-            cerr << "no function to calculate z0, c0, x0 etc. (interactionType = " << static_cast<int>(interaction_type) << ")\n";
+            cerr << "no function to calculate z0, c0, x0 etc. (interactionType = " << static_cast<int>(interaction_type)
+                 << ")\n";
             return false;
     }
 
