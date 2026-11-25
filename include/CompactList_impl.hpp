@@ -24,7 +24,7 @@ class CompactList
     };
 
     using MemPool = crts::SingletonPool<T>;
-    T* InsertElement(T* newElement);
+    T* InsertElement(T* new_element);
     void remove(T*);
     void removeAll();
 
@@ -114,12 +114,12 @@ inline T* CompactList<T, I>::create(Q par1, R par2, S par3)
 }
 
 template <class T, int I>
-inline T* CompactList<T, I>::InsertElement(T* newElement)
+inline T* CompactList<T, I>::InsertElement(T* new_element)
 // private function!
 {
-    newElement->index = elements.size();
+    new_element->index = elements.size();
     elements.push_back(newElement);
-    return newElement;
+    return new_element;
 }
 
 template <class T, int I>
