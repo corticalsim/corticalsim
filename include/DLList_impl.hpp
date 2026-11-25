@@ -35,14 +35,14 @@ class DLList
 {
   private:
 
-    int numElements;
+    int num_elements;
     // This class keeps a pointer to both the first and the last element.
     // This is not strictly necessary (first is enough), but this has the advantage
     // that elements can be inserted in the back and iterated over from the front of
     // the set. In the absence of deletions, this leads to a traversal of the elements
     // in the order of creation - and hopefully in the order of memory allocation.
-    T* firstElement;
-    T* lastElement;
+    T* first_element;
+    T* last_element;
 
     using MemPool = crts::SingletonPool<T>;
 
@@ -52,16 +52,16 @@ class DLList
   public:
 
     DLList():
-        numElements{ 0 },
-        firstElement{ nullptr },
-        lastElement{ nullptr } {};
+        num_elements{ 0 },
+        first_element{ nullptr },
+        last_element{ nullptr } {};
     ~DLList();
 
-    int size() { return numElements; }
+    int size() { return num_elements; }
 
-    T* first() { return firstElement; }
+    T* first() { return first_element; }
 
-    T* last() { return lastElement; }
+    T* last() { return last_element; }
 
     T* next(T* el) { return el->nextElement; }
 
@@ -89,9 +89,9 @@ DLList<T, I>::~DLList()
 template <class T, int I>
 void DLList<T, I>::remove_all()
 {
-    while (firstElement != NULL)
+    while (first_element != NULL)
     {
-        remove(firstElement);
+        remove(first_element);
     }
 }
 
@@ -100,18 +100,18 @@ inline T* DLList<T, I>::link_element(T* new_element)
 // Inserts a new element into the linked list.
 // Insertion takes place at the back of the list for memory-traversal speed considerations.
 {
-    numElements++;
-    new_element->previousElement = lastElement;
+    num_elements++;
+    new_element->previousElement = last_element;
     new_element->nextElement = NULL;
-    if (lastElement != NULL)
+    if (last_element != NULL)
     {
-        lastElement->nextElement = new_element;
+        last_element->nextElement = new_element;
     }
     else // if list was empty
     {
-        firstElement = new_element;
+        first_element = new_element;
     }
-    lastElement = new_element;
+    last_element = new_element;
     return new_element;
 }
 
@@ -119,14 +119,14 @@ template <class T, int I>
 inline void DLList<T, I>::unlink_element(T* element)
 // Removes an element from the linked list.
 {
-    numElements--;
-    if (element == firstElement)
+    num_elements--;
+    if (element == first_element)
     {
-        firstElement = element->nextElement;
+        first_element = element->nextElement;
     }
-    if (element == lastElement)
+    if (element == last_element)
     {
-        lastElement = element->previousElement;
+        last_element = element->previousElement;
     }
     if (element->nextElement != NULL)
     {
@@ -219,8 +219,8 @@ class DLBaseItem
 
   private:
 
-    T* nextElement;
-    T* previousElement;
+    T* next_element;
+    T* previous_element;
 
   protected:
 
@@ -229,9 +229,9 @@ class DLBaseItem
 
   public:
 
-    T* next() { return nextElement; }
+    T* next() { return next_element; }
 
-    T* previous() { return previousElement; }
+    T* previous() { return previous_element; }
 };
 
 #endif // INCLUDE_DLLIST_IMPL_HPP
