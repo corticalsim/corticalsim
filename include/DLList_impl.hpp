@@ -46,8 +46,8 @@ class DLList
 
     using MemPool = crts::SingletonPool<T>;
 
-    void unlinkElement(T*);
-    T* linkElement(T*);
+    void unlink_element(T*);
+    T* link_element(T*);
 
   public:
 
@@ -75,19 +75,19 @@ class DLList
     template <class Q, class R, class S>
     T* create(Q, R, S);
     void remove(T*);
-    void removeAll();
+    void remove_all();
     void import(DLList<T, AllocatorGranularity>&, T*);
-    void importSet(DLList<T, AllocatorGranularity>&, T*, T*);
+    void import_set(DLList<T, AllocatorGranularity>&, T*, T*);
 };
 
 template <class T, int I>
 DLList<T, I>::~DLList()
 {
-    removeAll();
+    remove_all();
 }
 
 template <class T, int I>
-void DLList<T, I>::removeAll()
+void DLList<T, I>::remove_all()
 {
     while (firstElement != NULL)
     {
@@ -96,7 +96,7 @@ void DLList<T, I>::removeAll()
 }
 
 template <class T, int I>
-inline T* DLList<T, I>::linkElement(T* new_element)
+inline T* DLList<T, I>::link_element(T* new_element)
 // Inserts a new element into the linked list.
 // Insertion takes place at the back of the list for memory-traversal speed considerations.
 {
@@ -116,7 +116,7 @@ inline T* DLList<T, I>::linkElement(T* new_element)
 }
 
 template <class T, int I>
-inline void DLList<T, I>::unlinkElement(T* element)
+inline void DLList<T, I>::unlink_element(T* element)
 // Removes an element from the linked list.
 {
     numElements--;
@@ -143,7 +143,7 @@ template <class T, int I>
 inline void DLList<T, I>::remove(T* element)
 // Removes a single element. No checking is performed on the pointer.
 {
-    unlinkElement(element);
+    unlink_element(element);
     element->~T();
     // MemPool::free(element);
 }
@@ -153,44 +153,44 @@ inline void DLList<T, I>::remove(T* element)
 template <class T, int I>
 inline T* DLList<T, I>::create()
 {
-    T* newElement = new (MemPool::malloc()) T();
-    return linkElement(newElement);
+    T* new_element = new (MemPool::malloc()) T();
+    return link_element(new_element);
 }
 
 template <class T, int I>
 template <class Q>
 inline T* DLList<T, I>::create(Q par1)
 {
-    T* newElement = new (MemPool::malloc()) T(par1);
-    return linkElement(newElement);
+    T* new_element = new (MemPool::malloc()) T(par1);
+    return link_element(new_element);
 }
 
 template <class T, int I>
 template <class Q, class R>
 inline T* DLList<T, I>::create(Q par1, R par2)
 {
-    T* newElement = new (MemPool::malloc()) T(par1, par2);
-    return linkElement(newElement);
+    T* new_element = new (MemPool::malloc()) T(par1, par2);
+    return link_element(new_element);
 }
 
 template <class T, int I>
 template <class Q, class R, class S>
 inline T* DLList<T, I>::create(Q par1, R par2, S par3)
 {
-    T* newElement = new (MemPool::malloc()) T(par1, par2, par3);
-    return linkElement(newElement);
+    T* new_element = new (MemPool::malloc()) T(par1, par2, par3);
+    return link_element(new_element);
 }
 
 template <class T, int I>
 // This functions transfers 'element' from 'oldList' to this list.
 inline void DLList<T, I>::import(DLList<T, I>& old_list, T* element)
 {
-    old_list.unlinkElement(element);
-    linkElement(element);
+    old_list.unlink_element(element);
+    link_element(element);
 }
 
 template <class T, int I>
-inline void DLList<T, I>::importSet(DLList<T, I>& old_list, T* first_element, T* last_element)
+inline void DLList<T, I>::import_set(DLList<T, I>& old_list, T* first_element, T* last_element)
 // This functions transfers a number of elements from 'oldList' to this list.
 // WARNING: not efficient at all!
 {
