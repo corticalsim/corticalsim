@@ -80,7 +80,7 @@ typedef list<MTTip*>::iterator TrjMTTipTag;
 typedef list<MTTip*>::iterator RegionMTTipTag;
 
 // new data type definition
-enum class Direction : int
+enum class Direction : std::int32_t
 {
     FORWARD = 1,
     BACKWARD = -1
@@ -88,7 +88,7 @@ enum class Direction : int
 
 extern string direction_type_text[];
 
-enum class DeterministicEventType : int
+enum class DeterministicEventType : std::int32_t
 {
     NONE,
     WALL,
@@ -98,7 +98,7 @@ enum class DeterministicEventType : int
     DISAPPEAR
 };
 
-enum class GlobalEventType : int
+enum class GlobalEventType : std::int32_t
 {
     MEASURE = 1,
     SNAPSHOT,
@@ -108,7 +108,7 @@ enum class GlobalEventType : int
     SIGNAL_PPB
 };
 
-enum class StochasticEventType : int
+enum class StochasticEventType : std::int32_t
 {
     CATASTROPHE = 1,
     RESCUE,
@@ -117,14 +117,14 @@ enum class StochasticEventType : int
     NUCLEATION
 };
 
-enum class CollisionType : int
+enum class CollisionType : std::int32_t
 {
     ZIPPER = 1,
     CROSSOVER,
     INDUCED_CATASTROPHE
 };
 
-enum class NucleationType : int
+enum class NucleationType : std::int32_t
 {
     ISOTROPIC,
     COUNT_LAST
@@ -132,7 +132,7 @@ enum class NucleationType : int
 
 extern string nucleation_type_text[];
 
-enum class InteractionType : int
+enum class InteractionType : std::int32_t
 {
     ZIP_FIRST,
     CAT_FIRST,
@@ -141,7 +141,7 @@ enum class InteractionType : int
 
 extern string interaction_type_text[];
 
-enum class BundleType : int
+enum class BundleType : std::int32_t
 {
     SIMPLE,
     STICKY,
@@ -153,13 +153,13 @@ enum class BundleType : int
 
 extern string bundle_type_text[];
 
-enum class TipType : int
+enum class TipType : std::int32_t
 {
     MINUS,
     PLUS
 };
 
-enum class MTType : int
+enum class MTType : std::int32_t
 {
     GROWING,
     SHRINKING
