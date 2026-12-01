@@ -28,7 +28,7 @@ double DeterministicQueue::first_event_time()
     double diff = (system->*timeDistanceConversionFunction)(
                   (system->*distanceTimeConversionFunction)(event.eventTimeDist - currentBase))
                   - (event.eventTimeDist - currentBase);
-    if (abs(diff) > 10 * ZERO_CUTOFF)
+    if (std::abs(diff) > 10 * ZERO_CUTOFF)
     {
         cerr << "Inversion problem! difference=" << diff << "\n";
     }
@@ -108,7 +108,7 @@ EventDescriptor::EventDescriptor(Microtubule* m, DeterministicQueue* q, double v
     // after creation, register the object as a valid event descriptor
     index = q->system->register_event_descriptor(this);
 
-    if (abs(velocity) > ZERO_CUTOFF)
+    if (std::abs(velocity) > ZERO_CUTOFF)
     {
         distance_scale_factor = 1.0 / velocity;
     }
@@ -142,7 +142,7 @@ void EventDescriptor::reinitialize(DeterministicQueue* q, double velocity)
 {
     // re-initialize the event descriptor
     queue = q;
-    if (abs(velocity) < 1. / ZERO_CUTOFF)
+    if (std::abs(velocity) < 1. / ZERO_CUTOFF)
     {
         distance_scale_factor = 1.0 / velocity;
     }

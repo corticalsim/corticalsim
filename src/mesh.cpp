@@ -1073,7 +1073,7 @@ void rigid_body_properties(std::vector<Vertices*>& gvertex,
     Eigen::Vector3d radii;
     for (size_t i = 0; i < 3; ++i)
     {
-        radii(i, 0) = 1.0 / sqrt(fabs(e_val[i]));
+        radii(i, 0) = 1.0 / std::sqrt(std::fabs(e_val[i]));
     }
 
     // sort principle axis
@@ -1147,7 +1147,7 @@ void edge_descriptors(std::vector<Vertices*>& gvertex,
         z = gvertex[e_list[i]->nodes[0]]->z - gvertex[e_list[i]->nodes[1]]->z;
 
         // length of an edge
-        e_list[i]->length = sqrt(x * x + y * y + z * z);
+        e_list[i]->length = std::sqrt(x * x + y * y + z * z);
 
         eno = e_list[i]->shared_element[0];
         neno = e_list[i]->shared_element[1];
@@ -1166,7 +1166,7 @@ void edge_descriptors(std::vector<Vertices*>& gvertex,
         signal = element_3d[eno]->given_normal.dot(e);
 
         double acos_corr = element_3d[eno]->given_normal.dot(element_3d[neno]->given_normal);
-        edge_angle = acos(std::min(std::max(acos_corr, -1.0), 1.0));
+        edge_angle = std::acos(std::min(std::max(acos_corr, -1.0), 1.0));
 
         // assign edge bending angle
         element_3d[eno]->side[e_list[i]->shared_edge[0]].edg_bend_angle = edge_angle;
@@ -1248,7 +1248,7 @@ void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& ele
         Eigen::Vector3d nz(0.0, 0.0, 0.0);
 
         // assign quarternion rotation angle to this triangle region
-        regions[eno]->rot_angle = acos(cos_angle);
+        regions[eno]->rot_angle = std::acos(cos_angle);
 
         // the 3d-triangle required a rotation (triangle normal is non-parallel to z-axis)
         if ((cross_magnitude > 0) || (cos_angle < 0))
@@ -1258,7 +1258,7 @@ void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& ele
             {
                 // nomalize quarternion rotation axis
                 cross /= cross_magnitude;
-                cross *= sin(regions[eno]->rot_angle / 2);
+                cross *= std::sin(regions[eno]->rot_angle / 2);
             }
 
             // triangle normal is anti-parallel to z-axis
@@ -1268,7 +1268,7 @@ void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& ele
             }
 
             // get the quarternion of this triangle region
-            regions[eno]->q.w() = cos(regions[eno]->rot_angle / 2);
+            regions[eno]->q.w() = std::cos(regions[eno]->rot_angle / 2);
             regions[eno]->q.x() = cross(0, 0);
             regions[eno]->q.y() = cross(1, 0);
             regions[eno]->q.z() = cross(2, 0);
@@ -1421,7 +1421,7 @@ void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& ele
 
             Eigen::MatrixXd g = a1.inverse();
 
-            if (fabs(a1.determinant() * a2.determinant()) <= 0.0)
+            if (std::fabs(a1.determinant() * a2.determinant()) <= 0.0)
             {
                 std::cout << "Affine matrix with Determinant = 0.0, is detected !!! emergency exit" << std::endl;
                 exit(-1);
@@ -1659,7 +1659,7 @@ double area_polygon_3d(std::vector<Vertices>& v, Eigen::Vector3d n)
     }
 
     // scale to get area before projection
-    an = sqrt(ax * ax + ay * ay + az * az);
+    an = std::sqrt(ax * ax + ay * ay + az * az);
     switch (coord)
     {
         case 1:
@@ -1672,7 +1672,7 @@ double area_polygon_3d(std::vector<Vertices>& v, Eigen::Vector3d n)
             area *= (an / (2 * n(2, 0)));
     }
 
-    return fabs(area);
+    return std::fabs(area);
 }
 
 double intersecting_polygon(std::vector<Vertices>& polygon,

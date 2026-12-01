@@ -526,7 +526,7 @@ bool Parameters::calc_theory_parameters(void)
             // fzippering is enabled
             if (zippering_enabled)
             {
-                z0_calc = (4. / PI) * (1. - cos(ma_rad)) * zip_fraction;
+                z0_calc = (4. / PI) * (1. - std::cos(ma_rad)) * zip_fraction;
             }
 
             // zippering is disabled
@@ -545,21 +545,21 @@ bool Parameters::calc_theory_parameters(void)
                     if (magic_angle > cat_start_angle)
                     {
                         c0_calc = (4.0 / PI) * 2.0 * induced_catastrophe_fraction
-                                  * (1. - sin(ma_rad) + (ma_rad - cs_rad) * cos(ma_rad)) / (PI - 2. * cs_rad);
+                                  * (1. - std::sin(ma_rad) + (ma_rad - cs_rad) * std::cos(ma_rad)) / (PI - 2. * cs_rad);
                     }
 
                     // magic angle <= catastrophe start angle
                     else
                     {
                         c0_calc
-                        = (4.0 / PI) * 2.0 * induced_catastrophe_fraction * (1.0 - sin(cs_rad)) / (PI - 2.0 * cs_rad);
+                        = (4.0 / PI) * 2.0 * induced_catastrophe_fraction * (1.0 - std::sin(cs_rad)) / (PI - 2.0 * cs_rad);
                     }
                 }
 
                 // proportional catastrophe is disabled
                 else
                 {
-                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(std::max(ma_rad, cs_rad));
+                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * std::cos(std::max(ma_rad, cs_rad));
                 }
             }
 
@@ -584,20 +584,20 @@ bool Parameters::calc_theory_parameters(void)
                 {
                     double temp = std::max(0., cs_rad);
                     c0_calc = (4.0 / PI) * 2.0 * induced_catastrophe_fraction
-                              * (1.0 - sin(temp) + (temp - cs_rad) * cos(temp)) / (PI - 2.0 * cs_rad);
+                              * (1.0 - std::sin(temp) + (temp - cs_rad) * std::cos(temp)) / (PI - 2.0 * cs_rad);
                 }
 
                 // proportional catastrophe is disabled
                 else
                 {
-                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(std::max(cs_rad, 0.));
+                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * std::cos(std::max(cs_rad, 0.));
                 }
             }
 
             // zippering is enabled
             if (zippering_enabled)
             {
-                z0_calc = (4.0 / PI) * (1.0 - cos(ma_rad));
+                z0_calc = (4.0 / PI) * (1.0 - std::cos(ma_rad));
 
                 // catastrophe is enabled and  (magic angle > catastrophe start angle)
                 if (catastrophes_enabled && (cs_rad < ma_rad))
@@ -607,15 +607,15 @@ bool Parameters::calc_theory_parameters(void)
                     {
                         double left_boundary = std::max(0., cs_rad);
                         z0_calc -= (4.0 / PI) * 2.0 * induced_catastrophe_fraction
-                                   * ((left_boundary - cs_rad) * cos(left_boundary) - (ma_rad - cs_rad) * cos(ma_rad)
-                                      - sin(left_boundary) + sin(ma_rad))
+                                   * ((left_boundary - cs_rad) * std::cos(left_boundary) - (ma_rad - cs_rad) * std::cos(ma_rad)
+                                      - std::sin(left_boundary) + std::sin(ma_rad))
                                    / (PI - 2.0 * cs_rad);
                     }
 
                     // proportional catastrophe is disabled
                     else
                     {
-                        z0_calc -= (4.0 / PI) * induced_catastrophe_fraction * (cos(cs_rad) - cos(ma_rad));
+                        z0_calc -= (4.0 / PI) * induced_catastrophe_fraction * (std::cos(cs_rad) - std::cos(ma_rad));
                     }
                 }
             }
@@ -638,7 +638,7 @@ bool Parameters::calc_theory_parameters(void)
 
     // theoretial value of G
     double l0
-    = pow((2.0 * (-v_min + v_tm) * (v_plus - v_tm) * (v_plus - v_tm)) / (k_nuc * v_plus * (-v_min + v_plus)), 1. / 3.);
+    = std::pow((2.0 * (-v_min + v_tm) * (v_plus - v_tm) * (v_plus - v_tm)) / (k_nuc * v_plus * (-v_min + v_plus)), 1. / 3.);
     double lavg_inv = k_res / (-v_min + v_tm) - k_cat / (v_plus - v_tm);
     double g_0 = l0 * lavg_inv;
 
