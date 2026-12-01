@@ -446,7 +446,7 @@ void Microtubule::translate_position_m_t2_segment(double& cut_pos, Segment*& cut
         }
         else
         {
-            cerr << "ERROR: position beyond the end of the microtubule.\n";
+            std::cerr << "ERROR: position beyond the end of the microtubule.\n";
             exit(-1);
         }
     }
@@ -862,7 +862,7 @@ bool Microtubule::integrity_check()
     {
         // MT should contain at least one segment
         valid = false;
-        cerr << "Microtubule contains no segments.\n";
+        std::cerr << "Microtubule contains no segments.\n";
     }
 
     else if (segments.size() != 1)
@@ -870,7 +870,7 @@ bool Microtubule::integrity_check()
         if (segments.size() == 0)
         {
             // MT should contain at least one segment
-            cerr << "microtubule without segments!\n";
+            std::cerr << "microtubule without segments!\n";
             exit(-1);
         }
 
@@ -878,7 +878,7 @@ bool Microtubule::integrity_check()
         if (seg == nullptr)
         {
             // pointer to segment list can not be null
-            cerr << "null pointer received\n";
+            std::cerr << "null pointer received\n";
             exit(-1);
         }
 
@@ -889,25 +889,25 @@ bool Microtubule::integrity_check()
             {
                 // next-start-iterator should match with the end-second-mirror-iterator
                 valid = false;
-                cerr << "reciprocity violated\n";
+                std::cerr << "reciprocity violated\n";
             }
 
             if (abs(seg->end - seg->end_itr->first) > ZERO_CUTOFF)
             {
                 // segment end location does not coincide with the first intersection site
                 valid = false;
-                cerr << "Location of segment end does not coincide with intersection position\n";
+                std::cerr << "Location of segment end does not coincide with intersection position\n";
             }
 
-            max_deviation = max(max_deviation, abs(seg->end - seg->end_itr->first));
+            max_deviation = std::max(max_deviation, abs(seg->end - seg->end_itr->first));
 
             if (abs(seg->next()->start - seg->next()->start_itr->first) > ZERO_CUTOFF)
             {
                 // (next) segment end location does not coincide with the first intersection site
                 valid = false;
-                cerr << "Location of segment end does not coincide with intersection position\n";
+                std::cerr << "Location of segment end does not coincide with intersection position\n";
             }
-            max_deviation = max(max_deviation, abs(seg->next()->start - seg->next()->start_itr->first));
+            max_deviation = std::max(max_deviation, abs(seg->next()->start - seg->next()->start_itr->first));
         }
 
         // segment at the end of a trajectory
@@ -920,9 +920,9 @@ bool Microtubule::integrity_check()
                 {
                     // segment end location does not coincide with the first intersection site
                     valid = false;
-                    cerr << "Segment end location does not coincide with end of trajectory\n";
+                    std::cerr << "Segment end location does not coincide with end of trajectory\n";
                 }
-                max_deviation = max(max_deviation, abs(seg->end - seg->trajectory->length));
+                max_deviation = std::max(max_deviation, abs(seg->end - seg->trajectory->length));
             }
 
             // positions should match with wall begin location
@@ -932,9 +932,9 @@ bool Microtubule::integrity_check()
                 {
                     // segment end location does not coincide with the first intersection site
                     valid = false;
-                    cerr << "Segment end location does not coincide with end of trajectory\n";
+                    std::cerr << "Segment end location does not coincide with end of trajectory\n";
                 }
-                max_deviation = max(max_deviation, abs(seg->end - 0));
+                max_deviation = std::max(max_deviation, abs(seg->end - 0));
             }
 
             if (seg->next()->start_itr == seg->next()->trajectory->wall_end())
@@ -942,22 +942,22 @@ bool Microtubule::integrity_check()
                 if (abs(seg->next()->start - seg->next()->trajectory->length) > ZERO_CUTOFF)
                 {
                     valid = false;
-                    cerr << "Segment start location does not coincide with end of trajectory\n";
-                    cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
-                         << ", diff=" << abs(seg->next()->start - seg->next()->trajectory->length) << "\n";
+                    std::cerr << "Segment start location does not coincide with end of trajectory\n";
+                    std::cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
+                              << ", diff=" << abs(seg->next()->start - seg->next()->trajectory->length) << "\n";
                 }
-                max_deviation = max(max_deviation, abs(seg->next()->start - seg->next()->trajectory->length));
+                max_deviation = std::max(max_deviation, abs(seg->next()->start - seg->next()->trajectory->length));
             }
             else
             {
                 if (abs(seg->next()->start - 0) > ZERO_CUTOFF)
                 {
                     valid = false;
-                    cerr << "Segment start location does not coincide with start of trajectory\n";
-                    cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
-                         << ", diff=" << abs(seg->next()->start) << "\n";
+                    std::cerr << "Segment start location does not coincide with start of trajectory\n";
+                    std::cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
+                              << ", diff=" << abs(seg->next()->start) << "\n";
                 }
-                max_deviation = max(max_deviation, abs(seg->next()->start - 0));
+                max_deviation = std::max(max_deviation, abs(seg->next()->start - 0));
             }
         }
         seg = seg->next();
@@ -965,7 +965,7 @@ bool Microtubule::integrity_check()
 
     if (!valid)
     {
-        cout << "Broken segment connections\n";
+        std::cout << "Broken segment connections\n";
     }
 
     // check begin and end points
@@ -1012,7 +1012,7 @@ bool Microtubule::integrity_check()
 
     if (!valid)
     {
-        cerr << "ERROR: Problem with ordering of plus ends and next collisions.\n";
+        std::cerr << "ERROR: Problem with ordering of plus ends and next collisions.\n";
     }
 
     // minus end velocity can be zero in the absence of treadmilling, that case skip this check to avoid numerical
@@ -1054,7 +1054,7 @@ bool Microtubule::integrity_check()
 
     if (!valid)
     {
-        cerr << "ERROR: Problem with ordering of minus ends and next collisions.\n";
+        std::cerr << "ERROR: Problem with ordering of minus ends and next collisions.\n";
     }
 
     // check validity of intersections by running them to the end of the trajectory
@@ -1071,9 +1071,8 @@ bool Microtubule::integrity_check()
         if (is != seg->trajectory->wall_end())
         {
             valid = false;
-            cerr << "Error: segment start iterator does not belong to correct trajectory\n";
-            cerr << "Number of segments in MT: " << segments.size() << "\n";
-            ;
+            std::cerr << "Error: segment start iterator does not belong to correct trajectory\n";
+            std::cerr << "Number of segments in MT: " << segments.size() << "\n";
         }
         is = seg->end_itr;
         count = 0;
@@ -1085,9 +1084,8 @@ bool Microtubule::integrity_check()
         if (is != seg->trajectory->wall_end())
         {
             valid = false;
-            cerr << "Error: segment end iterator does not belong to correct trajectory\n";
-            cerr << "Number of segments in MT: " << segments.size() << "\n";
-            ;
+            std::cerr << "Error: segment end iterator does not belong to correct trajectory\n";
+            std::cerr << "Number of segments in MT: " << segments.size() << "\n";
         }
         seg = seg->next();
     }
@@ -1145,7 +1143,7 @@ bool Microtubule::integrity_check()
         {
             if (seg->end - seg->start < -ZERO_CUTOFF)
             {
-                cerr << "false directionality in positions. diff=" << seg->end - seg->start << "\n";
+                std::cerr << "false directionality in positions. diff=" << seg->end - seg->start << "\n";
                 valid = false;
             }
             is = seg->start_itr;
@@ -1157,7 +1155,7 @@ bool Microtubule::integrity_check()
             }
             if (is != seg->end_itr)
             {
-                cerr << "false directionality in intersection iterators\n";
+                std::cerr << "false directionality in intersection iterators\n";
                 valid = false;
             }
         }
@@ -1165,7 +1163,7 @@ bool Microtubule::integrity_check()
         {
             if (seg->end - seg->start > ZERO_CUTOFF)
             {
-                cerr << "false directionality in positions. diff=" << seg->end - seg->start << "\n";
+                std::cerr << "false directionality in positions. diff=" << seg->end - seg->start << "\n";
                 valid = false;
             }
             is = seg->start_itr;
@@ -1177,7 +1175,7 @@ bool Microtubule::integrity_check()
             }
             if (is != seg->end_itr)
             {
-                cerr << "false directionality in intersection iterators\n";
+                std::cerr << "false directionality in intersection iterators\n";
                 valid = false;
             }
         }

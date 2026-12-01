@@ -1,14 +1,11 @@
-// #include <csignal>
 #include "system.hpp"
-
-using namespace std;
 
 System* s1;
 
 int main(int argc, char* argv[])
 {
-    cout << fixed;
-    cout << setprecision(3);
+    std::cout << std::fixed;
+    std::cout << std::setprecision(3);
     time_t start_time = time(nullptr);
 
     s1 = new System(argv[1]);
@@ -18,12 +15,12 @@ int main(int argc, char* argv[])
 
     if (s1->p.show_output == 1)
     {
-        cout << "corticalSim v" << PROGRAM_VERSION << endl;
-        cout << "Total running time: " << static_cast<int>(time(nullptr)) - start_time << " seconds.\n";
-        cout << "stochastic events: " << s1->total_s_event_count
-             << ", deterministic events: " << s1->total_valid_d_event_count << ".\n";
+        std::cout << "corticalSim v" << PROGRAM_VERSION << std::endl;
+        std::cout << "Total running time: " << static_cast<int>(time(nullptr)) - start_time << " seconds.\n";
+        std::cout << "stochastic events: " << s1->total_s_event_count
+                  << ", deterministic events: " << s1->total_valid_d_event_count << ".\n";
 #ifndef CROSS_SEV
-        cout << "No severing at corners possible. If desired, #define CROSS_SEV.\n";
+        std::cout << "No severing at corners possible. If desired, #define CROSS_SEV.\n";
 #endif
     }
 

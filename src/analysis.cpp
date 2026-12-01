@@ -5,10 +5,10 @@
 #include "system.hpp"
 #include "linalg.hpp"
 
-ostream& operator<<(ostream& o, const Measurement m)
+std::ostream& operator<<(std::ostream& o, const Measurement m)
 {
     // set precession to 4 decimal digits
-    o.setf(ios::fixed, ios::floatfield);
+    o.setf(std::ios::fixed, std::ios::floatfield);
     o.precision(4);
 
     // write output data in file
@@ -17,7 +17,7 @@ ostream& operator<<(ostream& o, const Measurement m)
              << "\t" << m.order.rdirector[2] << "\r\n";
 }
 
-void write_measurement_descriptors(ostream& o)
+void write_measurement_descriptors(std::ostream& o)
 {
     // write header of the output file
     o << "time\t\t" << " #MT\t" << " <l>\t" << " rho\t" << "rho_opt\t" << " R\t" << "R_x\t" << "R_y\t" << "R_z\r\n";
@@ -30,7 +30,7 @@ void System::initialize_output(void)
     // if create sub-directory in enabled
     if (p.create_subdir)
     {
-        string identifier;
+        std::string identifier;
         time_t time_raw;
         struct tm* time_struct;
         char time_name[100];
@@ -40,32 +40,33 @@ void System::initialize_output(void)
         strftime(time_name, 100, "%c", time_struct);
 
         // create subdirectory with a time Tag, to isolate each data folder
-        p.output_dir += "/" + p.geometry + "/outputData" + string(time_name);
+        p.output_dir += "/" + p.geometry + "/outputData" + std::string(time_name);
         int i = std::filesystem::create_directories(p.output_dir.c_str());
 
         // if the sub-directory path is invalid
         if (i)
         {
-            cerr << "ERROR: creating output directory " << p.output_dir << " ; " << strerror(i) << "\n";
+            std::cerr << "ERROR: creating output directory " << p.output_dir << " ; " << strerror(i) << "\n";
             exit(-1);
         }
     }
 
     // open output parameter file
-    string file_name = string(p.output_dir + "/" + p.geometry + "/outputData" + string("/parameters.txt"));
+    std::string file_name
+    = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/parameters.txt"));
     parameter_file.open(file_name.c_str());
     if (!parameter_file)
     {
-        cout << "ERROR: cannot open file for output (parameters)\n";
+        std::cout << "ERROR: cannot open file for output (parameters)\n";
         exit(-1);
     }
 
     // open output measurements file
-    file_name = string(p.output_dir + "/" + p.geometry + "/outputData" + string("/measurements.txt"));
+    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/measurements.txt"));
     measurement_file.open(file_name.c_str());
     if (!measurement_file.is_open())
     {
-        cout << "ERROR: cannot open file for output (measurements)\n";
+        std::cout << "ERROR: cannot open file for output (measurements)\n";
         exit(-1);
     }
 
@@ -73,20 +74,20 @@ void System::initialize_output(void)
     write_measurement_descriptors(measurement_file);
 
     // open output Draw_MT_segments file
-    file_name = string(p.output_dir + "/" + p.geometry + "/outputData" + string("/Draw_MT_segments.txt"));
+    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/Draw_MT_segments.txt"));
     movie_file.open(file_name.c_str());
     if (!movie_file.is_open())
     {
-        cout << "ERROR: cannot open file for output (Draw_MT_segments.txt)\n";
+        std::cout << "ERROR: cannot open file for output (Draw_MT_segments.txt)\n";
         exit(-1);
     }
 
     // open output heatMapOrder file
-    file_name = string(p.output_dir + "/" + p.geometry + "/outputData" + string("/heatMapOrder.txt"));
+    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/heatMapOrder.txt"));
     heat_map_file.open(file_name.c_str());
     if (!heat_map_file.is_open())
     {
-        cout << "ERROR: cannot open file for output (heatMapOrder.txt)\n";
+        std::cout << "ERROR: cannot open file for output (heatMapOrder.txt)\n";
         exit(-1);
     }
 
@@ -201,14 +202,14 @@ void System::perform_measurement(void)
     // show output
     if (p.show_output == 1)
     {
-        cout << "[t=" << setprecision(9) << m.time << setprecision(6) << "\t\t" << m.trajectories << " trajectories \t"
-             << m.segments << " segments]\n"
-             << "density [real]: " << m.length_density << "\t\t [optical]: " << m.optical_density << "\n"
-             << "length/MT     : " << m.average_length << "\tMT#: " << m.number_of_m_ts
-             << "\tsegments/MT: " << m.segments_per_mt << "\n"
-             << "R  [real]     : " << m.order.r << "[" << m.order.rdirector[0] << ", " << m.order.rdirector[1] << ", "
-             << m.order.rdirector[2] << "]" << "\n"
-             << "C  [real]     : " << m.order.c << "\n\n";
+        std::cout << "[t=" << std::setprecision(9) << m.time << std::setprecision(6) << "\t\t" << m.trajectories
+                  << " trajectories \t" << m.segments << " segments]\n"
+                  << "density [real]: " << m.length_density << "\t\t [optical]: " << m.optical_density << "\n"
+                  << "length/MT     : " << m.average_length << "\tMT#: " << m.number_of_m_ts
+                  << "\tsegments/MT: " << m.segments_per_mt << "\n"
+                  << "R  [real]     : " << m.order.r << "[" << m.order.rdirector[0] << ", " << m.order.rdirector[1]
+                  << ", " << m.order.rdirector[2] << "]" << "\n"
+                  << "C  [real]     : " << m.order.c << "\n\n";
         //<< "G_eff_adjust  : " << m.G_effAdjust[0] << " [on regular surfaces]\n\n";
     }
 

@@ -173,21 +173,22 @@ bool Geometry::integrity_check()
 
     if (minus_count != plus_grow_count + plus_shrink_count)
     {
-        cerr << "Integrity check failed: unequal number of plus and minus ends registered on regions\n";
+        std::cerr << "Integrity check failed: unequal number of plus and minus ends registered on regions\n";
         valid = false;
     }
 
     if (plus_grow_count != system->growing_mts.size())
     {
-        cerr << "Integrity check failed: number of registered growing tips does not equal the number of growing "
-                "microtubules.\n";
+        std::cerr << "Integrity check failed: number of registered growing tips does not equal the number of growing "
+                     "microtubules.\n";
         valid = false;
     }
 
     if (plus_shrink_count != system->shrinking_mts.size())
     {
-        cerr << "Integrity check failed: number of registered shrinking tips does not equal the number of shrinking "
-                "microtubules.\n";
+        std::cerr
+        << "Integrity check failed: number of registered shrinking tips does not equal the number of shrinking "
+           "microtubules.\n";
         valid = false;
     }
 
@@ -199,7 +200,7 @@ bool Geometry::integrity_check()
 
     if (plus_grow_count != total_plus_grow_count)
     {
-        cerr << "Integrity check failed: number of growing tips does not equal cached values\n";
+        std::cerr << "Integrity check failed: number of growing tips does not equal cached values\n";
         valid = false;
     }
 
@@ -282,7 +283,7 @@ void TriMeshGeometry::get_order_parameters(OrderParameters& op)
     return;
 }
 
-void TriMeshGeometry::output_snapshot(ostream& out)
+void TriMeshGeometry::output_snapshot(std::ostream& out)
 {
     // output the simulation results
     for (int eno = 0; eno < element_max; eno++)
@@ -290,12 +291,14 @@ void TriMeshGeometry::output_snapshot(ostream& out)
         regions[eno]->output_snapshot(out);
     }
 
-    out << endl;
+    out << std::endl;
 
     return;
 }
 
-void TriMeshGeometry::output_order_heat_map(ostream& out, vector<double>& local_order, vector<Eigen::Vector3d>& sv)
+void TriMeshGeometry::output_order_heat_map(std::ostream& out,
+                                            std::vector<double>& local_order,
+                                            std::vector<Eigen::Vector3d>& sv)
 {
     for (size_t eno = 0; eno < local_order.size(); eno++)
     {
@@ -357,7 +360,7 @@ void TriMeshGeometry::output_order_heat_map(ostream& out, vector<double>& local_
         }
     }
 
-    out << endl;
+    out << std::endl;
 
     return;
 }
@@ -460,13 +463,13 @@ double Cartesian::intersection_angle(Trajectory* t1, Trajectory* t2)
 #ifdef DBG_ACID_TEST
     if ((t2->base.angle < 0) || (t2->base.angle > 2 * PI))
     {
-        cerr << "ERROR: angle out of bounds: " << t2->base.angle << ", region=" << RegionTypeText[t2->base.region->type]
-             << "\n";
+        std::cerr << "ERROR: angle out of bounds: " << t2->base.angle
+                  << ", region=" << RegionTypeText[t2->base.region->type] << "\n";
     }
     if ((t1->base.angle < 0) || (t1->base.angle > 2 * PI))
     {
-        cerr << "ERROR: angle out of bounds: " << t1->base.angle << ", region=" << RegionTypeText[t1->base.region->type]
-             << "\n";
+        std::cerr << "ERROR: angle out of bounds: " << t1->base.angle
+                  << ", region=" << RegionTypeText[t1->base.region->type] << "\n";
     }
 #endif
 
@@ -488,7 +491,7 @@ double Cartesian::intersection_angle(Trajectory* t1, Trajectory* t2)
 }
 
 void Cartesian::get_order_parameters_raw_flat(OrderParametersRaw& op_r,
-                                              vector<Eigen::Vector3d>& orientation,
+                                              std::vector<Eigen::Vector3d>& orientation,
                                               double area)
 {
     double sin2(0.0), cos2(0.0);
@@ -597,18 +600,20 @@ void Cartesian::get_order_parameters_raw_flat(OrderParametersRaw& op_r,
     return;
 }
 
-void Cartesian::output_snapshot(ostream& out)
+void Cartesian::output_snapshot(std::ostream& out)
 {
     Cartesian::output_snapshot_offset(out, 0.0, 0.0);
     return;
 }
 
-void Cartesian::output_order_heat_map(ostream& out, vector<double>& local_order, vector<Eigen::Vector3d>& sv)
+void Cartesian::output_order_heat_map(std::ostream& out,
+                                      std::vector<double>& local_order,
+                                      std::vector<Eigen::Vector3d>& sv)
 {
     return;
 }
 
-void Cartesian::output_snapshot_offset(ostream& out, double x_offset, double y_offset)
+void Cartesian::output_snapshot_offset(std::ostream& out, double x_offset, double y_offset)
 {
     Eigen::Vector3d seg_3d;
 
@@ -620,7 +625,7 @@ void Cartesian::output_snapshot_offset(ostream& out, double x_offset, double y_o
 
     Trajectory* tr;
     SurfaceVector svec;
-    list<Segment*>::iterator seg;
+    std::list<Segment*>::iterator seg;
 
     tr = trajectories.first();
 
@@ -762,20 +767,20 @@ void Cartesian::make_intersection_list(Trajectory* tr1)
 #ifdef DBG_ASSERT
                     if ((bp2 < 0) || (bp2 > tr2->length))
                     {
-                        cout << "ERROR: DBG/extra check: incompatible results for line intersection.\n";
-                        cout << "tr1: " << bp1 << " out of " << tr1->length << ", base=" << tr1->base.x << ","
-                             << tr1->base.y << " angle=" << tr1->base.angle << "\n";
-                        cout << "tr2: " << bp2 << " out of " << tr2->length << ", base=" << tr2->base.x << ","
-                             << tr2->base.y << " angle=" << tr2->base.angle << "\n";
+                        std::cout << "ERROR: DBG/extra check: incompatible results for line intersection.\n";
+                        std::cout << "tr1: " << bp1 << " out of " << tr1->length << ", base=" << tr1->base.x << ","
+                                  << tr1->base.y << " angle=" << tr1->base.angle << "\n";
+                        std::cout << "tr2: " << bp2 << " out of " << tr2->length << ", base=" << tr2->base.x << ","
+                                  << tr2->base.y << " angle=" << tr2->base.angle << "\n";
                         exit(-2);
                     }
 #endif
 
                     // first insert 'isThat': occupancy and other are still incorrect
-                    that_itr = tr2->intersections.insert(pair<double, Intersection>(bp2, is_that));
+                    that_itr = tr2->intersections.insert(std::pair<double, Intersection>(bp2, is_that));
                     is_this.mirror = that_itr;
                     is_this.other_trajectory = tr2;
-                    this_itr = tr1->intersections.insert(pair<double, Intersection>(bp1, is_this));
+                    this_itr = tr1->intersections.insert(std::pair<double, Intersection>(bp1, is_this));
 
                     // update the reference in the other half of the intersection
                     that_itr->second.mirror = this_itr;
@@ -831,7 +836,7 @@ SurfaceVector Triangle::random_surface_vector()
 
 void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
                                           double& total_length,
-                                          vector<PointAtEdge>& end_point,
+                                          std::vector<PointAtEdge>& end_point,
                                           TrajectoryVector& t_vec)
 {
     // copy old base coordinate
@@ -935,8 +940,8 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
     // eacch trajectory should have exacty two intersection point with exactly two triangle edges
     if (encounter != 2)
     {
-        cout << "Problem with the number of trajectory-triangle intersections (should be == 2) ---> " << encounter
-             << endl;
+        std::cout << "Problem with the number of trajectory-triangle intersections (should be == 2) ---> " << encounter
+                  << std::endl;
         exit(-1);
     }
 

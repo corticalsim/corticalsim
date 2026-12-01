@@ -54,8 +54,6 @@
 #include "DLList.hpp"
 #include "CompactList.hpp"
 
-using namespace std;
-
 class System;
 class Microtubule;
 class Segment;
@@ -72,12 +70,12 @@ class Intersection;
 class OccupiedIntersection;
 #endif
 
-using IntersectionItr = multimap<double, Intersection>::iterator;
+using IntersectionItr = std::multimap<double, Intersection>::iterator;
 using EventDescriptorIndex = int;
 using EventTrackingTag = int;
-using TrjSegmentTag = list<Segment*>::iterator;
-using TrjMTTipTag = list<MTTip*>::iterator;
-using RegionMTTipTag = list<MTTip*>::iterator;
+using TrjSegmentTag = std::list<Segment*>::iterator;
+using TrjMTTipTag = std::list<MTTip*>::iterator;
+using RegionMTTipTag = std::list<MTTip*>::iterator;
 
 // new data type definition
 enum class Direction : int
@@ -86,7 +84,7 @@ enum class Direction : int
     BACKWARD = -1
 };
 
-extern string direction_type_text[];
+extern std::string direction_type_text[];
 
 enum class DeterministicEventType : int
 {
@@ -130,7 +128,7 @@ enum class NucleationType : int
     COUNT_LAST = 1
 };
 
-extern string nucleation_type_text[];
+extern std::string nucleation_type_text[];
 
 enum class InteractionType : int
 {
@@ -139,7 +137,7 @@ enum class InteractionType : int
     COUNT_LAST = 2
 };
 
-extern string interaction_type_text[];
+extern std::string interaction_type_text[];
 
 enum class BundleType : int
 {
@@ -151,7 +149,7 @@ enum class BundleType : int
     COUNT_LAST = 5
 };
 
-extern string bundle_type_text[];
+extern std::string bundle_type_text[];
 
 enum class TipType : int
 {

@@ -3,8 +3,6 @@
 #include <iostream>
 #include "singleton_pool.hpp"
 
-using namespace std;
-
 // Properties:
 //- data remains at the same memory address
 //- overhead vector assures quick access by index
@@ -15,7 +13,7 @@ class CompactList
 {
   private:
 
-    vector<T*> elements;
+    std::vector<T*> elements;
 
     // Memory management: choose to place items (T) together in blocks of
     // AllocatorGranularity. IMPORTANT NOTE: Not tread-safe!
@@ -140,9 +138,9 @@ inline void CompactList<T, I>::remove_element(int idx)
     }
     else
     {
-        cerr << "ERROR CompactList: trying to remove non-existing element. "
-                "(index = "
-             << idx << ", size = " << size << ")\n";
+        std::cerr << "ERROR CompactList: trying to remove non-existing element. "
+                     "(index = "
+                  << idx << ", size = " << size << ")\n";
     }
     return;
 }

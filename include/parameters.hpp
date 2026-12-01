@@ -9,7 +9,7 @@
 // numeric parameters
 // const double PI = 3.141592653589793;
 const double PI = std::numbers::pi_v<double>;
-const double ZERO_CUTOFF = 1000000 * numeric_limits<double>::epsilon(); // approx 10E-10;//
+const double ZERO_CUTOFF = 1000000 * std::numeric_limits<double>::epsilon(); // approx 10E-10;//
 const double VERY_LARGE = 10E100;
 const int MAXBINOM = 100;
 
@@ -65,9 +65,9 @@ class Parameters
     double p_cat_regular_edge_max;
     int edg_number;
     int face_number;
-    map<string, double> edg_cat_map;
-    map<string, double> face_cat_map;
-    vector<double> region_kcat_multiplier;
+    std::map<std::string, double> edg_cat_map;
+    std::map<std::string, double> face_cat_map;
+    std::vector<double> region_kcat_multiplier;
     NucleationType nucleation_type;
     int zippering_enabled;
     int catastrophes_enabled;
@@ -79,22 +79,22 @@ class Parameters
     double magic_angle;
     InteractionType interaction_type;
     BundleType bundle_type;
-    string geom_param;
+    std::string geom_param;
     unsigned long seed;
     double stop_time;
     double measurement_interval;
     double wall_clock_limit;
     double memory_limit;
-    string input_dir;
-    string output_dir;
-    string movie_dir;
+    std::string input_dir;
+    std::string output_dir;
+    std::string movie_dir;
     int create_subdir;
     double new_parameter_read_interval;
-    string new_parameter_file;
+    std::string new_parameter_file;
     int movie_enabled;
     int show_output;
     int show_mesh;
-    string geometry;
+    std::string geometry;
     double movie_frame_interval;
     double geometry_scale_factor;
 
@@ -117,8 +117,8 @@ struct OrderParameters
 {
     double r, c;
     double rdirector[3];
-    vector<double> local_order;
-    vector<Eigen::Vector3d> sv;
+    std::vector<double> local_order;
+    std::vector<Eigen::Vector3d> sv;
 };
 
 class OrderParametersRaw
@@ -152,7 +152,7 @@ class OrderParametersRaw
         return;
     }
 
-    double extract_r(double director[3], string geometry)
+    double extract_r(double director[3], std::string geometry)
     {
         Eigen::Matrix3d matrix{ { qxx, qxy, qxz }, { qxy, qyy, qyz }, { qxz, qyz, qzz } };
         Eigen::Matrix3d evec_mat{ Eigen::Matrix3d::Zero() };

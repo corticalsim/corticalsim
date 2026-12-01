@@ -43,9 +43,9 @@ class DeterministicQueue
   private:
 
     friend class System;
-    priority_queue<DeterministicEvent> queue; // the queue itself
-    double current_base;                      // the current 'distance'
-    double value_cache[POSITION_CACHE_SIZE];  // cache of previous 'distance' values
+    std::priority_queue<DeterministicEvent> queue; // the queue itself
+    double current_base;                           // the current 'distance'
+    double value_cache[POSITION_CACHE_SIZE];       // cache of previous 'distance' values
     double (System::* const distance_time_conversion_function)(double);
     // pointer to a function that converts a distance to a time
     double (System::* const time_distance_conversion_function)(double);
