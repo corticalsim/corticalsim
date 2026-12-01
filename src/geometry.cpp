@@ -278,7 +278,7 @@ void TriMeshGeometry::get_order_parameters(OrderParameters& op)
     op.rdirector[1] = rvec(1, 0);
     op.rdirector[2] = rvec(2, 0);
 
-    op.c = fabs(op.rdirector[2]) - 0.5 * sqrt(op.rdirector[0] * op.rdirector[0] + op.rdirector[1] * op.rdirector[1]);
+    op.c = std::fabs(op.rdirector[2]) - 0.5 * std::sqrt(op.rdirector[0] * op.rdirector[0] + op.rdirector[1] * op.rdirector[1]);
 
     return;
 }
@@ -517,12 +517,12 @@ void Cartesian::get_order_parameters_raw_flat(OrderParametersRaw& op_r,
         angle = tr->base.angle;
 
         // scalar (local) order parameter components
-        sin2 += length * sin(2 * angle);
-        cos2 += length * cos(2 * angle);
+        sin2 += length * std::sin(2 * angle);
+        cos2 += length * std::cos(2 * angle);
 
         // director for segment in local 2d-region
-        u1 = cos(angle);
-        u2 = sin(angle);
+        u1 = std::cos(angle);
+        u2 = std::sin(angle);
         u3 = 0.0;
 
         // Q(2) tensor (local) order parameter components
@@ -573,7 +573,7 @@ void Cartesian::get_order_parameters_raw_flat(OrderParametersRaw& op_r,
         }
 
         sv /= sv.norm();
-        order_local = sqrt(sin2 * sin2 + cos2 * cos2) / area;
+        order_local = std::sqrt(sin2 * sin2 + cos2 * cos2) / area;
 
         // global order
         qxx -= 1;
@@ -669,8 +669,8 @@ void Cartesian::output_snapshot_offset(std::ostream& out, double x_offset, doubl
 
                 // translate and rotate the end point of the segment
                 qr_2.w() = 0;
-                qr_2.x() = svec.x + mid_point(0, 0) + (**seg).length() * cos(svec.angle);
-                qr_2.y() = svec.y + mid_point(1, 0) + (**seg).length() * sin(svec.angle);
+                qr_2.x() = svec.x + mid_point(0, 0) + (**seg).length() * std::cos(svec.angle);
+                qr_2.y() = svec.y + mid_point(1, 0) + (**seg).length() * std::sin(svec.angle);
                 qr_2.z() = z_offset;
 
                 qr_1 = q.inverse() * qr_2 * q;
@@ -690,7 +690,7 @@ void Cartesian::output_snapshot_offset(std::ostream& out, double x_offset, doubl
 
                 // translate the end point of the segment
                 seg_3d << svec.x + mid_point(0, 0) + (**seg).length() * cos(svec.angle),
-                svec.y + mid_point(1, 0) + (**seg).length() * sin(svec.angle), z_offset;
+                svec.y + mid_point(1, 0) + (**seg).length() * std::sin(svec.angle), z_offset;
                 seg_3d += geometry->object_cm;
                 out << seg_3d(0, 0) << "," << seg_3d(1, 0) << "," << seg_3d(2, 0) << "," << region_id << "@";
             }
@@ -706,8 +706,8 @@ void Cartesian::output_snapshot_offset(std::ostream& out, double x_offset, doubl
 void Cartesian::translate_vector(SurfaceVector& s_vec, const double dist)
 {
     // this can be used to move a point along a trajectory (used in making snap-shots)
-    s_vec.x += cos(s_vec.angle) * dist;
-    s_vec.y += sin(s_vec.angle) * dist;
+    s_vec.x += std::cos(s_vec.angle) * dist;
+    s_vec.y += std::sin(s_vec.angle) * dist;
     return;
 }
 
@@ -724,8 +724,8 @@ void Cartesian::make_intersection_list(Trajectory* tr1)
     double cos1(0.0), cos2(0.0), sin1(0.0), sin2(0.0);
 
     // take cos/sin of first trajectory base angle
-    cos1 = cos(tr1->base.angle);
-    sin1 = sin(tr1->base.angle);
+    cos1 = std::cos(tr1->base.angle);
+    sin1 = std::sin(tr1->base.angle);
 
     Intersection is_this;
     Intersection is_that;
@@ -745,8 +745,8 @@ void Cartesian::make_intersection_list(Trajectory* tr1)
         if (tr1 != tr2)
         {
             // take cos/sin of first trajectory base angle
-            cos2 = cos(tr2->base.angle);
-            sin2 = sin(tr2->base.angle);
+            cos2 = std::cos(tr2->base.angle);
+            sin2 = std::sin(tr2->base.angle);
 
             cos_diff = cos1 * cos2 + sin1 * sin2;
             denominator = 1 - cos_diff * cos_diff;
@@ -820,7 +820,7 @@ SurfaceVector Triangle::random_surface_vector()
     r2 = s->random_gen.rand_dbl_exc(1.0);
 
     // store sqrt(r1) to use it many times, hence avoid expensive call of sqrt()
-    double sqr1 = sqrt(r1);
+    double sqr1 = std::sqrt(r1);
 
     // generate uniformly and isotropically distributed nucleation points on each triangle
     v.x = (1 - sqr1) * vertices[0](0, 0) + (sqr1 * (1 - r2)) * vertices[1](0, 0) + (sqr1 * r2) * vertices[2](0, 0);
@@ -845,11 +845,11 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
 
     t_vec.trajectory = nullptr;
 
-    double angle_cos(cos(s_vec.angle));
-    double angle_sin(sin(s_vec.angle));
+    double angle_cos(std::cos(s_vec.angle));
+    double angle_sin(std::sin(s_vec.angle));
 
     // direction and base angle of the trajectory
-    if (abs(angle_cos) < ZERO_CUTOFF)
+    if (std::abs(angle_cos) < ZERO_CUTOFF)
     {
         if (s_vec.angle < PI)
         {
@@ -930,12 +930,12 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
 
     // nucleation position (distance between old base and nucleation point) on the trajectory
     double dx(s_vec.x - old_x), dy(s_vec.y - old_y);
-    t_vec.pos = sqrt(dx * dx + dy * dy);
+    t_vec.pos = std::sqrt(dx * dx + dy * dy);
 
     // length of the trajectory (distance between the end points of the trajectory)
     dx = end_point[1].x - end_point[0].x;
     dy = end_point[1].y - end_point[0].y;
-    total_length = sqrt(dx * dx + dy * dy);
+    total_length = std::sqrt(dx * dx + dy * dy);
 
     // eacch trajectory should have exacty two intersection point with exactly two triangle edges
     if (encounter != 2)

@@ -488,9 +488,9 @@ void Microtubule::wall()
             // for sharp edged cube
             if (system->p.geometry == "cubeReal")
             {
-                if (abs(plus.trajectory->base.region->face_tag - tv.trajectory->base.region->face_tag) > 0)
+                if (std::abs(plus.trajectory->base.region->face_tag - tv.trajectory->base.region->face_tag) > 0)
                 {
-                    if (abs(plus.trajectory->base.region->face_tag - tv.trajectory->base.region->face_tag) > 1)
+                    if (std::abs(plus.trajectory->base.region->face_tag - tv.trajectory->base.region->face_tag) > 1)
                     {
                         p_cat = system->p.p_cat_special_edge_max;
                     }
@@ -625,10 +625,10 @@ void Microtubule::collision()
 void Microtubule::zipper(Direction dir)
 {
 #ifdef DBG_ASSERT
-    if (abs(plus.nextCollision->first - segments.last()->end) > ZERO_CUTOFF)
+    if (std::abs(plus.nextCollision->first - segments.last()->end) > ZERO_CUTOFF)
     {
         cout << "DBG/ASSERT: ERROR: end of segment does not match zippering location.[discrepancy: "
-             << abs(plus.nextCollision->first - segments.last()->end) << "]\n";
+             << std::abs(plus.nextCollision->first - segments.last()->end) << "]\n";
         exit(-1);
     }
 #endif
@@ -696,7 +696,7 @@ void Microtubule::end_of_segment(MTTip* tip)
     }
 
 #ifdef DBG_ASSERT
-    if (abs(killSeg->end - killSeg->start) > ZERO_CUTOFF)
+    if (std::abs(killSeg->end - killSeg->start) > ZERO_CUTOFF)
     {
         cout << "DEBUG/ASSERT: ERROR: non-zero segment length on end of segment event\n";
         exit(-1);
@@ -892,22 +892,22 @@ bool Microtubule::integrity_check()
                 std::cerr << "reciprocity violated\n";
             }
 
-            if (abs(seg->end - seg->end_itr->first) > ZERO_CUTOFF)
+            if (std::abs(seg->end - seg->end_itr->first) > ZERO_CUTOFF)
             {
                 // segment end location does not coincide with the first intersection site
                 valid = false;
                 std::cerr << "Location of segment end does not coincide with intersection position\n";
             }
 
-            max_deviation = std::max(max_deviation, abs(seg->end - seg->end_itr->first));
+            max_deviation = std::max(max_deviation, std::abs(seg->end - seg->end_itr->first));
 
-            if (abs(seg->next()->start - seg->next()->start_itr->first) > ZERO_CUTOFF)
+            if (std::abs(seg->next()->start - seg->next()->start_itr->first) > ZERO_CUTOFF)
             {
                 // (next) segment end location does not coincide with the first intersection site
                 valid = false;
                 std::cerr << "Location of segment end does not coincide with intersection position\n";
             }
-            max_deviation = std::max(max_deviation, abs(seg->next()->start - seg->next()->start_itr->first));
+            max_deviation = std::max(max_deviation, std::abs(seg->next()->start - seg->next()->start_itr->first));
         }
 
         // segment at the end of a trajectory
@@ -916,48 +916,48 @@ bool Microtubule::integrity_check()
             // positions should match with wall end location
             if (seg->end_itr == seg->trajectory->wall_end())
             {
-                if (abs(seg->end - seg->trajectory->length) > ZERO_CUTOFF)
+                if (std::abs(seg->end - seg->trajectory->length) > ZERO_CUTOFF)
                 {
                     // segment end location does not coincide with the first intersection site
                     valid = false;
                     std::cerr << "Segment end location does not coincide with end of trajectory\n";
                 }
-                max_deviation = std::max(max_deviation, abs(seg->end - seg->trajectory->length));
+                max_deviation = std::max(max_deviation, std::abs(seg->end - seg->trajectory->length));
             }
 
             // positions should match with wall begin location
             else
             {
-                if (abs(seg->end - 0) > ZERO_CUTOFF)
+                if (std::abs(seg->end - 0) > ZERO_CUTOFF)
                 {
                     // segment end location does not coincide with the first intersection site
                     valid = false;
                     std::cerr << "Segment end location does not coincide with end of trajectory\n";
                 }
-                max_deviation = std::max(max_deviation, abs(seg->end - 0));
+                max_deviation = std::max(max_deviation, std::abs(seg->end - 0));
             }
 
             if (seg->next()->start_itr == seg->next()->trajectory->wall_end())
             {
-                if (abs(seg->next()->start - seg->next()->trajectory->length) > ZERO_CUTOFF)
+                if (std::abs(seg->next()->start - seg->next()->trajectory->length) > ZERO_CUTOFF)
                 {
                     valid = false;
                     std::cerr << "Segment start location does not coincide with end of trajectory\n";
                     std::cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
-                              << ", diff=" << abs(seg->next()->start - seg->next()->trajectory->length) << "\n";
+                              << ", diff=" << std::abs(seg->next()->start - seg->next()->trajectory->length) << "\n";
                 }
-                max_deviation = std::max(max_deviation, abs(seg->next()->start - seg->next()->trajectory->length));
+                max_deviation = std::max(max_deviation, std::abs(seg->next()->start - seg->next()->trajectory->length));
             }
             else
             {
-                if (abs(seg->next()->start - 0) > ZERO_CUTOFF)
+                if (std::abs(seg->next()->start - 0) > ZERO_CUTOFF)
                 {
                     valid = false;
                     std::cerr << "Segment start location does not coincide with start of trajectory\n";
                     std::cerr << "start: " << seg->next()->start << ", length: " << seg->next()->trajectory->length
-                              << ", diff=" << abs(seg->next()->start) << "\n";
+                              << ", diff=" << std::abs(seg->next()->start) << "\n";
                 }
-                max_deviation = std::max(max_deviation, abs(seg->next()->start - 0));
+                max_deviation = std::max(max_deviation, std::abs(seg->next()->start - 0));
             }
         }
         seg = seg->next();

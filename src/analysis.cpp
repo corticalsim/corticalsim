@@ -193,7 +193,7 @@ void System::perform_measurement(void)
     // G-effective at difference faces
     // for(int dTag =0;dTag <=p.faceNumber; dTag++)
     // m.G_effAdjust.push_back = (p.kRes/(-p.vMin+p.vTM) - p.RegionKcatMultiplier[dTag]*p.kCat/(realVplus -
-    // p.vTM))*pow((2.0*(-p.vMin+p.vTM)*(realVplus-p.vTM)*(realVplus - p.vTM))/
+    // p.vTM))*std::pow((2.0*(-p.vMin+p.vTM)*(realVplus-p.vTM)*(realVplus - p.vTM))/
     // (p.kNuc*(-p.vMin+realVplus)*realVplus), 1./3.);
 
     // archive (store) measurement

@@ -108,7 +108,7 @@ double System::multi_pcross(int npar, int ncoll, double x_single, double z_singl
         for (j = std::max(0, i - ncoll); j <= std::max(0, i - 1); j++)
         {
             total_sum += (npar + 1 - i) * binomial_table[ncoll][i - j] * binomial_table[std::max(0, i - 1)][j]
-                         * pow(x_single, 2 * j + ncoll - i) * pow(z_single, 2 * (i - j));
+                         * std::pow(x_single, 2 * j + ncoll - i) * std::pow(z_single, 2 * (i - j));
         }
     }
     return total_sum / (npar + 1);
@@ -126,8 +126,8 @@ double System::multi_pzip(int n_par, int n_coll, double x_single, double z_singl
         {
             for (k = std::max(0, i - j); k <= i; k++)
             {
-                total_sum += binomial_table[j][i - k] * binomial_table[i][k] * pow(x_single, 2 * k + j - i)
-                             * pow(z_single, 2 * (i - k) + 1);
+                total_sum += binomial_table[j][i - k] * binomial_table[i][k] * std::pow(x_single, 2 * k + j - i)
+                             * std::pow(z_single, 2 * (i - k) + 1);
             }
         }
     }
@@ -536,10 +536,10 @@ void System::flush_and_reload(bool refresh_parameter_event)
             tptr = tptr->next();
         }
 
-        if (abs(geometry->regions[ridx]->total_length - region_length) > ZERO_CUTOFF * std::max(100., region_length))
+        if (std::abs(geometry->regions[ridx]->total_length - region_length) > ZERO_CUTOFF * std::max(100., region_length))
         {
             std::cerr << "Unacceptable drift in region length (drift = "
-                      << abs(geometry->regions[ridx]->total_length - region_length)
+                      << std::abs(geometry->regions[ridx]->total_length - region_length)
                       << "). Exiting. [try lowering flush interval]\n";
             emergency_break();
             exit(-1);
@@ -548,9 +548,9 @@ void System::flush_and_reload(bool refresh_parameter_event)
         system_length += region_length;
     }
 
-    if (abs(total_length - system_length) > ZERO_CUTOFF * std::max(1., total_length))
+    if (std::abs(total_length - system_length) > ZERO_CUTOFF * std::max(1., total_length))
     {
-        std::cerr << "Unacceptable drift in system length (drift = " << abs(total_length - system_length)
+        std::cerr << "Unacceptable drift in system length (drift = " << std::abs(total_length - system_length)
                   << "). Exiting. [try lowering flush interval]\n";
         emergency_break();
         exit(-1);
@@ -645,9 +645,9 @@ void System::flush_and_reload(bool refresh_parameter_event)
 double lambert_w(double x)
 {
     double out(0.0);
-    const double exp_min1 = exp(-1.0);
-    const double zero_cutoff = pow(2.0, -DBL_MANT_DIG / 6.0);
-    const double eta_cutoff = 34.0 * pow(2.0, 2.0 * (1.0 - DBL_MANT_DIG) / 7.0);
+    const double exp_min1 = 1.0 / std::numbers::e;
+    const double zero_cutoff = std::pow(2.0, -DBL_MANT_DIG / 6.0);
+    const double eta_cutoff = 34.0 * std::pow(2.0, 2.0 * (1.0 - DBL_MANT_DIG) / 7.0);
 
     // LambertW function (Barry et al., ACM Trans. on Math. Software, Vol. 21, No. 2, June 1995, pp. 161--171)
     if (x < -exp_min1)
@@ -655,34 +655,34 @@ double lambert_w(double x)
         return -VERY_LARGE;
     }
 
-    if (abs(x) < zero_cutoff)
+    if (std::abs(x) < zero_cutoff)
     {
         out = x * (60 + 114 * x + 17 * x * x) / (60 + 174 * x + 101 * x * x);
     }
     else if (x > 20.0)
     {
-        double h = exp(-1.124491989777808 / (0.4225028202459761 + log(x)));
-        out = log(x / log(x / pow(log(x), h)));
+        double h = std::exp(-1.124491989777808 / (0.4225028202459761 + std::log(x)));
+        out = std::log(x / std::log(x / std::pow(std::log(x), h)));
 
-        double z_n = log(x / out) - out;
+        double z_n = std::log(x / out) - out;
         double temp = 2.0 * (1.0 + out) * (1.0 + out + z_n * 2.0 / 3.0);
         double e_n = (z_n / (1.0 + out)) * (temp - z_n) / (temp - 2.0 * z_n);
         out = out * (1.0 + e_n);
     }
     else
     {
-        double eta = 2.0 + 2.0 * exp(1.0) * x;
-        double sqrt_eta = sqrt(eta);
+        double eta = 2.0 + 2.0 * std::numbers::e * x;
+        double sqrt_eta = std::sqrt(eta);
         double d(0.0);
         if (sqrt_eta >= eta_cutoff)
         {
-            double n2 = 4.612634277343749 * sqrt(sqrt(sqrt_eta + 1.09556884765625));
-            double n1 = (4.0 - 3.0 * sqrt(2.0) + (2.0 * sqrt(2.0) - 3.0) * n2) / (sqrt(2.0) - 2.0);
+            double n2 = 4.612634277343749 * std::sqrt(std::sqrt(sqrt_eta + 1.09556884765625));
+            double n1 = (4.0 - 3.0 * std::numbers::sqrt2 + (2.0 * std::numbers::sqrt2 - 3.0) * n2) / (std::numbers::sqrt2 - 2.0);
             d = n1 * sqrt_eta / (n2 + sqrt_eta);
 
             out = -1.0 + sqrt_eta / (1.0 + sqrt_eta / (3.0 + d));
 
-            double z_n = log(x / out) - out;
+            double z_n = std::log(x / out) - out;
             double temp = 2.0 * (1.0 + out) * (1.0 + out + z_n * 2.0 / 3.0);
             double e_n = (z_n / (1.0 + out)) * (temp - z_n) / (temp - 2.0 * z_n);
             out = out * (1.0 + e_n);
@@ -696,8 +696,8 @@ double lambert_w(double x)
     }
 
 #ifdef DBG_ACID_TEST
-    double test = (x - out * exp(out)) / ((1.0 + out) * exp(out));
-    if (abs(test) > ZERO_CUTOFF * abs(x))
+    double test = (x - out * std::exp(out)) / ((1.0 + out) * std::exp(out));
+    if (std::abs(test) > ZERO_CUTOFF * std::abs(x))
     {
         cerr << "LambertW() accuracy [" << test << "] below threshold. Output may contain inaccuracies.\n";
     }
@@ -728,7 +728,7 @@ double System::v_plus_to_time(double dist)
         }
         else
         {
-            return ((lmax - total_length) - sqrt(pow(lmax - total_length, 2) - 2. * alpha * lmax * dist)) / alpha;
+            return ((lmax - total_length) - std::sqrt(std::pow(lmax - total_length, 2) - 2. * alpha * lmax * dist)) / alpha;
         }
     }
 
@@ -736,7 +736,7 @@ double System::v_plus_to_time(double dist)
 
     if ((shrinking_mts.size() == 0) && ((p.v_tm / p.v_plus) < ZERO_CUTOFF))
     {
-        return -log(1.0 - growing_mts.size() * p.v_plus * dist / (lmax - total_length)) / beta;
+        return -std::log(1.0 - growing_mts.size() * p.v_plus * dist / (lmax - total_length)) / beta;
     }
 
     double pv = (alpha / beta - total_length) / (lmax - alpha / beta);
@@ -745,16 +745,16 @@ double System::v_plus_to_time(double dist)
     // verify whether this is an optimal trade-off
     if (pv - qv < 250)
     {
-        return (qv - pv + lambert_w(pv * exp(pv - qv))) / beta;
+        return (qv - pv + lambert_w(pv * std::exp(pv - qv))) / beta;
     }
 
     // if not, do asymptotic approximation
-    double l1 = pv - qv + log(pv);
-    double l2 = log(l1);
+    double l1 = pv - qv + std::log(pv);
+    double l2 = std::log(l1);
     return (1.0 / beta)
-           * (qv - pv + l1 - l2 + l2 / l1 + l2 * (l2 - 2) / (2 * pow(l1, 2))
-              + l2 * (6 - 9 * l2 + 2 * pow(l2, 2)) / (6 * pow(l1, 3))
-              + l2 * (-12 + 36 * l2 - 22 * pow(l2, 2) + 3 * pow(l2, 3)) / (12 * pow(l1, 4)));
+           * (qv - pv + l1 - l2 + l2 / l1 + l2 * (l2 - 2) / (2 * std::pow(l1, 2))
+              + l2 * (6 - 9 * l2 + 2 * std::pow(l2, 2)) / (6 * std::pow(l1, 3))
+              + l2 * (-12 + 36 * l2 - 22 * std::pow(l2, 2) + 3 * std::pow(l2, 3)) / (12 * std::pow(l1, 4)));
 }
 
 double System::time_to_v_plus(double time)
@@ -778,7 +778,7 @@ double System::time_to_v_plus(double time)
     double lambda_inf = inv_l_max * alpha / beta;
     double lambda_0 = total_length * inv_l_max;
 
-    return (1.0 - lambda_inf) * time - (lambda_0 - lambda_inf) * (1.0 - exp(-beta * time)) / beta;
+    return (1.0 - lambda_inf) * time - (lambda_0 - lambda_inf) * (1.0 - std::exp(-beta * time)) / beta;
 }
 
 void System::advance_time(double new_time)
@@ -990,7 +990,7 @@ void System::handle_catastrophe_event()
     for (int d_tag = 0; d_tag <= p.face_number; d_tag++)
     {
         norm_fraction += growing_tips_reg[d_tag] * p.region_kcat_multiplier[d_tag];
-        if (rand_gen < (double)(norm_fraction) / norm)
+        if (rand_gen < norm_fraction / norm)
         {
             domain_type = d_tag;
             total_relevant_tips = growing_tips_reg[d_tag];
@@ -1490,15 +1490,15 @@ void System::determine_stochastic_event()
         slope_rate = p.k_sev * ((p.v_plus - p.v_tm) * growing_mts.size() + (p.v_min - p.v_tm) * shrinking_mts.size());
 
         // generate a random number larger than 0 with an exponential distribution
-        log_random = -log(random_gen.rand_dbl_exc());
+        log_random = -std::log(random_gen.rand_dbl_exc());
 
-        if (abs(slope_rate) < ZERO_CUTOFF)
+        if (std::abs(slope_rate) < ZERO_CUTOFF)
         {
             next_event_interval = log_random / const_rate;
         }
         else
         {
-            if ((temp = pow(const_rate, 2) + 2 * slope_rate * log_random) < 0)
+            if ((temp = std::pow(const_rate, 2) + 2 * slope_rate * log_random) < 0)
             {
 
                 // choose a time that is always larger than the disappearance time of all MTs
@@ -1507,7 +1507,7 @@ void System::determine_stochastic_event()
 
             else
             {
-                next_event_interval = (-const_rate + sqrt(temp)) / slope_rate;
+                next_event_interval = (-const_rate + std::sqrt(temp)) / slope_rate;
             }
         }
 
@@ -1533,11 +1533,11 @@ void System::determine_stochastic_event()
 #endif
 
         double x = p.k_sev * (total_length - l_inf) / (base_rate + p.k_sev * l_inf);
-        double y = -beta * log(random_gen.rand_dbl_exc()) / (base_rate + p.k_sev * l_inf);
+        double y = -beta * std::log(random_gen.rand_dbl_exc()) / (base_rate + p.k_sev * l_inf);
 
-        next_event_interval = (-x + y + lambert_w(x * exp(x - y))) / beta;
+        next_event_interval = (-x + y + lambert_w(x * std::exp(x - y))) / beta;
 
-        double total_rate = base_rate + p.k_sev * (l_inf + (total_length - l_inf) * exp(-beta * next_event_interval));
+        double total_rate = base_rate + p.k_sev * (l_inf + (total_length - l_inf) * std::exp(-beta * next_event_interval));
         inv_total_rate = 1.0 / total_rate;
     }
 

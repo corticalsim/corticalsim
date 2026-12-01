@@ -26,7 +26,7 @@ class Segment: public DLBaseItem<Segment>
 
     ~Segment();
 
-    double length() { return abs(end - start); }
+    double length() { return std::abs(end - start); }
 
     bool is_last_in_mt();
     bool is_first_in_mt();
