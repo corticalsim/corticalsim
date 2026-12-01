@@ -3,11 +3,11 @@
 #include "parameters.hpp"
 #include "system.hpp"
 
-string direction_type_text[] = { "forward", "backward" };
-string geometry_type_text[] = { "cell" };
-string interaction_type_text[] = { "zipFirst", "catFirst", "minimalFourier" };
-string nucleation_type_text[] = { "isotropic", "biased", "ellipse" };
-string bundle_type_text[] = { "simple", "sticky", "noZip", "multiCollision", "Ncollision" };
+std::string direction_type_text[] = { "forward", "backward" };
+std::string geometry_type_text[] = { "cell" };
+std::string interaction_type_text[] = { "zipFirst", "catFirst", "minimalFourier" };
+std::string nucleation_type_text[] = { "isotropic", "biased", "ellipse" };
+std::string bundle_type_text[] = { "simple", "sticky", "noZip", "multiCollision", "Ncollision" };
 
 Parameters::Parameters(System* s):
     system(s),
@@ -73,7 +73,7 @@ void Parameters::initialize(const char* pf)
 {
     if (!read_from_file(pf, true))
     {
-        cout << "Failed to load parameters from file [" << pf << "]. Aborting\n";
+        std::cout << "Failed to load parameters from file [" << pf << "]. Aborting\n";
         exit(-1);
     }
     verify_parameters();
@@ -98,7 +98,7 @@ bool Parameters::reinitialize(const char* pf)
 
 bool Parameters::write_to_file()
 {
-    ofstream& of = system->parameter_file;
+    std::ofstream& of = system->parameter_file;
     of << "# CorticalSim parameters\r\n";
     of << "########## Input-Output path ########################\r\n";
     of << "inputDir\t" << input_dir << "\r\n";
@@ -130,7 +130,7 @@ bool Parameters::write_to_file()
     of << "crossSeveringTop\t" << cross_severing_top << "\r\n";
     of << "crossSeveringStartAngle\t" << cross_severing_start_angle << "\r\n";
     of << "########## Edge catastrophe specification ####\r\n";
-    map<string, double>::iterator it;
+    std::map<std::string, double>::iterator it;
     of << "########################\r\n";
     of << "edgNumber\t" << edg_number << "\r\n";
     for (it = edg_cat_map.begin(); it != edg_cat_map.end(); it++)
@@ -172,7 +172,7 @@ bool Parameters::write_to_file()
 }
 
 template <class T>
-inline void load_param(bool& recognized, ifstream& file, string& id, const char* tag, T& target)
+inline void load_param(bool& recognized, std::ifstream& file, std::string& id, const char* tag, T& target)
 {
     if (!recognized)
     {
@@ -186,15 +186,19 @@ inline void load_param(bool& recognized, ifstream& file, string& id, const char*
 }
 
 template <class T>
-inline void load_param_maps(
-bool& recognized, ifstream& file, string& id, const char* tag, T& target, map<string, T>& edg_cat_map)
+inline void load_param_maps(bool& recognized,
+                            std::ifstream& file,
+                            std::string& id,
+                            const char* tag,
+                            T& target,
+                            std::map<std::string, T>& edg_cat_map)
 {
     if (!recognized)
     {
         if (id == tag)
         {
             file >> target;
-            string key{ tag };
+            std::string key{ tag };
             edg_cat_map[key] = target;
             recognized = true;
         }
@@ -203,7 +207,7 @@ bool& recognized, ifstream& file, string& id, const char* tag, T& target, map<st
 }
 
 template <class T>
-inline void load_param_random(bool& recognized, ifstream& file, string& id, const char* tag, T& target)
+inline void load_param_random(bool& recognized, std::ifstream& file, std::string& id, const char* tag, T& target)
 {
     std::stringstream ss;
     if (!recognized)
@@ -212,12 +216,12 @@ inline void load_param_random(bool& recognized, ifstream& file, string& id, cons
         {
             if (id == "random_seed")
             {
-                string temp;
+                std::string temp;
                 file >> temp;
                 std::string ulong_max{ std::to_string(ULONG_MAX) };
                 while (temp > ulong_max)
                 {
-                    cout << temp << " Bigger than" << ulong_max << endl;
+                    std::cout << temp << " Bigger than" << ulong_max << std::endl;
                     temp = temp.substr(1);
                 }
                 ss.str(temp);
@@ -225,7 +229,7 @@ inline void load_param_random(bool& recognized, ifstream& file, string& id, cons
             }
             else
             {
-                cout << "Using loadParamRandom for the wrong parameter: " << id << ", quitting.\n";
+                std::cout << "Using loadParamRandom for the wrong parameter: " << id << ", quitting.\n";
                 exit(-1);
             }
             recognized = true;
@@ -236,15 +240,20 @@ inline void load_param_random(bool& recognized, ifstream& file, string& id, cons
 }
 
 template <class T>
-inline void load_param_enum_text(
-bool& recognized, ifstream& file, string& id, const char* tag, T& target, string* compare_list, T compare_count)
+inline void load_param_enum_text(bool& recognized,
+                                 std::ifstream& file,
+                                 std::string& id,
+                                 const char* tag,
+                                 T& target,
+                                 std::string* compare_list,
+                                 T compare_count)
 {
     if (!recognized)
     {
         if (id == tag)
         {
             int i = 0;
-            string temp;
+            std::string temp;
             file >> temp;
             // TODO: Fragile - refactor as a priority.
             while (i < static_cast<int>(compare_count))
@@ -259,7 +268,7 @@ bool& recognized, ifstream& file, string& id, const char* tag, T& target, string
             // TODO: Fragile - refactor as a priority.
             if (i == static_cast<int>(compare_count))
             {
-                cerr << "ERROR: No valid value for " << tag << ": " << temp << "\n";
+                std::cerr << "ERROR: No valid value for " << tag << ": " << temp << "\n";
                 exit(-1);
             }
             recognized = true;
@@ -275,20 +284,20 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
         return false;
     }
 
-    ifstream par_file;
+    std::ifstream par_file;
     par_file.open(pf);
     if (!par_file.good())
     {
-        cerr << "Could not open parameter file [" << pf << "].\n";
+        std::cerr << "Could not open parameter file [" << pf << "].\n";
         return false;
     }
 
     if (show_output == 1)
     {
-        cout << "Reading parameter file [" << pf << "]\n";
+        std::cout << "Reading parameter file [" << pf << "]\n";
     }
 
-    string id;
+    std::string id;
     bool recognized;
     while (par_file.good())
     {
@@ -375,7 +384,7 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
             for (int edg = 1; edg <= edg_number; edg++)
             {
                 double edg_cat_val;
-                string edg_cat_type1 = "edgCat_" + std::to_string(edg);
+                std::string edg_cat_type1 = "edgCat_" + std::to_string(edg);
                 char* edg_cat_type = new char[edg_cat_type1.length() + 1];
                 strcpy(edg_cat_type, edg_cat_type1.c_str());
                 load_param_maps(recognized, par_file, id, edg_cat_type, edg_cat_val, edg_cat_map);
@@ -386,7 +395,7 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
             for (int face = 1; face <= face_number; face++)
             {
                 double face_cat_val;
-                string face_cat_type1 = "faceCat_" + std::to_string(face);
+                std::string face_cat_type1 = "faceCat_" + std::to_string(face);
                 char* face_cat_type = new char[face_cat_type1.length() + 1];
                 strcpy(face_cat_type, face_cat_type1.c_str());
                 load_param_maps(recognized, par_file, id, face_cat_type, face_cat_val, face_cat_map);
@@ -394,7 +403,7 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
             }
             if (!recognized)
             {
-                cerr << "Parameter not recognized: " << id << "\n";
+                std::cerr << "Parameter not recognized: " << id << "\n";
             }
             getline(par_file, id);
         }
@@ -402,7 +411,7 @@ bool Parameters::read_from_file(const char* pf, bool initial_run)
 
     if (show_output == 1)
     {
-        cout << "Finished loading parameters.\n";
+        std::cout << "Finished loading parameters.\n";
     }
 
     return true;
@@ -418,7 +427,7 @@ void Parameters::verify_parameters()
     // treadmilling speed is not allowed to exceed the plus-end velocity
     if (v_tm >= v_plus)
     {
-        cerr
+        std::cerr
         << "ERROR: treadmilling velocity larger than growth velocity. Microtubule growth is not possible. Exiting.\n";
         exit(-1);
     }
@@ -426,8 +435,9 @@ void Parameters::verify_parameters()
     // minus-end velocity is not allowed to exceed the plus-end velocity
     if (v_min >= v_plus)
     {
-        cerr << "ERROR: Shrinking microtubules overtake growing microtubules. This will lead to queueing problems. "
-                "Exiting.\n";
+        std::cerr
+        << "ERROR: Shrinking microtubules overtake growing microtubules. This will lead to queueing problems. "
+           "Exiting.\n";
         exit(-1);
     }
 
@@ -435,7 +445,7 @@ void Parameters::verify_parameters()
     if ((v_plus <= 0) || (v_tm < 0) || (k_cat < 0) || (k_res < 0) || (k_nuc < 0) || (k_sev < 0) || (k_cross < 0)
         || (pool_density < 0))
     {
-        cerr << "Only vMin is allowed to be negative. Exiting to avoid nonsensical results.\n";
+        std::cerr << "Only vMin is allowed to be negative. Exiting to avoid nonsensical results.\n";
         exit(-1);
     }
 
@@ -444,8 +454,8 @@ void Parameters::verify_parameters()
     {
         if ((pool_density <= 0) || (pool_density > VERY_LARGE))
         {
-            cerr << "ERROR [finite tubulin pool]: maximum density is out of range (0 : VERY_LARGE) :" << pool_density
-                 << "\n";
+            std::cerr << "ERROR [finite tubulin pool]: maximum density is out of range (0 : VERY_LARGE) :"
+                      << pool_density << "\n";
             exit(-1);
         }
     }
@@ -455,7 +465,7 @@ void Parameters::verify_parameters()
     {
         if (movie_frame_interval < ZERO_CUTOFF)
         {
-            cerr << "ERROR: movie recording cannot be enabled without specifying 'movieFrameInterval'\n";
+            std::cerr << "ERROR: movie recording cannot be enabled without specifying 'movieFrameInterval'\n";
             exit(-1);
         }
     }
@@ -467,7 +477,7 @@ void Parameters::verify_parameters()
             break;
 
         default:
-            cout << "Unknown nucleationType. Aborting.\n";
+            std::cout << "Unknown nucleationType. Aborting.\n";
             exit(-1);
             break;
     }
@@ -549,7 +559,7 @@ bool Parameters::calc_theory_parameters(void)
                 // proportional catastrophe is disabled
                 else
                 {
-                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(max(ma_rad, cs_rad));
+                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(std::max(ma_rad, cs_rad));
                 }
             }
 
@@ -572,7 +582,7 @@ bool Parameters::calc_theory_parameters(void)
                 // proportional catastrophe is enabled
                 if (proportional_catastrophes)
                 {
-                    double temp = max(0., cs_rad);
+                    double temp = std::max(0., cs_rad);
                     c0_calc = (4.0 / PI) * 2.0 * induced_catastrophe_fraction
                               * (1.0 - sin(temp) + (temp - cs_rad) * cos(temp)) / (PI - 2.0 * cs_rad);
                 }
@@ -580,7 +590,7 @@ bool Parameters::calc_theory_parameters(void)
                 // proportional catastrophe is disabled
                 else
                 {
-                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(max(cs_rad, 0.));
+                    c0_calc = (4.0 / PI) * induced_catastrophe_fraction * cos(std::max(cs_rad, 0.));
                 }
             }
 
@@ -595,7 +605,7 @@ bool Parameters::calc_theory_parameters(void)
                     // proportional catastrophe is enabled
                     if (proportional_catastrophes)
                     {
-                        double left_boundary = max(0., cs_rad);
+                        double left_boundary = std::max(0., cs_rad);
                         z0_calc -= (4.0 / PI) * 2.0 * induced_catastrophe_fraction
                                    * ((left_boundary - cs_rad) * cos(left_boundary) - (ma_rad - cs_rad) * cos(ma_rad)
                                       - sin(left_boundary) + sin(ma_rad))
@@ -621,8 +631,8 @@ bool Parameters::calc_theory_parameters(void)
             break;
 
         default:
-            cerr << "no function to calculate z0, c0, x0 etc. (interactionType = " << static_cast<int>(interaction_type)
-                 << ")\n";
+            std::cerr << "no function to calculate z0, c0, x0 etc. (interactionType = "
+                      << static_cast<int>(interaction_type) << ")\n";
             return false;
     }
 
@@ -634,13 +644,13 @@ bool Parameters::calc_theory_parameters(void)
 
     if (show_output == 1)
     {
-        cout << "===============================================" << endl;
-        cout << " Calculated theory parameters" << endl;
-        cout << "===============================================" << endl;
-        cout << "l0 = " << l0 << endl;
-        cout << "lavg = " << -1. / lavg_inv << endl;
-        cout << "G_0 = -l0/lavg = " << g_0 << endl;
-        cout << "===============================================" << endl;
+        std::cout << "===============================================" << std::endl;
+        std::cout << " Calculated theory parameters" << std::endl;
+        std::cout << "===============================================" << std::endl;
+        std::cout << "l0 = " << l0 << std::endl;
+        std::cout << "lavg = " << -1. / lavg_inv << std::endl;
+        std::cout << "G_0 = -l0/lavg = " << g_0 << std::endl;
+        std::cout << "===============================================" << std::endl;
     }
 
     return (true);

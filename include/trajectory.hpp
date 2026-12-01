@@ -40,7 +40,7 @@ class Trajectory: public DLBaseItem<Trajectory>
     const SurfaceVector base;
     const double length;
 
-    vector<PointAtEdge> end_point;
+    std::vector<PointAtEdge> end_point;
     TrajectoryVector this_tr;
 
     // trajectoryVector of the connecting trajectory at the zero end
@@ -62,7 +62,7 @@ class Trajectory: public DLBaseItem<Trajectory>
     // regular catastrophe value at the trajectory far end
     double next_trp_cat;
 
-    multimap<double, Intersection> intersections;
+    std::multimap<double, Intersection> intersections;
 
     // sorted list of all intersections
     IntersectionItr wall_end()
@@ -78,7 +78,7 @@ class Trajectory: public DLBaseItem<Trajectory>
         return intersections.begin();
     }
 
-    explicit Trajectory(SurfaceVector, vector<PointAtEdge>, double);
+    explicit Trajectory(SurfaceVector, std::vector<PointAtEdge>, double);
     ~Trajectory();
 
     bool integrity_check();
@@ -91,7 +91,7 @@ class Trajectory: public DLBaseItem<Trajectory>
     void conditional_remove();
 
     // list of pointers to associated segments
-    list<Segment*> segments;
+    std::list<Segment*> segments;
 
     // inserts a segment into the list
     TrjSegmentTag insert_segment(Segment*);
@@ -100,7 +100,7 @@ class Trajectory: public DLBaseItem<Trajectory>
     void remove_segment(TrjSegmentTag);
 
     // list of pointers to associated tips
-    list<MTTip*> notification_list;
+    std::list<MTTip*> notification_list;
 
     // insert a tip for  notifications
     TrjMTTipTag register_for_notifications(MTTip*);

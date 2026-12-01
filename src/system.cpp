@@ -105,9 +105,9 @@ double System::multi_pcross(int npar, int ncoll, double x_single, double z_singl
 
     for (i = 0; i <= npar; i++)
     {
-        for (j = max(0, i - ncoll); j <= max(0, i - 1); j++)
+        for (j = std::max(0, i - ncoll); j <= std::max(0, i - 1); j++)
         {
-            total_sum += (npar + 1 - i) * binomial_table[ncoll][i - j] * binomial_table[max(0, i - 1)][j]
+            total_sum += (npar + 1 - i) * binomial_table[ncoll][i - j] * binomial_table[std::max(0, i - 1)][j]
                          * pow(x_single, 2 * j + ncoll - i) * pow(z_single, 2 * (i - j));
         }
     }
@@ -124,7 +124,7 @@ double System::multi_pzip(int n_par, int n_coll, double x_single, double z_singl
     {
         for (j = 0; j <= n_coll - 1; j++)
         {
-            for (k = max(0, i - j); k <= i; k++)
+            for (k = std::max(0, i - j); k <= i; k++)
             {
                 total_sum += binomial_table[j][i - k] * binomial_table[i][k] * pow(x_single, 2 * k + j - i)
                              * pow(z_single, 2 * (i - k) + 1);
@@ -249,8 +249,10 @@ CollisionType System::collision_result(double angle, int n_parallel, int n_cross
         case BundleType::MULTI_COLLISION:
 
             double pcross = 1.0 - pcat - pzip;
-            double multi_px = multi_pcross(min(n_parallel, MAXBINOM - 1), min(n_cross, MAXBINOM - 1), pcross, pzip);
-            double multi_pz = multi_pzip(min(n_parallel, MAXBINOM - 1), min(n_cross, MAXBINOM - 1), pcross, pzip);
+            double multi_px
+            = multi_pcross(std::min(n_parallel, MAXBINOM - 1), std::min(n_cross, MAXBINOM - 1), pcross, pzip);
+            double multi_pz
+            = multi_pzip(std::min(n_parallel, MAXBINOM - 1), std::min(n_cross, MAXBINOM - 1), pcross, pzip);
 
             if (rand < multi_px)
             {
@@ -365,7 +367,7 @@ System::~System()
     return;
 }
 
-void System::run(double sim_time, string& c_s, string& m_s)
+void System::run(double sim_time, std::string& c_s, std::string& m_s)
 {
     int wall_time_polling_counter(0);
     int memory_polling_counter(0);
@@ -373,9 +375,9 @@ void System::run(double sim_time, string& c_s, string& m_s)
 
     if (p.show_output == 1)
     {
-        cout << "===============================================" << endl;
-        cout << " Time stamped simulation output " << endl;
-        cout << "===============================================" << endl;
+        std::cout << "===============================================" << std::endl;
+        std::cout << " Time stamped simulation output " << std::endl;
+        std::cout << "===============================================" << std::endl;
     }
 
     while (!stop_signal)
@@ -385,7 +387,7 @@ void System::run(double sim_time, string& c_s, string& m_s)
             if (difftime(time(nullptr), wall_clock_start_time) >= p.wall_clock_limit)
             {
                 // time's up; send a stop signal
-                cerr << "Wall clock limit (" << p.wall_clock_limit << " seconds) reached. Stopping.\n";
+                std::cerr << "Wall clock limit (" << p.wall_clock_limit << " seconds) reached. Stopping.\n";
                 time_queue.push_global(system_time, GlobalEventType::STOP);
 
                 // write final snapshot when running out of time.
@@ -405,7 +407,7 @@ void System::run(double sim_time, string& c_s, string& m_s)
         {
             if (estimate_memory_footprint() > 1024 * 1024 * p.memory_limit)
             {
-                cerr << "Memory limit (approx. " << p.memory_limit << " MB) reached. Stopping.\n";
+                std::cerr << "Memory limit (approx. " << p.memory_limit << " MB) reached. Stopping.\n";
                 time_queue.push_global(system_time, GlobalEventType::STOP);
 
                 // emergency exit the program
@@ -463,10 +465,11 @@ int System::estimate_memory_footprint()
     // calculate memory in use
     int total(0);
     total += (growing_mts.size() + shrinking_mts.size()) * (sizeof(Microtubule) + 2 * sizeof(MTTip*));
-    total += event_descriptor_map.size() * (sizeof(pair<EventDescriptorIndex, EventDescriptor*>) + 3 * sizeof(void*));
+    total
+    += event_descriptor_map.size() * (sizeof(std::pair<EventDescriptorIndex, EventDescriptor*>) + 3 * sizeof(void*));
     total += count_segments * (sizeof(Segment) + sizeof(Segment*));
     total += count_trajectories * (sizeof(Trajectory));
-    total += count_intersections * (2 * (sizeof(pair<double, Intersection>) + 3 * sizeof(void*)));
+    total += count_intersections * (2 * (sizeof(std::pair<double, Intersection>) + 3 * sizeof(void*)));
     total += (time_queue.queue.size() + v_plus_queue.queue.size()) * (sizeof(DeterministicEvent) + 2 * sizeof(void*));
     total += measurement_history.size() * sizeof(Measurement);
 
@@ -533,11 +536,11 @@ void System::flush_and_reload(bool refresh_parameter_event)
             tptr = tptr->next();
         }
 
-        if (abs(geometry->regions[ridx]->total_length - region_length) > ZERO_CUTOFF * max(100., region_length))
+        if (abs(geometry->regions[ridx]->total_length - region_length) > ZERO_CUTOFF * std::max(100., region_length))
         {
-            cerr << "Unacceptable drift in region length (drift = "
-                 << abs(geometry->regions[ridx]->total_length - region_length)
-                 << "). Exiting. [try lowering flush interval]\n";
+            std::cerr << "Unacceptable drift in region length (drift = "
+                      << abs(geometry->regions[ridx]->total_length - region_length)
+                      << "). Exiting. [try lowering flush interval]\n";
             emergency_break();
             exit(-1);
         }
@@ -545,10 +548,10 @@ void System::flush_and_reload(bool refresh_parameter_event)
         system_length += region_length;
     }
 
-    if (abs(total_length - system_length) > ZERO_CUTOFF * max(1., total_length))
+    if (abs(total_length - system_length) > ZERO_CUTOFF * std::max(1., total_length))
     {
-        cerr << "Unacceptable drift in system length (drift = " << abs(total_length - system_length)
-             << "). Exiting. [try lowering flush interval]\n";
+        std::cerr << "Unacceptable drift in system length (drift = " << abs(total_length - system_length)
+                  << "). Exiting. [try lowering flush interval]\n";
         emergency_break();
         exit(-1);
     }
@@ -781,8 +784,8 @@ double System::time_to_v_plus(double time)
 void System::advance_time(double new_time)
 {
 #ifdef DBG_SYSTEM
-    cout << "DBG/SYSTEM: advancing time by " << newTime - systemTime << " seconds. New system time is " << newTime
-         << ".\n";
+    std::cout << "DBG/SYSTEM: advancing time by " << newTime - systemTime << " seconds. New system time is " << newTime
+              << ".\n";
 #endif
 
     // make a jump in time step (taking advantage of using event-driven algorithm)
@@ -825,7 +828,7 @@ void System::update_all(bool force_update)
         {
             if ((mt->segments.first()->end - mt->segments.first()->start) * mt->segments.first()->dir < -ZERO_CUTOFF)
             {
-                cerr << "ERROR: negative segment length after updating.\n";
+                std::cerr << "ERROR: negative segment length after updating.\n";
                 exit(-1);
             }
         }
@@ -844,7 +847,7 @@ void System::update_all(bool force_update)
         {
             if ((mt->segments.first()->end - mt->segments.first()->start) * mt->segments.first()->dir < -ZERO_CUTOFF)
             {
-                cerr << "ERROR: negative segment length after updating.\n";
+                std::cerr << "ERROR: negative segment length after updating.\n";
                 exit(-1);
             }
         }
@@ -857,8 +860,8 @@ void System::update_all(bool force_update)
 
 void System::next_event()
 {
-    double tq_value = numeric_limits<double>::max();
-    double dq_value = numeric_limits<double>::max();
+    double tq_value = std::numeric_limits<double>::max();
+    double dq_value = std::numeric_limits<double>::max();
 
     // maybe clean up a little
     if (!time_queue.empty())
@@ -925,14 +928,15 @@ void System::next_event()
 
         if (event.info_idx != -1)
         {
-            map<EventDescriptorIndex, EventDescriptor*>::iterator event_itr = event_descriptor_map.find(event.info_idx);
+            std::map<EventDescriptorIndex, EventDescriptor*>::iterator event_itr
+            = event_descriptor_map.find(event.info_idx);
 
             // whether the tip still exists and the tag still matches (valid event)
             if ((event_itr != event_descriptor_map.end()) && (event_itr->second->tag == event.tag))
             {
 #ifdef DBG_EVENT
-                cout << "DBG/Event: executing deterministic event [time=" << event.eventTimeDist
-                     << ", type=" << eventItr->second->type << ", tag=" << event.tag << "]\n";
+                std::cout << "DBG/Event: executing deterministic event [time=" << event.eventTimeDist
+                          << ", type=" << eventItr->second->type << ", tag=" << event.tag << "]\n";
 #endif
 
                 total_valid_d_event_count++;
@@ -946,7 +950,7 @@ void System::next_event()
             {
                 total_invalid_d_event_count++;
 #ifdef DBG_EVENT
-                cout << "DBG/Event: Event is no longer valid. [tag= " << event.tag << "]\n";
+                std::cout << "DBG/Event: Event is no longer valid. [tag= " << event.tag << "]\n";
 #endif
             }
         }
@@ -955,8 +959,8 @@ void System::next_event()
         else
         {
 #ifdef DBG_EVENT
-            cout << "DBG/Event: executing global event [time=" << event.eventTimeDist << ", type=" << event.global_type
-                 << "]\n";
+            std::cout << "DBG/Event: executing global event [time=" << event.eventTimeDist
+                      << ", type=" << event.global_type << "]\n";
 #endif
 
             advance_time(event.event_time_dist);
@@ -1138,7 +1142,7 @@ void System::handle_severing_event()
     }
     else
     {
-        cerr << "ERROR (non-fatal): severing position outside total MT length. Ignoring event.\n";
+        std::cerr << "ERROR (non-fatal): severing position outside total MT length. Ignoring event.\n";
     }
 
     return;
@@ -1214,7 +1218,7 @@ void System::random_position_on_microtubule(double& random_pos, Segment*& random
 
     // Now that the area has been selected, cycle over trajectories and their segments
     Trajectory* trptr(nullptr);
-    list<Segment*>::iterator seg;
+    std::list<Segment*>::iterator seg;
     double temp(0.0);
     bool stop_flag(false);
     // Again, let the search direction depend on the expected position
@@ -1253,7 +1257,7 @@ void System::random_position_on_microtubule(double& random_pos, Segment*& random
             // if we ran out of trajectories, something is wrong. This could happen due to numerical inaccuracies.
             if (trptr->next() == nullptr)
             {
-                cerr << "Rare event: cutting on the edge\n";
+                std::cerr << "Rare event: cutting on the edge\n";
                 seg--;
                 cut_length -= ZERO_CUTOFF;
                 break;
@@ -1294,7 +1298,7 @@ void System::random_position_on_microtubule(double& random_pos, Segment*& random
 
             if (trptr->previous() == nullptr)
             {
-                cerr << "Rare event: cutting on the edge\n";
+                std::cerr << "Rare event: cutting on the edge\n";
                 seg++;
                 cut_length -= ZERO_CUTOFF;
                 break;
@@ -1319,8 +1323,8 @@ void System::handle_severing_at_cross_event()
     OccupiedIntersection* cut_occ_is(nullptr);
     Segment* cut_seg(nullptr);
     int cut_seg_number(0);
-    list<Segment*>::iterator test_seg;
-    list<Segment*>::iterator final_test_seg;
+    std::list<Segment*>::iterator test_seg;
+    std::list<Segment*>::iterator final_test_seg;
 
     cut_occ_is = occupied_intersection_list.element_address(random_gen.rand_int(occupied_intersection_list.size() - 1));
     if (p.cross_severing_top || (random_gen.rand_int(1) == 0))
@@ -1404,12 +1408,12 @@ void System::handle_severing_at_cross_event()
         }
         else
         {
-            cerr << "ERROR (non-fatal): severing position outside total MT length. Ignoring event.\n";
+            std::cerr << "ERROR (non-fatal): severing position outside total MT length. Ignoring event.\n";
         }
     }
     else
     {
-        cerr << "ERROR (non-fatal): Did not find the right segment. Ignoring event.\n";
+        std::cerr << "ERROR (non-fatal): Did not find the right segment. Ignoring event.\n";
     }
 
     return;
@@ -1611,7 +1615,7 @@ void System::handle_global_event(DeterministicEvent& event)
         case GlobalEventType::STATUS:
             if (!integrity_check())
             {
-                cerr << "Integrity check failed. Exiting.\n";
+                std::cerr << "Integrity check failed. Exiting.\n";
                 exit(-1);
             }
 
@@ -1661,7 +1665,7 @@ void System::handle_global_event(DeterministicEvent& event)
 
             if (p.show_output == 1)
             {
-                cout << "Division plane area: " << geometry->area_ppb << endl;
+                std::cout << "Division plane area: " << geometry->area_ppb << std::endl;
             }
 
             stop_signal = true;
@@ -1670,14 +1674,14 @@ void System::handle_global_event(DeterministicEvent& event)
 
         case GlobalEventType::PARAMETER_CHANGE:
         {
-            cout << "Changing parameters. Reading from file [" << p.new_parameter_file << "]\n";
+            std::cout << "Changing parameters. Reading from file [" << p.new_parameter_file << "]\n";
             flush_and_reload(false);
-            string old_dir = p.output_dir;
+            std::string old_dir = p.output_dir;
             if (p.reinitialize(p.new_parameter_file.c_str()))
             {
                 if (p.output_dir != old_dir)
                 {
-                    cout << "Switching directories.\n";
+                    std::cout << "Switching directories.\n";
                     write_measurements_to_file(0);
                     close_files();
                     initialize_output();
@@ -1705,7 +1709,7 @@ void System::handle_global_event(DeterministicEvent& event)
             }
             else
             {
-                cerr << "Failed to read parameters from file. Exiting.\n";
+                std::cerr << "Failed to read parameters from file. Exiting.\n";
                 emergency_break();
                 exit(-1);
             }
@@ -1716,10 +1720,10 @@ void System::handle_global_event(DeterministicEvent& event)
         }
 
         case GlobalEventType::SIGNAL_PPB:
-            cout << " Starting formation of PPB ...\n";
+            std::cout << " Starting formation of PPB ...\n";
             p.write_to_file();
             p.pp_bk_nuc_fraction = 0.8;
-            cout << p.pp_bk_nuc_fraction << " : " << p.ppb << endl;
+            std::cout << p.pp_bk_nuc_fraction << " : " << p.ppb << std::endl;
             OrderParameters order;
             geometry->get_order_parameters(order);
             Eigen::Vector3d normal_ppb(order.rdirector[0], order.rdirector[1], order.rdirector[2]);
@@ -1779,7 +1783,7 @@ EventDescriptorIndex System::register_event_descriptor(EventDescriptor* ei)
     EventDescriptorIndex index = event_descriptor_id++;
     event_descriptor_map[index] = ei;
 
-    if (event_descriptor_id == numeric_limits<EventDescriptorIndex>::max() - 10)
+    if (event_descriptor_id == std::numeric_limits<EventDescriptorIndex>::max() - 10)
     {
         time_queue.push_global(system_time, GlobalEventType::STOP);
     }
@@ -1795,7 +1799,7 @@ void System::unregister_event_descriptor(EventDescriptorIndex ei)
 
 EventDescriptor* System::get_event_descriptor(EventDescriptorIndex idx)
 {
-    map<EventDescriptorIndex, EventDescriptor*>::iterator itr = event_descriptor_map.find(idx);
+    std::map<EventDescriptorIndex, EventDescriptor*>::iterator itr = event_descriptor_map.find(idx);
     if (itr == event_descriptor_map.end())
     {
         return nullptr;

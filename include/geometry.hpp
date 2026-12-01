@@ -51,8 +51,8 @@ class Geometry
     void call_translator(SurfaceVector&, int, int);
 
     virtual void get_order_parameters(OrderParameters&) = 0;
-    virtual void output_snapshot(ostream&) = 0;
-    virtual void output_order_heat_map(ostream&, vector<double>&, vector<Eigen::Vector3d>&) = 0;
+    virtual void output_snapshot(std::ostream&) = 0;
+    virtual void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&) = 0;
 
     SurfaceVector random_surface_vector();
     TrajectoryVector create_trajectory(const SurfaceVector&);
@@ -76,8 +76,8 @@ class TriMeshGeometry: public Geometry
     TriMeshGeometry(System*);
     TrajectoryVector extend_trajectory(Trajectory*, Direction);
     void get_order_parameters(OrderParameters&);
-    void output_snapshot(ostream&);
-    void output_order_heat_map(ostream&, vector<double>&, vector<Eigen::Vector3d>&);
+    void output_snapshot(std::ostream&);
+    void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&);
 };
 
 #endif // GEOMETRY_HPP

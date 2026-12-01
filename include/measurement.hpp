@@ -31,7 +31,7 @@ class Measurement
     double g_eff_adjust;
 };
 
-ostream& operator<<(ostream&, const Measurement);
-void write_measurement_descriptors(ostream&);
+std::ostream& operator<<(std::ostream&, const Measurement);
+void write_measurement_descriptors(std::ostream&);
 
 #endif // MEASUREMENT_HPP
