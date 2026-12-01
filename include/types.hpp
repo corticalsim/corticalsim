@@ -80,7 +80,7 @@ using TrjMTTipTag = list<MTTip*>::iterator;
 using RegionMTTipTag = list<MTTip*>::iterator;
 
 // new data type definition
-enum class Direction : int
+enum class Direction : std::int32_t
 {
     FORWARD = 1,
     BACKWARD = -1
@@ -88,81 +88,81 @@ enum class Direction : int
 
 extern string direction_type_text[];
 
-enum class DeterministicEventType : int
+enum class DeterministicEventType : std::int32_t
 {
-    NONE = 0,
-    WALL = 1,
-    COLLISION = 2,
-    BACKTRACK = 3,
-    END_OF_SEGMENT = 4,
-    DISAPPEAR = 5
+    NONE,
+    WALL,
+    COLLISION,
+    BACKTRACK,
+    END_OF_SEGMENT,
+    DISAPPEAR
 };
 
-enum class GlobalEventType : int
+enum class GlobalEventType : std::int32_t
 {
     MEASURE = 1,
-    SNAPSHOT = 2,
-    STOP = 3,
-    STATUS = 4,
-    PARAMETER_CHANGE = 5,
-    SIGNAL_PPB = 6
+    SNAPSHOT,
+    STOP,
+    STATUS,
+    PARAMETER_CHANGE,
+    SIGNAL_PPB
 };
 
-enum class StochasticEventType : int
+enum class StochasticEventType : std::int32_t
 {
     CATASTROPHE = 1,
-    RESCUE = 2,
-    KATANIN = 3,
-    SEVERING_AT_CROSS = 4,
-    NUCLEATION = 5
+    RESCUE,
+    KATANIN,
+    SEVERING_AT_CROSS,
+    NUCLEATION
 };
 
-enum class CollisionType : int
+enum class CollisionType : std::int32_t
 {
     ZIPPER = 1,
-    CROSSOVER = 2,
-    INDUCED_CATASTROPHE = 3
+    CROSSOVER,
+    INDUCED_CATASTROPHE
 };
 
-enum class NucleationType : int
+enum class NucleationType : std::int32_t
 {
-    ISOTROPIC = 0,
-    COUNT_LAST = 1
+    ISOTROPIC,
+    COUNT_LAST
 };
 
 extern string nucleation_type_text[];
 
-enum class InteractionType : int
+enum class InteractionType : std::int32_t
 {
-    ZIP_FIRST = 0,
-    CAT_FIRST = 1,
-    COUNT_LAST = 2
+    ZIP_FIRST,
+    CAT_FIRST,
+    COUNT_LAST
 };
 
 extern string interaction_type_text[];
 
-enum class BundleType : int
+enum class BundleType : std::int32_t
 {
-    SIMPLE = 0,
-    STICKY = 1,
-    NO_ZIP = 2,
-    MULTI_COLLISION = 3,
-    NCOLLISION = 4,
-    COUNT_LAST = 5
+    SIMPLE,
+    STICKY,
+    NO_ZIP,
+    MULTI_COLLISION,
+    NCOLLISION,
+    COUNT_LAST
 };
 
 extern string bundle_type_text[];
 
-enum class TipType : int
+enum class TipType : std::int32_t
 {
-    MINUS = 0,
-    PLUS = 1
+    MINUS,
+    PLUS
 };
 
-enum class MTType : int
+enum class MTType : std::int32_t
 {
-    GROWING = 0,
-    SHRINKING = 1
+    GROWING,
+    SHRINKING
 };
 
 #endif // TYPES_HPP
