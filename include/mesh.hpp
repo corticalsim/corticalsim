@@ -22,15 +22,15 @@ class Triangle3D
     Eigen::Vector3d mid_point;
     Eigen::Vector3d given_normal;
 
-    vector<Edge> side;
-    vector<int> vertex_ids;
-    vector<int> intersect_edg;
-    vector<Eigen::Vector3d> vertex;
+    std::vector<Edge> side;
+    std::vector<int> vertex_ids;
+    std::vector<int> intersect_edg;
+    std::vector<Eigen::Vector3d> vertex;
 
-    map<int, int> side_map;
-    map<int, int> side_rev_map;
-    map<int, int> vertex_ids_map;
-    map<int, int> side_to_edge;
+    std::map<int, int> side_map;
+    std::map<int, int> side_rev_map;
+    std::map<int, int> vertex_ids_map;
+    std::map<int, int> side_to_edge;
 
     Triangle3D()
     {
@@ -58,7 +58,7 @@ class Triangle3D
 
 struct EdgeRecord
 {
-    vector<int> key;
+    std::vector<int> key;
     int cell_id;
     int edge_index;
     EdgeRecord* next;
@@ -70,9 +70,9 @@ class EdgeOfficer
 
     int cur;
     double mean_edg_angle;
-    vector<int> elements;
-    vector<int> edge_sp_store;
-    vector<vector<int>> edgeface_store;
+    std::vector<int> elements;
+    std::vector<int> edge_sp_store;
+    std::vector<std::vector<int>> edgeface_store;
 
     EdgeOfficer(int c)
     {
@@ -80,12 +80,12 @@ class EdgeOfficer
         mean_edg_angle = 0.0;
         for (int i = 0; i < 2; i++)
         {
-            edgeface_store.push_back(vector<int>());
+            edgeface_store.push_back(std::vector<int>());
         }
     }
 };
 
-vector<string> split(string, char);
+std::vector<std::string> split(std::string, char);
 
 double find_norm(Eigen::VectorXd&);
 
@@ -93,28 +93,38 @@ bool check_eular(int, int, int);
 
 void pickup_shape(Geometry*);
 
-bool check_surface_orientation(vector<Triangle3D*>&);
+bool check_surface_orientation(std::vector<Triangle3D*>&);
 
-void image_3d_to_2d(vector<Region*>&, vector<Triangle3D*>&, double[]);
+void image_3d_to_2d(std::vector<Region*>&, std::vector<Triangle3D*>&, double[]);
 
-void orient_surface(vector<Vertices*>&, vector<Triangle3D*>&, vector<Triangle3D*>&);
+void orient_surface(std::vector<Vertices*>&, std::vector<Triangle3D*>&, std::vector<Triangle3D*>&);
 
-void connect_with_globe(vector<Vertices*>&, vector<Triangle3D*>&);
+void connect_with_globe(std::vector<Vertices*>&, std::vector<Triangle3D*>&);
 
-void make_graph(int, vector<ElementList*>&, vector<Triangle3D*>&);
+void make_graph(int, std::vector<ElementList*>&, std::vector<Triangle3D*>&);
 
-void edge_descriptors(vector<Vertices*>&, vector<ElementList*>&, vector<Triangle3D*>&);
+void edge_descriptors(std::vector<Vertices*>&, std::vector<ElementList*>&, std::vector<Triangle3D*>&);
 
-void establish_pbc(vector<Vertices*>&, vector<Triangle3D*>&, vector<Triangle3D*>&, vector<ElementList*>&, double);
+void establish_pbc(
+std::vector<Vertices*>&, std::vector<Triangle3D*>&, std::vector<Triangle3D*>&, std::vector<ElementList*>&, double);
 
-void rigid_body_properties(
-vector<Vertices*>&, vector<Triangle3D*>&, Eigen::Vector3d&, Eigen::Vector3d&, Eigen::Vector3d&, Eigen::Vector3d&);
+void rigid_body_properties(std::vector<Vertices*>&,
+                           std::vector<Triangle3D*>&,
+                           Eigen::Vector3d&,
+                           Eigen::Vector3d&,
+                           Eigen::Vector3d&,
+                           Eigen::Vector3d&);
 
-void view_graph(vector<Vertices*>&, vector<Triangle3D*>&, Eigen::Vector3d&, string);
+void view_graph(std::vector<Vertices*>&, std::vector<Triangle3D*>&, Eigen::Vector3d&, std::string);
 
 bool line_plane_intersect(Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d&);
 
-double area_polygon_3d(vector<Vertices>&, Eigen::Vector3d);
+double area_polygon_3d(std::vector<Vertices>&, Eigen::Vector3d);
 
-double intersecting_polygon(
-vector<Vertices>&, vector<Vertices>&, vector<Region*>&, vector<ElementList>&, Eigen::Vector3d, Eigen::Vector3d, string);
+double intersecting_polygon(std::vector<Vertices>&,
+                            std::vector<Vertices>&,
+                            std::vector<Region*>&,
+                            std::vector<ElementList>&,
+                            Eigen::Vector3d,
+                            Eigen::Vector3d,
+                            std::string);

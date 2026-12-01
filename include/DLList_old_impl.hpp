@@ -5,8 +5,6 @@
 #include <new>
 #include "types.hpp"
 
-using namespace std;
-
 // DLList Class v1.0
 // Simon Tindemans, 1/4/2008
 // The DLList class provides a doubly-linked list that gets around a number of problems

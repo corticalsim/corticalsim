@@ -62,9 +62,9 @@ struct ElementList
 
     int mid_point;
     double length;
-    vector<int> nodes;
-    vector<int> shared_element;
-    vector<int> shared_edge;
+    std::vector<int> nodes;
+    std::vector<int> shared_element;
+    std::vector<int> shared_edge;
     double edge_3d_angle;
     Eigen::Vector3d intersection_by_plane;
 

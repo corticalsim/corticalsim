@@ -24,7 +24,7 @@ class System
     CompactList<OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY> occupied_intersection_list;
 #endif
 
-    vector<int> growing_tips_reg;
+    std::vector<int> growing_tips_reg;
 
     Parameters p;
 
@@ -84,7 +84,7 @@ class System
     EventDescriptorIndex event_descriptor_id;
 
     // structure that maps EventDescriptorIDs onto EventDescriptor objects
-    map<EventDescriptorIndex, EventDescriptor*> event_descriptor_map;
+    std::map<EventDescriptorIndex, EventDescriptor*> event_descriptor_map;
 
     // returns a new event descriptor tag
     EventDescriptorIndex register_event_descriptor(EventDescriptor*);
@@ -111,7 +111,7 @@ class System
     void update_all(bool force_update = false);
     void emergency_break();
 
-    void run(double, string&, string&);
+    void run(double, std::string&, std::string&);
     void next_event(void);
     void handle_global_event(DeterministicEvent&);
     void determine_stochastic_event();
@@ -141,12 +141,12 @@ class System
     double multi_pcross(int npar, int ncoll, double x_single, double z_single);
     double multi_pzip(int npar, int ncoll, double x_single, double z_single);
 
-    ofstream parameter_file;
-    ofstream movie_file;
-    ofstream heat_map_file;
-    ofstream measurement_file;
-    ofstream order_director_file;
-    deque<Measurement> measurement_history;
+    std::ofstream parameter_file;
+    std::ofstream movie_file;
+    std::ofstream heat_map_file;
+    std::ofstream measurement_file;
+    std::ofstream order_director_file;
+    std::deque<Measurement> measurement_history;
     bool data_saved;
     void initialize_output();
     void perform_measurement();

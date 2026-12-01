@@ -4,7 +4,7 @@
 #include "segment.hpp"
 #include "system.hpp"
 
-Trajectory::Trajectory(SurfaceVector base_vec, vector<PointAtEdge> end_p, double l):
+Trajectory::Trajectory(SurfaceVector base_vec, std::vector<PointAtEdge> end_p, double l):
     base(base_vec),
     length(l),
     prev_tr(0, Direction::FORWARD, nullptr),
@@ -26,7 +26,7 @@ Trajectory::Trajectory(SurfaceVector base_vec, vector<PointAtEdge> end_p, double
     base.region->geometry->system->count_trajectories++;
 
     // initialize the intersection list of the trajectory
-    intersections.insert(pair<double, Intersection>(-1.0, Intersection()));
+    intersections.insert(std::pair<double, Intersection>(-1.0, Intersection()));
 
     return;
 }
@@ -49,7 +49,7 @@ bool Trajectory::integrity_check()
             if (prev_tr.trajectory->next_tr.trajectory != this)
             {
                 valid = false;
-                cout << "Integrity: trajectory dependency chain broken.\n";
+                std::cout << "Integrity: trajectory dependency chain broken.\n";
             }
         }
         else
@@ -57,7 +57,7 @@ bool Trajectory::integrity_check()
             if (prev_tr.trajectory->prev_tr.trajectory != this)
             {
                 valid = false;
-                cout << "Integrity: trajectory dependency chain broken.\n";
+                std::cout << "Integrity: trajectory dependency chain broken.\n";
             }
         }
     }
@@ -68,7 +68,7 @@ bool Trajectory::integrity_check()
             if (next_tr.trajectory->prev_tr.trajectory != this)
             {
                 valid = false;
-                cout << "Integrity: trajectory dependency chain broken.\n";
+                std::cout << "Integrity: trajectory dependency chain broken.\n";
             }
         }
         else
@@ -76,7 +76,7 @@ bool Trajectory::integrity_check()
             if (next_tr.trajectory->next_tr.trajectory != this)
             {
                 valid = false;
-                cout << "Integrity: trajectory dependency chain broken.\n";
+                std::cout << "Integrity: trajectory dependency chain broken.\n";
             }
         }
     }
@@ -88,12 +88,12 @@ bool Trajectory::integrity_check()
         is++;
         if (is->second.mirror->second.mirror != is)
         {
-            cout << "Integrity: intersection mirroring broken.\n";
+            std::cout << "Integrity: intersection mirroring broken.\n";
             valid = false;
         }
     }
 
-    list<Segment*>::iterator seg_itr(segments.begin());
+    std::list<Segment*>::iterator seg_itr(segments.begin());
 
     while (seg_itr != segments.end())
     {
@@ -120,7 +120,7 @@ bool Trajectory::integrity_check()
     {
         if (is->second.occupancy != 0)
         {
-            cerr << "Detected occupancy " << is->second.occupancy << " (should be zero).\n";
+            std::cerr << "Detected occupancy " << is->second.occupancy << " (should be zero).\n";
             valid = false;
         }
     }
@@ -148,7 +148,7 @@ bool Trajectory::integrity_check()
 
     if (!valid)
     {
-        cerr << "Invalid occupancy count found during integrity check.\n";
+        std::cerr << "Invalid occupancy count found during integrity check.\n";
     }
 
     return valid;
@@ -157,7 +157,7 @@ bool Trajectory::integrity_check()
 double Trajectory::segment_length()
 {
     double sum_length(0.0);
-    list<Segment*>::iterator seg(segments.begin());
+    std::list<Segment*>::iterator seg(segments.begin());
 
     // calculate total length of all the segments present in the trajectory
     while (seg != segments.end())
@@ -170,15 +170,15 @@ double Trajectory::segment_length()
 
 double Trajectory::covered_length()
 {
-    list<Segment*>::iterator seg(segments.begin());
-    list<double> start_points;
-    list<double> end_points;
+    std::list<Segment*>::iterator seg(segments.begin());
+    std::list<double> start_points;
+    std::list<double> end_points;
 
     // store the start and end point locations of segments in two seperate list
     while (seg != segments.end())
     {
-        start_points.push_back(min((**seg).start, (**seg).end));
-        end_points.push_back(max((**seg).start, (**seg).end));
+        start_points.push_back(std::min((**seg).start, (**seg).end));
+        end_points.push_back(std::max((**seg).start, (**seg).end));
         seg++;
     }
 
@@ -193,12 +193,12 @@ double Trajectory::covered_length()
     double current_pos(0.0);
     int occupancy(0);
     double c_length(0.0);
-    list<double>::iterator stepup(start_points.begin());
-    list<double>::iterator stepdown(end_points.begin());
+    std::list<double>::iterator stepup(start_points.begin());
+    std::list<double>::iterator stepdown(end_points.begin());
 
     while (stepdown != end_points.end())
     {
-        current_pos = min(*stepup, *stepdown);
+        current_pos = std::min(*stepup, *stepdown);
 
         // sum up only once and if the trajectory is covered, i.e. avoid multiple addition for bundles
         if (occupancy >= 1)
@@ -228,7 +228,7 @@ double Trajectory::covered_length()
 
 void Trajectory::invalidate_intersection(IntersectionItr& old_is)
 {
-    list<MTTip*>::iterator tip(notification_list.begin());
+    std::list<MTTip*>::iterator tip(notification_list.begin());
 
     // notify all tips on the current trajectory that a previous insertion is invalidated
     while (tip != notification_list.end())
@@ -246,7 +246,7 @@ void Trajectory::new_intersection(IntersectionItr& new_is)
     cout << "DBG/GEOMETRY: Trajectory::newIntersection() called.\n";
 #endif
 
-    list<Segment*>::iterator seg(segments.begin());
+    std::list<Segment*>::iterator seg(segments.begin());
 
     int occupancy(0);
 
@@ -267,7 +267,7 @@ void Trajectory::new_intersection(IntersectionItr& new_is)
     new_is->second.occupancy = occupancy;
 
     // notify all tips on the current trajectory that a new insertion has happened
-    list<MTTip*>::iterator tip(notification_list.begin());
+    std::list<MTTip*>::iterator tip(notification_list.begin());
     while (tip != notification_list.end())
     {
         (**tip).notify_insert(new_is);

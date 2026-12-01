@@ -29,23 +29,23 @@ class Region
     double rot_angle;
     double peri_meter;
     Eigen::Vector2d mid_point;
-    vector<Edge> side;
-    map<int, int> side_map;
-    map<int, int> side_rev_map;
+    std::vector<Edge> side;
+    std::map<int, int> side_map;
+    std::map<int, int> side_rev_map;
     Eigen::Quaternion<double> q;
-    vector<Eigen::Vector2d> vertices;
-    vector<Eigen::Vector3d> orientation;
+    std::vector<Eigen::Vector2d> vertices;
+    std::vector<Eigen::Vector3d> orientation;
     int face_tag;
     int poly_intersect_mark;
-    vector<int> intersect_edg;
+    std::vector<int> intersect_edg;
 
     // list of trajectories on the region
     DLList<Trajectory, TRAJECTORY_GRANULARITY> trajectories;
 
     // tip management functions
-    list<MTTip*> growing_plus_tip_list;
-    list<MTTip*> shrinking_plus_tip_list;
-    list<MTTip*> minus_tip_list;
+    std::list<MTTip*> growing_plus_tip_list;
+    std::list<MTTip*> shrinking_plus_tip_list;
+    std::list<MTTip*> minus_tip_list;
     RegionMTTipTag register_on_region(MTTip*, TipType, MTType);
     void unregister_from_region(RegionMTTipTag, TipType, MTType);
 
@@ -76,10 +76,10 @@ class Region
 
     // vector computation functions (to be implemented in specializations)
     virtual void translate_vector(SurfaceVector&, const double) = 0;
-    virtual void get_trajectory_coordinates(SurfaceVector&, double&, vector<PointAtEdge>&, TrajectoryVector&) = 0;
+    virtual void get_trajectory_coordinates(SurfaceVector&, double&, std::vector<PointAtEdge>&, TrajectoryVector&) = 0;
     virtual double intersection_angle(Trajectory*, Trajectory*) = 0;
-    virtual void output_snapshot(ostream&) = 0;
-    virtual void output_order_heat_map(ostream&, vector<double>&, vector<Eigen::Vector3d>&) = 0;
+    virtual void output_snapshot(std::ostream&) = 0;
+    virtual void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&) = 0;
 
   protected:
 
@@ -104,19 +104,19 @@ class Cartesian: public Region
     Cartesian(Geometry*, double);
 
     virtual SurfaceVector random_surface_vector() = 0;
-    virtual void get_trajectory_coordinates(SurfaceVector&, double&, vector<PointAtEdge>&, TrajectoryVector&) = 0;
+    virtual void get_trajectory_coordinates(SurfaceVector&, double&, std::vector<PointAtEdge>&, TrajectoryVector&) = 0;
     void make_intersection_list(Trajectory*);
     void translate_vector(SurfaceVector&, const double);
     double intersection_angle(Trajectory*, Trajectory*);
 
     void get_order_parameters(OrderParameters&);
-    void get_order_parameters_raw_flat(OrderParametersRaw&, vector<Eigen::Vector3d>&, double);
+    void get_order_parameters_raw_flat(OrderParametersRaw&, std::vector<Eigen::Vector3d>&, double);
     void get_order_parameters_raw_cylinder(OrderParametersRaw&, double, double, double);
 
-    void output_snapshot(ostream&);
-    void output_snapshot_offset(ostream&, double, double);
+    void output_snapshot(std::ostream&);
+    void output_snapshot_offset(std::ostream&, double, double);
 
-    void output_order_heat_map(ostream&, vector<double>&, vector<Eigen::Vector3d>&);
+    void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&);
 };
 
 class Triangle: public Cartesian
@@ -126,7 +126,7 @@ class Triangle: public Cartesian
     Triangle(double, Geometry*);
 
     SurfaceVector random_surface_vector();
-    void get_trajectory_coordinates(SurfaceVector&, double&, vector<PointAtEdge>&, TrajectoryVector&);
+    void get_trajectory_coordinates(SurfaceVector&, double&, std::vector<PointAtEdge>&, TrajectoryVector&);
 };
 
 #endif // REGION_HPP

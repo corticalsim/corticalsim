@@ -19,12 +19,12 @@ class Edge
     Eigen::Vector2d mid_point;
     Eigen::Vector2d b;
     Eigen::Matrix2d a;
-    vector<int> dir;
+    std::vector<int> dir;
     Eigen::Vector2d dir_2d;
-    vector<int> orientation;
+    std::vector<int> orientation;
 
-    map<int, int> orientation_map;
-    map<int, int> exclude_point_map;
+    std::map<int, int> orientation_map;
+    std::map<int, int> exclude_point_map;
 
     Edge()
     {

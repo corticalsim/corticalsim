@@ -6,7 +6,7 @@
 #include "linalg.hpp"
 
 // initialize edge
-void ini_edge_record(struct EdgeRecord* head, vector<int>& v, int cid, int fid)
+void ini_edge_record(struct EdgeRecord* head, std::vector<int>& v, int cid, int fid)
 {
 
     for (int i = 0; i < 2; i++)
@@ -20,7 +20,7 @@ void ini_edge_record(struct EdgeRecord* head, vector<int>& v, int cid, int fid)
 }
 
 // appending edge
-void add_edge_record(struct EdgeRecord* head, vector<int>& v, int cid, int fid)
+void add_edge_record(struct EdgeRecord* head, std::vector<int>& v, int cid, int fid)
 {
     EdgeRecord* newedge_record = new EdgeRecord;
     newedge_record->key = v;
@@ -60,29 +60,29 @@ void display(struct EdgeRecord* head)
     int list_count(0);
     while (list)
     {
-        cout << "-----------------------------" << endl;
-        cout << "Member: " << list_count << endl;
-        cout << "-----------------------------" << endl;
+        std::cout << "-----------------------------" << std::endl;
+        std::cout << "Member: " << list_count << std::endl;
+        std::cout << "-----------------------------" << std::endl;
 
-        cout << "The key ids: ";
+        std::cout << "The key ids: ";
         for (int i = 0; i < 2; i++)
         {
-            cout << list->key[i] << " ";
+            std::cout << list->key[i] << " ";
         }
 
-        cout << endl;
-        cout << "The cell_id: " << list->cell_id << endl;
-        cout << "The face_index: " << list->edge_index << endl;
+        std::cout << std::endl;
+        std::cout << "The cell_id: " << list->cell_id << std::endl;
+        std::cout << "The face_index: " << list->edge_index << std::endl;
         list = list->next;
         list_count++;
     }
-    cout << endl;
+    std::cout << std::endl;
 }
 
 // bin-sorting
 void edge_sort(EdgeRecord** e_list, int node_max)
 {
-    vector<int> v1;
+    std::vector<int> v1;
     for (int i = 0; i < 2; i++)
     {
         v1.push_back(0);
@@ -134,7 +134,7 @@ void edge_sort(EdgeRecord** e_list, int node_max)
 }
 
 // connectivity establishment
-void find_connectivity(EdgeRecord** f_list, vector<ElementList*>& e_list)
+void find_connectivity(EdgeRecord** f_list, std::vector<ElementList*>& e_list)
 {
     EdgeRecord* edge = *f_list;
     int ecount(0);
@@ -171,22 +171,22 @@ void pickup_shape(Geometry* g)
     // load input triangle mesh
 
     // on which cell to simulate ?
-    string cell_index(g->system->p.geom_param);
+    std::string cell_index(g->system->p.geom_param);
 
     // get show mesh condition
     int show_mesh(g->system->p.show_mesh);
 
     // get name of the input triangle mesh to be imported
-    string in_file(g->system->p.geometry);
+    std::string in_file(g->system->p.geometry);
 
     // scale the mesh, if asked
     double size_factor(g->system->p.geometry_scale_factor);
 
     // global vertex list
-    vector<Vertices*> gvertex;
+    std::vector<Vertices*> gvertex;
 
     // all triangle elemet list
-    vector<Triangle3D*> element_3d;
+    std::vector<Triangle3D*> element_3d;
 
     // centroid/principle-axis of the cell
     Eigen::Vector3d centroid(0.0, 0.0, 0.0);
@@ -195,13 +195,13 @@ void pickup_shape(Geometry* g)
     Eigen::Vector3d ax_c(0.0, 0.0, 0.0);
 
     // list of triangle-edges to be detected
-    vector<ElementList*> e_list;
+    std::vector<ElementList*> e_list;
 
     int a0(0), a1(0), a2(0);
     int vmax(0), trimax(0), spf(0), cur(0);
-    string str;
+    std::string str;
 
-    string filename;
+    std::string filename;
     double x(0), y(0), z(0), e_norm, e_ang(0.0);
 
     if (in_file == "cubeReal")
@@ -458,11 +458,11 @@ void pickup_shape(Geometry* g)
     else
     {
         // get input mest file path
-        string input_mesh_file = g->system->p.input_dir + "/" + g->system->p.geometry + "/" + in_file + ".dat";
+        std::string input_mesh_file = g->system->p.input_dir + "/" + g->system->p.geometry + "/" + in_file + ".dat";
 
         // open input mesh file
-        fstream fp;
-        fp.open(input_mesh_file.c_str(), ios::in);
+        std::fstream fp;
+        fp.open(input_mesh_file.c_str(), std::ios::in);
 
         fp >> vmax >> trimax;
 
@@ -519,7 +519,7 @@ void pickup_shape(Geometry* g)
     bool convex(check_eular(f, v, e));
 
     // copy triangle elements for viewing mesh (visualization in meshLab)
-    vector<Triangle3D*> view_triangle;
+    std::vector<Triangle3D*> view_triangle;
     for (size_t i = 0; i < element_3d.size(); i++)
     {
         view_triangle.push_back(new Triangle3D());
@@ -567,52 +567,52 @@ void pickup_shape(Geometry* g)
     // show mesh in enabled
     if (show_mesh == 1)
     {
-        cout << "============================================" << endl;
+        std::cout << "============================================" << std::endl;
 
         // show principle axis
-        cout << "Principle Axis ---> (" << principle_axis(0, 0) << "," << principle_axis(1, 0) << ","
-             << principle_axis(2, 0) << ")" << endl;
+        std::cout << "Principle Axis ---> (" << principle_axis(0, 0) << "," << principle_axis(1, 0) << ","
+                  << principle_axis(2, 0) << ")" << std::endl;
 
         // show the numer of triangles, vertices and edges
-        cout << "F = " << f << " V = " << v << " E = " << e << endl;
+        std::cout << "F = " << f << " V = " << v << " E = " << e << std::endl;
 
         // mesh is non-convex
         if (!convex)
         {
-            cout << "The surface mesh is non-Euler" << endl;
+            std::cout << "The surface mesh is non-Euler" << std::endl;
         }
 
         // mesh in convex
         else
         {
-            cout << "The surface mesh is Euler" << endl;
+            std::cout << "The surface mesh is Euler" << std::endl;
         }
 
         if (surface_oriented)
         {
-            cout << "Surface oriented (outwards) successfully" << endl;
+            std::cout << "Surface oriented (outwards) successfully" << std::endl;
         }
 
-        cout << "============================================" << endl;
+        std::cout << "============================================" << std::endl;
     }
 
     // summary of the mesh properties
-    fstream fp;
-    filename = g->system->p.output_dir + "/" + g->system->p.geometry + "/outputData" + string("/MeshInfo.txt");
-    fp.open(filename.c_str(), ios::out);
+    std::fstream fp;
+    filename = g->system->p.output_dir + "/" + g->system->p.geometry + "/outputData" + std::string("/MeshInfo.txt");
+    fp.open(filename.c_str(), std::ios::out);
 
-    fp << "CellIndex\t" << g->system->p.geom_param << endl;
-    fp << "TriangleNumbers\t" << element_3d.size() << endl;
-    fp << "Centroid\t" << centroid(0, 0) << "," << centroid(1, 0) << "," << centroid(2, 0) << endl;
-    fp << "PA\t" << principle_axis(0, 0) << "," << principle_axis(1, 0) << "," << principle_axis(2, 0) << endl;
-    fp << "PB\t" << ax_b(0, 0) << "," << ax_b(1, 0) << "," << ax_b(2, 0) << endl;
-    fp << "PC\t" << ax_c(0, 0) << "," << ax_c(1, 0) << "," << ax_c(2, 0) << endl;
-    fp << "Area\t" << total_area << endl;
+    fp << "CellIndex\t" << g->system->p.geom_param << std::endl;
+    fp << "TriangleNumbers\t" << element_3d.size() << std::endl;
+    fp << "Centroid\t" << centroid(0, 0) << "," << centroid(1, 0) << "," << centroid(2, 0) << std::endl;
+    fp << "PA\t" << principle_axis(0, 0) << "," << principle_axis(1, 0) << "," << principle_axis(2, 0) << std::endl;
+    fp << "PB\t" << ax_b(0, 0) << "," << ax_b(1, 0) << "," << ax_b(2, 0) << std::endl;
+    fp << "PC\t" << ax_c(0, 0) << "," << ax_c(1, 0) << "," << ax_c(2, 0) << std::endl;
+    fp << "Area\t" << total_area << std::endl;
 
     fp.close();
 
     // starting simulation on the surface-mesh
-    map<string, double>::iterator it;
+    std::map<std::string, double>::iterator it;
 
     // list of edge catastrophe values
     int edg_number = g->system->p.edg_cat_map.size();
@@ -624,7 +624,7 @@ void pickup_shape(Geometry* g)
 
     for (it = g->system->p.edg_cat_map.begin(); it != g->system->p.edg_cat_map.end(); it++)
     {
-        vector<string> curr_edg = split(it->first, '_');
+        std::vector<std::string> curr_edg = split(it->first, '_');
         int edg_idx{ std::stoi(curr_edg[1]) };
         double edg_cat_val = it->second;
         p_cat_list[edg_idx] = edg_cat_val;
@@ -639,7 +639,7 @@ void pickup_shape(Geometry* g)
 
     for (it = g->system->p.face_cat_map.begin(); it != g->system->p.face_cat_map.end(); it++)
     {
-        vector<string> curr_face = split(it->first, '_');
+        std::vector<std::string> curr_face = split(it->first, '_');
         int face_idx{ std::stoi(curr_face[1]) };
         double face_cat_val = it->second;
         g->system->p.region_kcat_multiplier[face_idx] = face_cat_val;
@@ -728,15 +728,15 @@ void pickup_shape(Geometry* g)
     return;
 }
 
-void make_graph(int gvertex, vector<ElementList*>& e_list, vector<Triangle3D*>& element_3d)
+void make_graph(int gvertex, std::vector<ElementList*>& e_list, std::vector<Triangle3D*>& element_3d)
 {
     // make the connectivity graph
     void edge_sort(EdgeRecord**, int);
-    void find_connectivity(EdgeRecord**, vector<ElementList*>&);
+    void find_connectivity(EdgeRecord**, std::vector<ElementList*>&);
 
     struct EdgeRecord* edg_list = new EdgeRecord();
 
-    vector<int> v;
+    std::vector<int> v;
     v.push_back(0);
     v.push_back(0);
 
@@ -797,15 +797,17 @@ void make_graph(int gvertex, vector<ElementList*>& e_list, vector<Triangle3D*>& 
     return;
 }
 
-void orient_surface(vector<Vertices*>& gvertex, vector<Triangle3D*>& element_3d, vector<Triangle3D*>& view_triangle)
+void orient_surface(std::vector<Vertices*>& gvertex,
+                    std::vector<Triangle3D*>& element_3d,
+                    std::vector<Triangle3D*>& view_triangle)
 {
     // orient surface normals
-    void correct_orientation(vector<Vertices*>&, Triangle3D*&, Triangle3D*&, int, int, int&);
+    void correct_orientation(std::vector<Vertices*>&, Triangle3D*&, Triangle3D*&, int, int, int&);
 
-    vector<Triangle3D*> triangle_alive;
+    std::vector<Triangle3D*> triangle_alive;
     triangle_alive.push_back(element_3d[0]);
 
-    vector<Triangle3D*> triangle_dead;
+    std::vector<Triangle3D*> triangle_dead;
 
     while (!triangle_alive.empty())
     {
@@ -838,7 +840,7 @@ void orient_surface(vector<Vertices*>& gvertex, vector<Triangle3D*>& element_3d,
 }
 
 void correct_orientation(
-vector<Vertices*>& gvertex, Triangle3D*& next_triangle, Triangle3D*& neigh_triangle, int n1, int n2, int& flip)
+std::vector<Vertices*>& gvertex, Triangle3D*& next_triangle, Triangle3D*& neigh_triangle, int n1, int n2, int& flip)
 {
     if (next_triangle->side[n1].orientation == neigh_triangle->side[n2].orientation)
     {
@@ -853,7 +855,7 @@ vector<Vertices*>& gvertex, Triangle3D*& next_triangle, Triangle3D*& neigh_trian
     return;
 }
 
-bool check_surface_orientation(vector<Triangle3D*>& element_3d)
+bool check_surface_orientation(std::vector<Triangle3D*>& element_3d)
 {
     bool match(false);
     for (size_t i = 0; i < element_3d.size(); i++)
@@ -863,7 +865,7 @@ bool check_surface_orientation(vector<Triangle3D*>& element_3d)
             match = false;
             int n = element_3d[i]->side_map[j];
             int s = element_3d[n]->side_rev_map[i];
-            vector<int> v;
+            std::vector<int> v;
             v.push_back(element_3d[n]->side[s].orientation[1]);
             v.push_back(element_3d[n]->side[s].orientation[0]);
 
@@ -874,7 +876,7 @@ bool check_surface_orientation(vector<Triangle3D*>& element_3d)
 
             if (!match)
             {
-                cout << "Surface not oriented ... emergency exit !!!" << endl;
+                std::cout << "Surface not oriented ... emergency exit !!!" << std::endl;
                 exit(1);
             }
         }
@@ -889,29 +891,30 @@ bool check_eular(int f, int v, int e)
 
     if (!graph)
     {
-        cout << "Inconsistency detected between the nuber of TRIANGLES and EDGES  ... emergency exit !!!" << endl;
+        std::cout << "Inconsistency detected between the nuber of TRIANGLES and EDGES  ... emergency exit !!!"
+                  << std::endl;
         exit(-1);
     }
 
     graph = ((f + v - e) == 2);
     if (!graph)
     {
-        cout << "Euler condition violated ... emergency exit !!!" << endl;
+        std::cout << "Euler condition violated ... emergency exit !!!" << std::endl;
         exit(-1);
     }
 
     return (graph);
 }
 
-void rigid_body_properties(vector<Vertices*>& gvertex,
-                           vector<Triangle3D*>& element_3d,
+void rigid_body_properties(std::vector<Vertices*>& gvertex,
+                           std::vector<Triangle3D*>& element_3d,
                            Eigen::Vector3d& cm,
                            Eigen::Vector3d& pax,
                            Eigen::Vector3d& pbx,
                            Eigen::Vector3d& pcx)
 {
     // rigidBodyProperties
-    vector<Eigen::Vector3d> x_row1, y_row1, z_row1, x_row2, y_row2, z_row2, x_row3, y_row3, z_row3;
+    std::vector<Eigen::Vector3d> x_row1, y_row1, z_row1, x_row2, y_row2, z_row2, x_row3, y_row3, z_row3;
     double x, y, z, x1, y1, z1, x2, y2, z2, x3, y3, z3;
     double x_2, y_2, z_2, xy, xz, yz;
     double x_3, y_3, z_3;
@@ -1074,19 +1077,19 @@ void rigid_body_properties(vector<Vertices*>& gvertex,
     }
 
     // sort principle axis
-    vector<float> orig;
+    std::vector<float> orig;
     for (size_t i = 0; i < 3; ++i)
     {
         orig.push_back(radii(i, 0));
     }
 
     // this is a vector of {value,index} pairs
-    vector<pair<float, size_t>> vp;
+    std::vector<std::pair<float, size_t>> vp;
     vp.reserve(orig.size());
 
     for (size_t i = 0; i != orig.size(); ++i)
     {
-        vp.push_back(make_pair(orig[i], i));
+        vp.push_back(std::make_pair(orig[i], i));
     }
 
     // sorting will put lower values ahead of larger ones, resolving ties using the original index
@@ -1127,7 +1130,9 @@ void rigid_body_properties(vector<Vertices*>& gvertex,
     }
 }
 
-void edge_descriptors(vector<Vertices*>& gvertex, vector<ElementList*>& e_list, vector<Triangle3D*>& element_3d)
+void edge_descriptors(std::vector<Vertices*>& gvertex,
+                      std::vector<ElementList*>& e_list,
+                      std::vector<Triangle3D*>& element_3d)
 {
     // edge descriptors
 
@@ -1161,7 +1166,7 @@ void edge_descriptors(vector<Vertices*>& gvertex, vector<ElementList*>& e_list, 
         signal = element_3d[eno]->given_normal.dot(e);
 
         double acos_corr = element_3d[eno]->given_normal.dot(element_3d[neno]->given_normal);
-        edge_angle = acos(min(max(acos_corr, -1.0), 1.0));
+        edge_angle = acos(std::min(std::max(acos_corr, -1.0), 1.0));
 
         // assign edge bending angle
         element_3d[eno]->side[e_list[i]->shared_edge[0]].edg_bend_angle = edge_angle;
@@ -1203,7 +1208,7 @@ void edge_descriptors(vector<Vertices*>& gvertex, vector<ElementList*>& e_list, 
     }
 }
 
-void connect_with_globe(vector<Vertices*>& gvertex, vector<Triangle3D*>& element_3d)
+void connect_with_globe(std::vector<Vertices*>& gvertex, std::vector<Triangle3D*>& element_3d)
 {
     // link the global coordinates to the triangles
     for (size_t eno = 0; eno < element_3d.size(); eno++)
@@ -1221,7 +1226,7 @@ void connect_with_globe(vector<Vertices*>& gvertex, vector<Triangle3D*>& element
     }
 }
 
-void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, double p_cat_curv_list[])
+void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& element_3d, double p_cat_curv_list[])
 {
     // rotate all the 3d-triangles and put them on x-y plane (normal z-axis)
     Eigen::Vector3d z;
@@ -1331,7 +1336,7 @@ void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, d
 
         if (s <= 0)
         {
-            cout << "Normals not aligned towards z (anti-parallel to) axis !!! emergency exit" << endl;
+            std::cout << "Normals not aligned towards z (anti-parallel to) axis !!! emergency exit" << std::endl;
             exit(-1);
         }
 
@@ -1418,7 +1423,7 @@ void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, d
 
             if (fabs(a1.determinant() * a2.determinant()) <= 0.0)
             {
-                cout << "Affine matrix with Determinant = 0.0, is detected !!! emergency exit" << endl;
+                std::cout << "Affine matrix with Determinant = 0.0, is detected !!! emergency exit" << std::endl;
                 exit(-1);
             }
 
@@ -1456,7 +1461,7 @@ void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, d
         }
 
         // get the orientation axis (required for calculating the order parameter)
-        vector<Eigen::Vector3d> ends_3d;
+        std::vector<Eigen::Vector3d> ends_3d;
         for (int p = 0; p < 2; p++)
         {
             ends_3d.push_back(Eigen::Vector3d(0, 0, 0));
@@ -1511,7 +1516,7 @@ void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, d
             (ends_3d[1](1, 0) - ends_3d[0](1, 0)), (ends_3d[1](2, 0) - ends_3d[0](2, 0));
 
             // change base vector from x-axis[(0,0),(1,0)] to y-axis[(0,0),(0,1)]
-            swap(x, y);
+            std::swap(x, y);
         }
 
         // 3rd base vector (z-axis -> triangle normal map)
@@ -1521,27 +1526,27 @@ void image_3d_to_2d(vector<Region*>& regions, vector<Triangle3D*>& element_3d, d
     }
 }
 
-void view_graph(vector<Vertices*>& gvertex,
-                vector<Triangle3D*>& element_3d,
+void view_graph(std::vector<Vertices*>& gvertex,
+                std::vector<Triangle3D*>& element_3d,
                 Eigen::Vector3d& centroid,
-                string output_dir)
+                std::string output_dir)
 {
-    string filename1(output_dir + "/ViewMeshDefault.off");
-    string filename2(output_dir + "/ViewMeshFaceTag.dat");
-    string filename3(output_dir + "/ViewMeshEdgeTag.dat");
-    fstream fp1, fp2, fp3;
+    std::string filename1(output_dir + "/ViewMeshDefault.off");
+    std::string filename2(output_dir + "/ViewMeshFaceTag.dat");
+    std::string filename3(output_dir + "/ViewMeshEdgeTag.dat");
+    std::fstream fp1, fp2, fp3;
 
-    fp1.open(filename1.c_str(), ios::out);
-    fp2.open(filename2.c_str(), ios::out);
-    fp3.open(filename3.c_str(), ios::out);
+    fp1.open(filename1.c_str(), std::ios::out);
+    fp2.open(filename2.c_str(), std::ios::out);
+    fp3.open(filename3.c_str(), std::ios::out);
 
-    fp1 << "OFF" << endl;
-    fp1 << gvertex.size() << " " << element_3d.size() << " " << 0 << endl;
+    fp1 << "OFF" << std::endl;
+    fp1 << gvertex.size() << " " << element_3d.size() << " " << 0 << std::endl;
 
     for (size_t i = 0; i < gvertex.size(); i++)
     {
         fp1 << gvertex[i]->x + centroid(0, 0) << " " << gvertex[i]->y + centroid(1, 0) << " "
-            << gvertex[i]->z + centroid(2, 0) << endl;
+            << gvertex[i]->z + centroid(2, 0) << std::endl;
     }
 
     for (size_t i = 0; i < element_3d.size(); i++)
@@ -1551,7 +1556,7 @@ void view_graph(vector<Vertices*>& gvertex,
         {
             fp1 << element_3d[i]->vertex_ids[j] << " ";
         }
-        fp1 << endl;
+        fp1 << std::endl;
 
         fp2 << element_3d[i]->face_tag << " ";
         fp3 << element_3d[i]->edge_tag << " ";
@@ -1582,7 +1587,7 @@ Eigen::Vector3d n, Eigen::Vector3d p, Eigen::Vector3d a, Eigen::Vector3d b, Eige
     return (intersect);
 }
 
-double area_polygon_3d(vector<Vertices>& v, Eigen::Vector3d n)
+double area_polygon_3d(std::vector<Vertices>& v, Eigen::Vector3d n)
 {
     size_t v_size(v.size());
     v.push_back(Vertices(v[0].x, v[0].y, v[0].z));
@@ -1670,18 +1675,18 @@ double area_polygon_3d(vector<Vertices>& v, Eigen::Vector3d n)
     return fabs(area);
 }
 
-double intersecting_polygon(vector<Vertices>& polygon,
-                            vector<Vertices>& gvertex,
-                            vector<Region*>& regions,
-                            vector<ElementList>& e_list,
+double intersecting_polygon(std::vector<Vertices>& polygon,
+                            std::vector<Vertices>& gvertex,
+                            std::vector<Region*>& regions,
+                            std::vector<ElementList>& e_list,
                             Eigen::Vector3d np,
                             Eigen::Vector3d cp,
-                            string shape_type)
+                            std::string shape_type)
 {
     double poly_area(0.0);
     if (shape_type == "2D-plane")
     {
-        cout << "2d-plane, so no division plane" << endl;
+        std::cout << "2d-plane, so no division plane" << std::endl;
     }
     else
     {
@@ -1695,7 +1700,7 @@ double intersecting_polygon(vector<Vertices>& polygon,
             regions[eno]->poly_intersect_mark = 0;
         }
 
-        vector<int> intersected_edges;
+        std::vector<int> intersected_edges;
         double x, y, z;
         for (size_t i = 0; i < e_list.size(); i++)
         {
@@ -1733,7 +1738,7 @@ double intersecting_polygon(vector<Vertices>& polygon,
             regions[face_id]->poly_intersect_mark = 1;
         }
 
-        vector<int> polygon_edges;
+        std::vector<int> polygon_edges;
         int start_edge_index = intersected_edges[0];
         int current_edge_index = start_edge_index;
 
@@ -1780,11 +1785,11 @@ double intersecting_polygon(vector<Vertices>& polygon,
     return (poly_area);
 }
 
-vector<string> split(string str, char delimiter)
+std::vector<std::string> split(std::string str, char delimiter)
 {
-    vector<string> internal;
-    stringstream ss(str); // Turn the string into a stream.
-    string tok;
+    std::vector<std::string> internal;
+    std::stringstream ss(str); // Turn the string into a stream.
+    std::string tok;
 
     while (getline(ss, tok, delimiter))
     {
@@ -1795,14 +1800,14 @@ vector<string> split(string str, char delimiter)
 }
 
 /// PBC for 2D-plane and disc
-void establish_pbc(vector<Vertices*>& vertices,
-                   vector<Triangle3D*>& triangles,
-                   vector<Triangle3D*>& view_triangles,
-                   vector<ElementList*>& e_list,
+void establish_pbc(std::vector<Vertices*>& vertices,
+                   std::vector<Triangle3D*>& triangles,
+                   std::vector<Triangle3D*>& view_triangles,
+                   std::vector<ElementList*>& e_list,
                    double size_factor)
 {
     int b_count(0);
-    vector<int> edge_in_mesh, edge_in_boundary;
+    std::vector<int> edge_in_mesh, edge_in_boundary;
 
     /// find the boundary edges
     for (size_t i = 0; i < e_list.size(); i++)
@@ -1866,7 +1871,7 @@ void establish_pbc(vector<Vertices*>& vertices,
         vertices.push_back(new Vertices(vm(0, 0), vm(1, 0), vm(2, 0)));
     }
 
-    vector<double> edge_position_boundary;
+    std::vector<double> edge_position_boundary;
 
     for (size_t i = 0; i < edge_in_boundary.size(); i++)
     {
@@ -1895,18 +1900,18 @@ void establish_pbc(vector<Vertices*>& vertices,
         vertices.pop_back();
     }
 
-    vector<pair<double, int>> vp;
+    std::vector<std::pair<double, int>> vp;
     vp.reserve(edge_position_boundary.size());
 
     for (size_t i = 0; i != edge_position_boundary.size(); i++)
     {
-        vp.push_back(make_pair(edge_position_boundary[i], i));
+        vp.push_back(std::make_pair(edge_position_boundary[i], i));
     }
     edge_position_boundary.clear();
 
     sort(vp.begin(), vp.end());
 
-    vector<int> index_boundary;
+    std::vector<int> index_boundary;
     for (size_t i = 0; i < vp.size(); i++)
     {
         index_boundary.push_back(vp[i].second);
