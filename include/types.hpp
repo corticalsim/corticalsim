@@ -90,79 +90,79 @@ extern string direction_type_text[];
 
 enum class DeterministicEventType : int
 {
-    NONE = 0,
-    WALL = 1,
-    COLLISION = 2,
-    BACKTRACK = 3,
-    END_OF_SEGMENT = 4,
-    DISAPPEAR = 5
+    NONE,
+    WALL,
+    COLLISION,
+    BACKTRACK,
+    END_OF_SEGMENT,
+    DISAPPEAR
 };
 
 enum class GlobalEventType : int
 {
     MEASURE = 1,
-    SNAPSHOT = 2,
-    STOP = 3,
-    STATUS = 4,
-    PARAMETER_CHANGE = 5,
-    SIGNAL_PPB = 6
+    SNAPSHOT,
+    STOP,
+    STATUS,
+    PARAMETER_CHANGE,
+    SIGNAL_PPB
 };
 
 enum class StochasticEventType : int
 {
     CATASTROPHE = 1,
-    RESCUE = 2,
-    KATANIN = 3,
-    SEVERING_AT_CROSS = 4,
-    NUCLEATION = 5
+    RESCUE,
+    KATANIN,
+    SEVERING_AT_CROSS,
+    NUCLEATION
 };
 
 enum class CollisionType : int
 {
     ZIPPER = 1,
-    CROSSOVER = 2,
-    INDUCED_CATASTROPHE = 3
+    CROSSOVER,
+    INDUCED_CATASTROPHE
 };
 
 enum class NucleationType : int
 {
-    ISOTROPIC = 0,
-    COUNT_LAST = 1
+    ISOTROPIC,
+    COUNT_LAST
 };
 
 extern string nucleation_type_text[];
 
 enum class InteractionType : int
 {
-    ZIP_FIRST = 0,
-    CAT_FIRST = 1,
-    COUNT_LAST = 2
+    ZIP_FIRST,
+    CAT_FIRST,
+    COUNT_LAST
 };
 
 extern string interaction_type_text[];
 
 enum class BundleType : int
 {
-    SIMPLE = 0,
-    STICKY = 1,
-    NO_ZIP = 2,
-    MULTI_COLLISION = 3,
-    NCOLLISION = 4,
-    COUNT_LAST = 5
+    SIMPLE,
+    STICKY,
+    NO_ZIP,
+    MULTI_COLLISION,
+    NCOLLISION,
+    COUNT_LAST
 };
 
 extern string bundle_type_text[];
 
 enum class TipType : int
 {
-    MINUS = 0,
-    PLUS = 1
+    MINUS,
+    PLUS
 };
 
 enum class MTType : int
 {
-    GROWING = 0,
-    SHRINKING = 1
+    GROWING,
+    SHRINKING
 };
 
 #endif // TYPES_HPP
