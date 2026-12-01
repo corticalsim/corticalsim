@@ -551,8 +551,8 @@ bool Parameters::calc_theory_parameters(void)
                     // magic angle <= catastrophe start angle
                     else
                     {
-                        c0_calc
-                        = (4.0 / PI) * 2.0 * induced_catastrophe_fraction * (1.0 - std::sin(cs_rad)) / (PI - 2.0 * cs_rad);
+                        c0_calc = (4.0 / PI) * 2.0 * induced_catastrophe_fraction * (1.0 - std::sin(cs_rad))
+                                  / (PI - 2.0 * cs_rad);
                     }
                 }
 
@@ -606,10 +606,11 @@ bool Parameters::calc_theory_parameters(void)
                     if (proportional_catastrophes)
                     {
                         double left_boundary = std::max(0., cs_rad);
-                        z0_calc -= (4.0 / PI) * 2.0 * induced_catastrophe_fraction
-                                   * ((left_boundary - cs_rad) * std::cos(left_boundary) - (ma_rad - cs_rad) * std::cos(ma_rad)
-                                      - std::sin(left_boundary) + std::sin(ma_rad))
-                                   / (PI - 2.0 * cs_rad);
+                        z0_calc
+                        -= (4.0 / PI) * 2.0 * induced_catastrophe_fraction
+                           * ((left_boundary - cs_rad) * std::cos(left_boundary) - (ma_rad - cs_rad) * std::cos(ma_rad)
+                              - std::sin(left_boundary) + std::sin(ma_rad))
+                           / (PI - 2.0 * cs_rad);
                     }
 
                     // proportional catastrophe is disabled
@@ -637,8 +638,8 @@ bool Parameters::calc_theory_parameters(void)
     }
 
     // theoretial value of G
-    double l0
-    = std::pow((2.0 * (-v_min + v_tm) * (v_plus - v_tm) * (v_plus - v_tm)) / (k_nuc * v_plus * (-v_min + v_plus)), 1. / 3.);
+    double l0 = std::pow(
+    (2.0 * (-v_min + v_tm) * (v_plus - v_tm) * (v_plus - v_tm)) / (k_nuc * v_plus * (-v_min + v_plus)), 1. / 3.);
     double lavg_inv = k_res / (-v_min + v_tm) - k_cat / (v_plus - v_tm);
     double g_0 = l0 * lavg_inv;
 

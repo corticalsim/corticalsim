@@ -536,7 +536,8 @@ void System::flush_and_reload(bool refresh_parameter_event)
             tptr = tptr->next();
         }
 
-        if (std::abs(geometry->regions[ridx]->total_length - region_length) > ZERO_CUTOFF * std::max(100., region_length))
+        if (std::abs(geometry->regions[ridx]->total_length - region_length)
+            > ZERO_CUTOFF * std::max(100., region_length))
         {
             std::cerr << "Unacceptable drift in region length (drift = "
                       << std::abs(geometry->regions[ridx]->total_length - region_length)
@@ -677,7 +678,8 @@ double lambert_w(double x)
         if (sqrt_eta >= eta_cutoff)
         {
             double n2 = 4.612634277343749 * std::sqrt(std::sqrt(sqrt_eta + 1.09556884765625));
-            double n1 = (4.0 - 3.0 * std::numbers::sqrt2 + (2.0 * std::numbers::sqrt2 - 3.0) * n2) / (std::numbers::sqrt2 - 2.0);
+            double n1
+            = (4.0 - 3.0 * std::numbers::sqrt2 + (2.0 * std::numbers::sqrt2 - 3.0) * n2) / (std::numbers::sqrt2 - 2.0);
             d = n1 * sqrt_eta / (n2 + sqrt_eta);
 
             out = -1.0 + sqrt_eta / (1.0 + sqrt_eta / (3.0 + d));
@@ -728,7 +730,8 @@ double System::v_plus_to_time(double dist)
         }
         else
         {
-            return ((lmax - total_length) - std::sqrt(std::pow(lmax - total_length, 2) - 2. * alpha * lmax * dist)) / alpha;
+            return ((lmax - total_length) - std::sqrt(std::pow(lmax - total_length, 2) - 2. * alpha * lmax * dist))
+                   / alpha;
         }
     }
 
@@ -1537,7 +1540,8 @@ void System::determine_stochastic_event()
 
         next_event_interval = (-x + y + lambert_w(x * std::exp(x - y))) / beta;
 
-        double total_rate = base_rate + p.k_sev * (l_inf + (total_length - l_inf) * std::exp(-beta * next_event_interval));
+        double total_rate
+        = base_rate + p.k_sev * (l_inf + (total_length - l_inf) * std::exp(-beta * next_event_interval));
         inv_total_rate = 1.0 / total_rate;
     }
 
