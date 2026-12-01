@@ -52,12 +52,11 @@ class DLList
     {
     };
 
-    typedef boost::singleton_pool<PoolTag,
-                                  sizeof(T),
-                                  boost::default_user_allocator_new_delete,
-                                  boost::details::pool::null_mutex,
-                                  AllocatorGranularity>
-    MemPool;
+    using MemPool = boost::singleton_pool<PoolTag,
+                                          sizeof(T),
+                                          boost::default_user_allocator_new_delete,
+                                          boost::details::pool::null_mutex,
+                                          AllocatorGranularity>;
     void unlink_element(T*);
     T* link_element(T*);
 
@@ -75,9 +74,9 @@ class DLList
 
     inline T* last() { return last_element; }
 
-    inline T* next(T* el) { return el->nextElement; }
+    inline T* next(T* el) { return el->next_element; }
 
-    inline T* previous(T* el) { return el->previousElement; }
+    inline T* previous(T* el) { return el->previous_element; }
 
     T* create();
     template <class Q>
