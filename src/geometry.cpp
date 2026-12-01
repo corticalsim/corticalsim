@@ -845,11 +845,11 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
 
     t_vec.trajectory = nullptr;
 
-    double acos(cos(s_vec.angle));
-    double asin(sin(s_vec.angle));
+    double angle_cos(cos(s_vec.angle));
+    double angle_sin(sin(s_vec.angle));
 
     // direction and base angle of the trajectory
-    if (abs(acos) < ZERO_CUTOFF)
+    if (abs(angle_cos) < ZERO_CUTOFF)
     {
         if (s_vec.angle < PI)
         {
@@ -862,7 +862,7 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
         }
     }
 
-    else if (acos < 0)
+    else if (angle_cos < 0)
     {
         s_vec.angle += PI;
         t_vec.dir = Direction::BACKWARD;
@@ -878,8 +878,8 @@ void Triangle::get_trajectory_coordinates(SurfaceVector& s_vec,
     }
 
     // use the triangle perimeter to create a trajectory, this will to make sure to have exactly two intersections
-    Eigen::Vector2d v1(s_vec.x + peri_meter * acos, s_vec.y + peri_meter * asin);
-    Eigen::Vector2d v2(s_vec.x - peri_meter * acos, s_vec.y - peri_meter * asin);
+    Eigen::Vector2d v1(s_vec.x + peri_meter * angle_cos, s_vec.y + peri_meter * angle_sin);
+    Eigen::Vector2d v2(s_vec.x - peri_meter * angle_cos, s_vec.y - peri_meter * angle_sin);
 
     // intersection points of the trajectory with the triangle edges
     int encounter(0), neno(0);
