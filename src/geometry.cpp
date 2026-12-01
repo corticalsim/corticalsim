@@ -278,7 +278,8 @@ void TriMeshGeometry::get_order_parameters(OrderParameters& op)
     op.rdirector[1] = rvec(1, 0);
     op.rdirector[2] = rvec(2, 0);
 
-    op.c = std::fabs(op.rdirector[2]) - 0.5 * std::sqrt(op.rdirector[0] * op.rdirector[0] + op.rdirector[1] * op.rdirector[1]);
+    op.c = std::fabs(op.rdirector[2])
+           - 0.5 * std::sqrt(op.rdirector[0] * op.rdirector[0] + op.rdirector[1] * op.rdirector[1]);
 
     return;
 }
