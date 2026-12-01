@@ -172,7 +172,7 @@ class OrderParametersRaw
             {
                 max_pos = 2;
             }
-            sel_eigen_val = fabs(e_val[max_pos]);
+            sel_eigen_val = std::fabs(e_val[max_pos]);
             for (size_t i = 0; i < 3; ++i)
             {
                 director[i] = evec_mat(i, max_pos);
@@ -189,7 +189,7 @@ class OrderParametersRaw
             {
                 min_pos = 2;
             }
-            sel_eigen_val = fabs(e_val[min_pos]);
+            sel_eigen_val = std::fabs(e_val[min_pos]);
             for (size_t i = 0; i < 3; ++i)
             {
                 director[i] = evec_mat(i, min_pos);

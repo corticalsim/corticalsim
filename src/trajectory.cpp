@@ -323,7 +323,7 @@ TrjSegmentTag Trajectory::insert_segment(Segment* s)
 #ifdef DBG_ASSERT
     // check whether the size of the inserted segment equals zero, for insertion of non-zero segments, take care to
     // update the occupancy numbers
-    if (abs(s->end - s->start) > ZERO_CUTOFF)
+    if (std::abs(s->end - s->start) > ZERO_CUTOFF)
     {
         cerr << "DBG/ASSERT: ERROR: Not permitted to insert segment with non-zero length.\n";
         exit(-1);
