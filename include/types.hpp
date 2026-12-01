@@ -36,6 +36,7 @@
  * to use this pointer within the constructors of other objects!
  */
 
+#include <cstdint>
 #define PROGRAM_VERSION "BC.2018"
 #define CROSS_SEV
 #include <vector>
@@ -78,89 +79,89 @@ using TrjMTTipTag = std::list<MTTip*>::iterator;
 using RegionMTTipTag = std::list<MTTip*>::iterator;
 
 // new data type definition
-enum class Direction : int
+enum class Direction : std::int8_t
 {
     FORWARD = 1,
-    BACKWARD = -1
+    BACKWARD = -1,
 };
 
 extern std::string direction_type_text[];
 
-enum class DeterministicEventType : int
+enum class DeterministicEventType : std::uint8_t
 {
-    NONE,
+    NONE = 0,
     WALL,
     COLLISION,
     BACKTRACK,
     END_OF_SEGMENT,
-    DISAPPEAR
+    DISAPPEAR,
 };
 
-enum class GlobalEventType : int
+enum class GlobalEventType : std::uint8_t
 {
     MEASURE = 1,
     SNAPSHOT,
     STOP,
     STATUS,
     PARAMETER_CHANGE,
-    SIGNAL_PPB
+    SIGNAL_PPB,
 };
 
-enum class StochasticEventType : int
+enum class StochasticEventType : std::uint8_t
 {
     CATASTROPHE = 1,
     RESCUE,
     KATANIN,
     SEVERING_AT_CROSS,
-    NUCLEATION
+    NUCLEATION,
 };
 
-enum class CollisionType : int
+enum class CollisionType : std::uint8_t
 {
     ZIPPER = 1,
     CROSSOVER,
-    INDUCED_CATASTROPHE
+    INDUCED_CATASTROPHE,
 };
 
-enum class NucleationType : int
+enum class NucleationType : std::uint8_t
 {
-    ISOTROPIC,
-    COUNT_LAST
+    ISOTROPIC = 0,
+    COUNT_LAST,
 };
 
 extern std::string nucleation_type_text[];
 
-enum class InteractionType : int
+enum class InteractionType : std::uint8_t
 {
-    ZIP_FIRST,
+    ZIP_FIRST = 0,
     CAT_FIRST,
-    COUNT_LAST
+    COUNT_LAST,
 };
 
 extern std::string interaction_type_text[];
 
-enum class BundleType : int
+enum class BundleType : std::uint8_t
 {
-    SIMPLE,
+    SIMPLE = 0,
     STICKY,
     NO_ZIP,
     MULTI_COLLISION,
     NCOLLISION,
-    COUNT_LAST
+    COUNT_LAST,
 };
 
 extern std::string bundle_type_text[];
 
-enum class TipType : int
+enum class TipType : std::uint8_t
 {
-    MINUS,
-    PLUS
+    MINUS = 0,
+    PLUS,
 };
 
-enum class MTType : int
+enum class MTType : std::uint8_t
 {
-    GROWING,
-    SHRINKING
+    GROWING = 0,
+    SHRINKING,
 };
 
 #endif // TYPES_HPP
