@@ -17,6 +17,8 @@ void Geometry::callTranslator(SurfaceVector& sVec, int regionIndex, int regionIn
     sVec.x = V2(0, 0);
     sVec.y = V2(1, 0);
 
+    // rotate-trainges-to-match-original-configuration
+
     sVec.angle += regions[regionIndex]->side[Index1].xyRotationAngle;
 
     return;
