@@ -1,42 +1,22 @@
-###############################################################################################
-################################################## constants ##################################
+#..............................................................................................
+#................................................. constants ..................................
+
 documentation_build_directory_name = 'doc_build'
+documentation_build_directory = meson.project_build_root() / documentation_build_directory_name
 doc_source_directory = meson.current_source_dir()
-# copied_doc_source_directory_name = 'doc_src'
-# extra_data_path = copied_doc_source_directory_name/'_extra'
-extra_data_path = meson.project_build_root()/ '_extra'
+extra_data_path = meson.project_build_root() / '_extra'
 doxygen_output_folder_name = 'doxygen_xml'
 doxyfile_path = meson.current_source_dir() / 'Doxyfile'
-################################################ end constants ################################
-###############################################################################################
 
-###############################################################################################
-############################## Update Doxygen configuration file ##############################
-keyval = import('keyval')
-doxygen_config = keyval.load(doxyfile_path)
+#............................................... end constants ................................
+#..............................................................................................
 
-doxyfile_lines = []
-foreach k, v : doxygen_config
-    if k == 'OUTPUT_DIRECTORY'
-        v = '"@0@"'.format(documentation_build_directory_name)
-    endif
-    if k == 'XML_OUTPUT'
-        v = '"@0@"'.format(doxygen_output_folder_name)
-    endif
-    doxyfile_lines += '@0@ = @1@\n'.format(k, v)
-endforeach
+env = environment()
+env.append('DOXYGEN_BUILD_DIR', documentation_build_directory)
+env.append('DOXYGEN_BUILD_SUB_DIR', doxygen_output_folder_name)
+env.append('EXTRA_DIR_PATH', extra_data_path)
+env.append('SOURCE_ROOT_DIR', meson.project_source_root())
 
-new_config_content = '\n'.join(doxyfile_lines)
-
-doxygen_conf = configuration_data()
-doxygen_conf.set('CONTENT', new_config_content)
-
-tpm_doxygen_conf = configure_file(
-    output: 'Doxyfile.ini',
-    configuration: doxygen_conf,
-)
-############################ end Update Doxygen configuration file ############################
-###############################################################################################
 
 doxygen = find_program('doxygen', required: false)
 if not doxygen.found()
@@ -50,9 +30,10 @@ endif
 
 doxygen_target = custom_target(
     'doxygen',
-    input: tpm_doxygen_conf,
+    input: doxyfile_path,
     output: doxygen_output_folder_name,
     command: [doxygen, '@INPUT@'],
+    env: env,
 )
 
 sphinx_build = find_program('sphinx-build', required: false)
@@ -67,13 +48,6 @@ if not sphinx_build.found()
     subdir_done()
 endif
 
-documentation_build_directory = meson.project_build_root() / documentation_build_directory_name
-
-env = environment()
-env.append('DOXYGEN_BUILD_DIR', documentation_build_directory)
-env.append('DOXYGEN_BUILD_SUB_DIR', doxygen_output_folder_name)
-env.append('EXTRA_DIR_PATH', extra_data_path)
-
 copy_clang_tidy_log_to_doc = custom_target(
     command: [
         python3,
@@ -82,14 +56,16 @@ copy_clang_tidy_log_to_doc = custom_target(
         meson.project_build_root() / extra_data_path / clang_tidy_output_log_name,
     ],
     output: [clang_tidy_output_log_name],
-    depends: [clang_tidy, ],
+    depends: [
+        clang_tidy,
+    ],
 )
 
 copy_coverage_report_to_doc = []
 
 ninja = find_program('ninja')
 if ninja.found()
-        test_run = custom_target(
+    test_run = custom_target(
         'test-run',
         output: 'test-run.log',
         command: [ninja, '-C', meson.project_build_root(), 'test'],
@@ -120,12 +96,16 @@ if ninja.found()
         ],
         capture: true,
         output: ['copy_coverage_report_to_doc.log'],
-        depends: [coverage_run, ],
+        depends: [
+            coverage_run,
+        ],
     )
 
 endif
 
-shpinx_target_deps = [doxygen_target, ]
+shpinx_target_deps = [
+    doxygen_target,
+]
 
 run_target(
     'sphinx-build',

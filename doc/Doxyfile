@@ -68,9 +68,7 @@ PROJECT_LOGO           =
 # entered, it will be relative to the location where doxygen was started. If
 # left blank the current directory will be used.
 
-# NOTE : Do not modify this file or attemt to use sphinx directly. Sphinx is managed by the meson build system.
-# The buildsystem resets this variable and passes the value along to sphinx. So modifying it here will have no effect!
-OUTPUT_DIRECTORY       = "docs_build"
+OUTPUT_DIRECTORY       = $(DOXYGEN_BUILD_DIR)
 
 # If the CREATE_SUBDIRS tag is set to YES then doxygen will create up to 4096
 # sub-directories (in 2 levels) under the output directory of each output format
@@ -945,7 +943,7 @@ WARN_LOGFILE           =
 # spaces. See also FILE_PATTERNS and EXTENSION_MAPPING
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = src include
+INPUT = $(SOURCE_ROOT_DIR)/src $(SOURCE_ROOT_DIR)/include
 
 # This tag can be used to specify the character encoding of the source files
 # that doxygen parses. Internally doxygen uses the UTF-8 encoding. Doxygen uses
@@ -1040,7 +1038,7 @@ FILE_PATTERNS          = *.c \
 # be searched for input files as well.
 # The default value is: NO.
 
-RECURSIVE              = NO
+RECURSIVE              = YES
 
 # The EXCLUDE tag can be used to specify files and/or directories that should be
 # excluded from the INPUT source files. This way you can easily exclude a
@@ -2271,9 +2269,7 @@ GENERATE_XML           = YES
 # The default directory is: xml.
 # This tag requires that the tag GENERATE_XML is set to YES.
 
-# NOTE : Do not modify this file or attemt to use sphinx directly. Sphinx is managed by the meson build system.
-# The buildsystem resets this variable and passes the value along to sphinx. So modifying it here will have no effect!
-XML_OUTPUT             = doxygen_xml
+XML_OUTPUT             = $(DOXYGEN_BUILD_SUB_DIR)
 
 # If the XML_PROGRAMLISTING tag is set to YES, doxygen will dump the program
 # listings (including syntax highlighting and cross-referencing information) to
