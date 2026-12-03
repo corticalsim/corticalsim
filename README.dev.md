@@ -14,7 +14,7 @@
 
 In order to be able to build the main dependencies of the project you will require:
  - c++ compiler (preferably GCC or clang)
- - python (this is a dependency of meson)
+ - python (this is a dependency of meson, we require version 3.14 any newer or older version might not work)
  - meson (build system)
  - ninja (this is the build system backend, other backends work with meson as well, but we do not test them)
  - CMake (`corticalsim` still depends on third party libraries like `boost` and `Eigen`. Meson may need `CMake` to search if they are already installed on the system. Dependencies that can not be found will then be installed by meson).
