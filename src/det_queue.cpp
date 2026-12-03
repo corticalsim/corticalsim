@@ -1,4 +1,4 @@
-#include "det_queue.hpp"
+#include "deterministic_queue.hpp"
 #include "system.hpp"
 
 DeterministicQueue::DeterministicQueue(System* s, double (System::*dt_func)(double), double (System::*td_func)(double)):

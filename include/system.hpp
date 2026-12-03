@@ -4,7 +4,7 @@
 #include "randhub.hpp"
 #include "types.hpp"
 #include "CompactList.hpp"
-#include "det_queue.hpp"
+#include "deterministic_queue.hpp"
 #include "event.hpp"
 #include "measurement.hpp"
 #include "parameters.hpp"
