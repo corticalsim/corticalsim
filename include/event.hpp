@@ -2,7 +2,7 @@
 #define EVENT_HPP
 
 #include "types.hpp"
-#include "det_queue.hpp"
+#include "deterministic_queue.hpp"
 
 class EventDescriptor
 {
