@@ -1,5 +1,5 @@
-#ifndef COMPACTLIST_H_
-#define COMPACTLIST_H
+#ifndef INCLUDE_COMPACTLIST_IMPL_HPP
+#define INCLUDE_COMPACTLIST_IMPL_HPP
 #include <iostream>
 #include "singleton_pool.hpp"
 
@@ -85,32 +85,32 @@ inline void CompactList<T, I>::remove(T* element)
 template <class T, int I>
 inline T* CompactList<T, I>::create()
 {
-    T* new_element = new (MemPool::malloc()) T();
-    return insert_element(new_element);
+    T* newElement = new (MemPool::malloc()) T();
+    return insert_element(newElement);
 }
 
 template <class T, int I>
 template <class Q>
 inline T* CompactList<T, I>::create(Q par1)
 {
-    T* new_element = new (MemPool::malloc()) T(par1);
-    return insert_element(new_element);
+    T* newElement = new (MemPool::malloc()) T(par1);
+    return insert_element(newElement);
 }
 
 template <class T, int I>
 template <class Q, class R>
 inline T* CompactList<T, I>::create(Q par1, R par2)
 {
-    T* new_element = new (MemPool::malloc()) T(par1, par2);
-    return insert_element(new_element);
+    T* newElement = new (MemPool::malloc()) T(par1, par2);
+    return insert_element(newElement);
 }
 
 template <class T, int I>
 template <class Q, class R, class S>
 inline T* CompactList<T, I>::create(Q par1, R par2, S par3)
 {
-    T* new_element = new (MemPool::malloc()) T(par1, par2, par3);
-    return insert_element(new_element);
+    T* newElement = new (MemPool::malloc()) T(par1, par2, par3);
+    return insert_element(newElement);
 }
 
 template <class T, int I>
@@ -163,4 +163,4 @@ class CompactListItem
     friend class CompactList;
 };
 
-#endif // COMPACTLIST_H_
+#endif // INCLUDE_COMPACTLIST_IMPL_HPP
