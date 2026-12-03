@@ -69,7 +69,6 @@ void DeterministicQueue::advance_time(double t)
 
 void DeterministicQueue::store_time(int tag)
 {
-    // store the current base time
     value_cache[tag] = current_base;
     return;
 }
