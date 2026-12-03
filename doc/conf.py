@@ -21,7 +21,12 @@ templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 
-html_extra_path = ['_extra']
+extra_folder_env_var_name = 'EXTRA_DIR_PATH'
+extra_folder_path = os.getenv(extra_folder_env_var_name, '_extra')
+if extra_folder_path is None:
+    print(f"Environment variable {extra_folder_env_var_name} was not set, "
+          f"using the default value `{extra_folder_path}`.")
+html_extra_path = [extra_folder_path]
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output

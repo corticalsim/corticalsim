@@ -1,8 +1,10 @@
 ###############################################################################################
 ################################################## constants ##################################
 documentation_build_directory_name = 'doc_build'
-copied_doc_source_directory_name = 'doc_src'
-extra_data_path = copied_doc_source_directory_name/'_extra'
+doc_source_directory = meson.current_source_dir()
+# copied_doc_source_directory_name = 'doc_src'
+# extra_data_path = copied_doc_source_directory_name/'_extra'
+extra_data_path = meson.project_build_root()/ '_extra'
 doxygen_output_folder_name = 'doxygen_xml'
 doxyfile_path = meson.current_source_dir() / 'Doxyfile'
 ################################################ end constants ################################
@@ -70,16 +72,7 @@ documentation_build_directory = meson.project_build_root() / documentation_build
 env = environment()
 env.append('DOXYGEN_BUILD_DIR', documentation_build_directory)
 env.append('DOXYGEN_BUILD_SUB_DIR', doxygen_output_folder_name)
-
-copy_doc_to_build = custom_target(
-    command: [
-        python3,
-        meson.project_source_root() / 'scripts/copy_dir.py',
-        meson.project_source_root() / 'doc',
-        meson.project_build_root() / copied_doc_source_directory_name,
-    ],
-    output: [copied_doc_source_directory_name],
-)
+env.append('EXTRA_DIR_PATH', extra_data_path)
 
 copy_clang_tidy_log_to_doc = custom_target(
     command: [
@@ -89,13 +82,22 @@ copy_clang_tidy_log_to_doc = custom_target(
         meson.project_build_root() / extra_data_path / clang_tidy_output_log_name,
     ],
     output: [clang_tidy_output_log_name],
-    depends: [clang_tidy, copy_doc_to_build],
+    depends: [clang_tidy, ],
 )
 
 copy_coverage_report_to_doc = []
 
 ninja = find_program('ninja')
 if ninja.found()
+        test_run = custom_target(
+        'test-run',
+        output: 'test-run.log',
+        command: [ninja, '-C', meson.project_build_root(), 'test'],
+        capture: true,
+        build_always_stale: true,
+        build_by_default: false,
+    )
+
     coverage_run = custom_target(
         'coverage-run',
         output: 'coverage-run.log',
@@ -103,6 +105,7 @@ if ninja.found()
         capture: true,
         build_always_stale: true,
         build_by_default: false,
+        depends: [test_run],
     )
     coverage_report_path = 'meson-logs/coveragereport'
     coverage_destination = 'coveragereport'
@@ -117,18 +120,18 @@ if ninja.found()
         ],
         capture: true,
         output: ['copy_coverage_report_to_doc.log'],
-        depends: [coverage_run, copy_doc_to_build],
+        depends: [coverage_run, ],
     )
 
 endif
 
-shpinx_target_deps = [doxygen_target, copy_doc_to_build]
+shpinx_target_deps = [doxygen_target, ]
 
 run_target(
     'sphinx-build',
     command: [
         sphinx_build,
-        meson.project_build_root() / copied_doc_source_directory_name,
+        doc_source_directory,
         documentation_build_directory,
     ],
     depends: shpinx_target_deps,
@@ -140,7 +143,7 @@ run_target(
     'sphinx-build-with-dashboard',
     command: [
         sphinx_build,
-        meson.project_build_root() / copied_doc_source_directory_name,
+        doc_source_directory,
         documentation_build_directory,
     ],
     depends: shpinx_target_deps + [copy_clang_tidy_log_to_doc] + copy_coverage_report_to_doc,
