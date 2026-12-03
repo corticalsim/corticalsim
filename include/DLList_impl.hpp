@@ -63,9 +63,9 @@ class DLList
 
     T* last() { return last_element; }
 
-    T* next(T* el) { return el->nextElement; }
+    T* next(T* el) { return el->next_element; }
 
-    T* previous(T* el) { return el->previousElement; }
+    T* previous(T* el) { return el->previous_element; }
 
     T* create();
     template <class Q>
@@ -89,7 +89,7 @@ DLList<T, I>::~DLList()
 template <class T, int I>
 void DLList<T, I>::remove_all()
 {
-    while (first_element != NULL)
+    while (first_element != nullptr)
     {
         remove(first_element);
     }
@@ -101,11 +101,11 @@ inline T* DLList<T, I>::link_element(T* new_element)
 // Insertion takes place at the back of the list for memory-traversal speed considerations.
 {
     num_elements++;
-    new_element->previousElement = last_element;
-    new_element->nextElement = NULL;
-    if (last_element != NULL)
+    new_element->previous_element = last_element;
+    new_element->next_element = nullptr;
+    if (last_element != nullptr)
     {
-        last_element->nextElement = new_element;
+        last_element->next_element = new_element;
     }
     else // if list was empty
     {
@@ -122,19 +122,19 @@ inline void DLList<T, I>::unlink_element(T* element)
     num_elements--;
     if (element == first_element)
     {
-        first_element = element->nextElement;
+        first_element = element->next_element;
     }
     if (element == last_element)
     {
-        last_element = element->previousElement;
+        last_element = element->previous_element;
     }
-    if (element->nextElement != NULL)
+    if (element->next_element != nullptr)
     {
-        element->nextElement->previousElement = element->previousElement;
+        element->next_element->previous_element = element->previous_element;
     }
-    if (element->previousElement != NULL)
+    if (element->previous_element != nullptr)
     {
-        element->previousElement->nextElement = element->nextElement;
+        element->previous_element->next_element = element->next_element;
     }
     return;
 }
@@ -196,7 +196,7 @@ inline void DLList<T, I>::import_set(DLList<T, I>& old_list, T* first_element, T
 {
     T* current = first_element;
     T* temp;
-    while (current != NULL)
+    while (current != nullptr)
     {
         temp = current;
         current = current->next();
