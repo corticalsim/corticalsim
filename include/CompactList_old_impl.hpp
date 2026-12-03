@@ -1,5 +1,5 @@
-#ifndef COMPACTLIST_H_
-#define COMPACTLIST_H_
+#ifndef INCLUDE_COMPACTLIST_OLD_IMPL_HPP
+#define INCLUDE_COMPACTLIST_OLD_IMPL_HPP
 #include <boost/pool/singleton_pool.hpp>
 #include <new>
 #include <iostream>
@@ -170,5 +170,4 @@ class CompactListItem
     friend class CompactList;
 };
 
-#endif
-// COMPACTLIST_H_
+#endif // INCLUDE_COMPACTLIST_OLD_IMPL_HPP
