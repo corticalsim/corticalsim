@@ -35,7 +35,7 @@ jobs:
         run: |
           gh pr comment ${{ github.event.pull_request.number }} \
             --edit-last --create-if-none \
-            --body "Formatting check failed. Please run \`ninja -C <path to build folder> format\` and commit the changes. Example for resease builds: \`ninja -C build/release format\` "
+            --body "Formatting check failed. Please run \`ninja -C <path to build folder> clang-format\` and commit the changes. Example for resease builds: \`ninja -C build/release clang-format\` "
 
 
 
