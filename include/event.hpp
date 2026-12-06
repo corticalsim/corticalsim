@@ -2,8 +2,9 @@
 #define EVENT_HPP
 
 #include "types.hpp"
-#include "deterministic_queue.hpp"
 
+// forward declaration
+class DeterministicQueue;
 class EventDescriptor
 {
     // The EventDescriptor object is the microtubule-side interface to the
@@ -16,7 +17,8 @@ class EventDescriptor
   public:
 
     // index of this object in the EventDescriptorMap (necessary for removal)
-    EventDescriptorIndex index;
+    using Index = int;
+    Index index;
     Microtubule* const mt;
 
     // type of queued event
@@ -48,7 +50,7 @@ class DeterministicEvent
     double event_time_dist;
 
     // -1 indicates a global event
-    EventDescriptorIndex info_idx;
+    EventDescriptor::Index info_idx;
 
     union
     {

@@ -85,7 +85,7 @@ void DeterministicQueue::push_global(double timedist, GlobalEventType type)
     return;
 }
 
-EventTrackingTag DeterministicQueue::push_deterministic(double timedist, EventDescriptorIndex idx)
+EventTrackingTag DeterministicQueue::push_deterministic(double timedist, EventDescriptor::Index idx)
 {
     DeterministicEvent event;
     event.info_idx = idx;
