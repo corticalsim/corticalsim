@@ -2,6 +2,7 @@
 #define DETERMINISTIC_QUEUE
 
 #include "types.hpp"
+#include "event.hpp"
 #include "parameters.hpp"
 
 class DeterministicQueue
@@ -37,8 +38,8 @@ class DeterministicQueue
     void flush();                              // empties the queue and resets currentBase
     void push_global(double, GlobalEventType); // pushes a global event onto the
                                                // queue at a certain distance
-    EventTrackingTag push_deterministic(double, EventDescriptorIndex);
     // pushes a deterministic (MT) event onto the queue at a certain distance
+    EventTrackingTag push_deterministic(double timedist, EventDescriptor::Index idx);
 
   private:
 

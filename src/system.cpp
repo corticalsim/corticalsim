@@ -466,7 +466,7 @@ int System::estimate_memory_footprint()
     int total(0);
     total += (growing_mts.size() + shrinking_mts.size()) * (sizeof(Microtubule) + 2 * sizeof(MTTip*));
     total
-    += event_descriptor_map.size() * (sizeof(std::pair<EventDescriptorIndex, EventDescriptor*>) + 3 * sizeof(void*));
+    += event_descriptor_map.size() * (sizeof(std::pair<EventDescriptor::Index, EventDescriptor*>) + 3 * sizeof(void*));
     total += count_segments * (sizeof(Segment) + sizeof(Segment*));
     total += count_trajectories * (sizeof(Trajectory));
     total += count_intersections * (2 * (sizeof(std::pair<double, Intersection>) + 3 * sizeof(void*)));
@@ -931,7 +931,7 @@ void System::next_event()
 
         if (event.info_idx != -1)
         {
-            std::map<EventDescriptorIndex, EventDescriptor*>::iterator event_itr
+            std::map<EventDescriptor::Index, EventDescriptor*>::iterator event_itr
             = event_descriptor_map.find(event.info_idx);
 
             // whether the tip still exists and the tag still matches (valid event)
@@ -1781,13 +1781,13 @@ void System::handle_global_event(DeterministicEvent& event)
     return;
 }
 
-EventDescriptorIndex System::register_event_descriptor(EventDescriptor* ei)
+EventDescriptor::Index System::register_event_descriptor(EventDescriptor* ei)
 {
     // maybe use a pool of numbers instead of an increasing number....this could wrap around
-    EventDescriptorIndex index = event_descriptor_id++;
+    EventDescriptor::Index index = event_descriptor_id++;
     event_descriptor_map[index] = ei;
 
-    if (event_descriptor_id == std::numeric_limits<EventDescriptorIndex>::max() - 10)
+    if (event_descriptor_id == std::numeric_limits<EventDescriptor::Index>::max() - 10)
     {
         time_queue.push_global(system_time, GlobalEventType::STOP);
     }
@@ -1795,15 +1795,15 @@ EventDescriptorIndex System::register_event_descriptor(EventDescriptor* ei)
     return index;
 }
 
-void System::unregister_event_descriptor(EventDescriptorIndex ei)
+void System::unregister_event_descriptor(EventDescriptor::Index ei)
 {
     event_descriptor_map.erase(event_descriptor_map.find(ei));
     return;
 }
 
-EventDescriptor* System::get_event_descriptor(EventDescriptorIndex idx)
+EventDescriptor* System::get_event_descriptor(EventDescriptor::Index idx)
 {
-    std::map<EventDescriptorIndex, EventDescriptor*>::iterator itr = event_descriptor_map.find(idx);
+    std::map<EventDescriptor::Index, EventDescriptor*>::iterator itr = event_descriptor_map.find(idx);
     if (itr == event_descriptor_map.end())
     {
         return nullptr;

@@ -72,7 +72,6 @@ class OccupiedIntersection;
 #endif
 
 using IntersectionItr = std::multimap<double, Intersection>::iterator;
-using EventDescriptorIndex = int;
 using EventTrackingTag = int;
 using TrjSegmentTag = std::list<Segment*>::iterator;
 using TrjMTTipTag = std::list<MTTip*>::iterator;

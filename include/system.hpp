@@ -81,19 +81,19 @@ class System
     double next_ppb_event_time;
 
     // current tag for event descriptor
-    EventDescriptorIndex event_descriptor_id;
+    EventDescriptor::Index event_descriptor_id;
 
     // structure that maps EventDescriptorIDs onto EventDescriptor objects
-    std::map<EventDescriptorIndex, EventDescriptor*> event_descriptor_map;
+    std::map<EventDescriptor::Index, EventDescriptor*> event_descriptor_map;
 
     // returns a new event descriptor tag
-    EventDescriptorIndex register_event_descriptor(EventDescriptor*);
+    EventDescriptor::Index register_event_descriptor(EventDescriptor*);
 
     // invalidates an event descriptor tag
-    void unregister_event_descriptor(EventDescriptorIndex);
+    void unregister_event_descriptor(EventDescriptor::Index);
 
     // returns a pointer to an EventDescriptor through its tag
-    EventDescriptor* get_event_descriptor(EventDescriptorIndex);
+    EventDescriptor* get_event_descriptor(EventDescriptor::Index);
 
     // the current event tracking tag
     EventTrackingTag event_id;
