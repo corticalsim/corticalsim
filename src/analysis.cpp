@@ -187,7 +187,7 @@ void System::perform_measurement(void)
 #ifdef CROSS_SEV
     m.occupied_intersection_count = occupied_intersection_list.size();
 #else
-    m.occupiedIntersectionCount = 0;
+    m.occupied_intersection_count = 0;
 #endif
 
     // G-effective at difference faces
