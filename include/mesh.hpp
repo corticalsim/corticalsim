@@ -95,7 +95,7 @@ void pickup_shape(Geometry*);
 
 bool check_surface_orientation(std::vector<Triangle3D*>&);
 
-void image_3d_to_2d(std::vector<Region*>&, std::vector<Triangle3D*>&, double[]);
+void image_3d_to_2d(std::vector<Region*>&, std::vector<Triangle3D*>&, const std::vector<double>& p_cat_curv_list);
 
 void orient_surface(std::vector<Vertices*>&, std::vector<Triangle3D*>&, std::vector<Triangle3D*>&);
 
