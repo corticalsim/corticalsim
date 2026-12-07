@@ -616,11 +616,7 @@ void pickup_shape(Geometry* g)
 
     // list of edge catastrophe values
     int edg_number = g->system->p.edg_cat_map.size();
-    double p_cat_list[edg_number];
-    for (int i = 0; i <= edg_number; i++)
-    {
-        p_cat_list[i] = 0.0;
-    }
+    std::vector<double> p_cat_list(edg_number + 1, 0.0);
 
     for (it = g->system->p.edg_cat_map.begin(); it != g->system->p.edg_cat_map.end(); it++)
     {
@@ -1226,7 +1222,9 @@ void connect_with_globe(std::vector<Vertices*>& gvertex, std::vector<Triangle3D*
     }
 }
 
-void image_3d_to_2d(std::vector<Region*>& regions, std::vector<Triangle3D*>& element_3d, double p_cat_curv_list[])
+void image_3d_to_2d(std::vector<Region*>& regions,
+                    std::vector<Triangle3D*>& element_3d,
+                    const std::vector<double>& p_cat_curv_list)
 {
     // rotate all the 3d-triangles and put them on x-y plane (normal z-axis)
     Eigen::Vector3d z;
