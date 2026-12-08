@@ -1,8 +1,11 @@
-name: coverage
+name: build_test_coverage
+
+env:
+  BUILD_DIR: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -10,6 +13,75 @@ permissions:
   contents: read
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Set up Meson Ninja, GCC and CMake
+        run: |
+          sudo apt-get install -y meson ninja-build gcc cmake gcovr
+
+      - name: Configure
+        run: meson setup "$BUILD_DIR" --buildtype=debug -Db_coverage=true
+
+      - name: Build
+        run: meson compile -C "$BUILD_DIR"
+
+      # upload-artifact drops file permissions, so tar the build dir to keep the test executables executable.
+      # tar is part of UNIX standard and does not need to be installed
+      - name: Pack build directory
+        run: tar -cf build.tar "$BUILD_DIR"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: build.tar
+          retention-days: 1
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [unit, e2e]
+    name: test (${{ matrix.suite }})
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6.0.2
+
+      - uses: actions/setup-python@v5
+
+      - name: Set up Meson Ninja, GCC and CMake
+        run: |
+          sudo apt-get install -y meson ninja-build gcc cmake gcovr
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      # -m gives extracted files the current time, so they are newer than the
+      # fresh checkout and Meson/Ninja do not try to reconfigure or rebuild.
+      - name: Unpack build directory
+        run: tar -xmf build.tar
+
+      - name: Run ${{ matrix.suite }} tests
+        run: meson test -C "$BUILD_DIR" --no-rebuild --print-errorlogs --suite ${{ matrix.suite }}
+
+      - name: Upload test log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testlog-${{ matrix.suite }}
+          path: ${{ env.BUILD_DIR }}/meson-logs/testlog.txt
+
   coverage:
     runs-on: ubuntu-latest
     outputs:
@@ -23,24 +95,26 @@ jobs:
         uses: actions/checkout@v6.0.2
       - name: Set up Python
         uses: actions/setup-python@v5
-        with:
-          llvm-version: 22
       - name: Set up Meson Ninja, GCC and CMake
         run: |
-          sudo apt-get update
-          sudo apt-get install -y meson ninja-build gcc cmake gcovr
+          sudo apt-get install -y meson ninja-build
 
-      - name: Run tests
-        run: |
-          meson setup build/release . --buildtype release --reconfigure
-          ninja test -C build/release/
-          ninja -C build/release/ coverage
+      - name: Download the build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Run unit tests
+        run: meson test -C "$BUILD_DIR" --no-rebuild --print-errorlogs --suite unit
+
+      - name: Run Coverage
+        run: ninja -C "$BUILD_DIR"  coverage
 
       - name: Upload coverage artifacts
         uses: actions/upload-artifact@v7
         with:
           name: coveragereport
-          path: build/release/meson-logs/coveragereport
+          path: "$BUILD_DIR/build/meson-logs/coveragereport"
           retention-days: 90
           if-no-files-found: error
 
