@@ -11,8 +11,9 @@
 #include "microtubule.hpp"
 #include "mt_tip.hpp"
 
+/// \class System
+/// \brief Master object defining an interacting microtubule (mt) system
 class System
-// Master object defining an interacting mt system
 {
   public:
 
