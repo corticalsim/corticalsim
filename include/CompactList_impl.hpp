@@ -46,11 +46,11 @@ class CompactList
 
     T* create();
     template <class Q>
-    T* create(Q);
+    T* create(Q par1);
     template <class Q, class R>
-    T* create(Q, R);
+    T* create(Q par1, R par2);
     template <class Q, class R, class S>
-    T* create(Q, R, S);
+    T* create(Q par1, R par2, S par3);
 };
 
 template <class T, int I>
