@@ -5,19 +5,21 @@
 
 // forward declaration
 class DeterministicQueue;
+
+/// \brief microtubule-side interface to the event queues.
+/// The EventDescriptor stores information about the upcoming event, and is
+/// used as an entry-point for the event handler when this event is
+/// executed. Every microtubule has three of these objects: one on every tip
+/// and one to keep track of 'ev_disappear' events, when the two tips
+/// annihilate each other.
+/// \class EventDescriptor
 class EventDescriptor
 {
-    // The EventDescriptor object is the microtubule-side interface to the
-    // event queues. It stores information about the upcoming event, and is
-    // used as an entry-point for the event handler when this event is
-    // executed. Every microtubule has three of these objects: one on every tip
-    // and one to keep track of 'ev_disappear' events, when the two tips
-    // annihilate each other.
 
   public:
 
-    // index of this object in the EventDescriptorMap (necessary for removal)
     using Index = int;
+    /// index of this object in the EventDescriptorMap (necessary for removal)
     Index index;
     Microtubule* const mt;
 
