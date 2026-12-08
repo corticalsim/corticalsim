@@ -67,7 +67,6 @@ void CompactList<T, I>::remove_all()
     {
         remove(elements[j]);
     }
-    elements.pop_back();
 }
 
 template <class T, int I>
