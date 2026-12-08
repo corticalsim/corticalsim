@@ -23,5 +23,6 @@ test(
         ],
         cpp_args : ['-DUNIT_TEST_CONF_PATH="@0@"'.format(meson.project_source_root()+'/config/parameters_ARRAY.txt')],
     ),
+    suite: 'unit',
 )
 endforeach
