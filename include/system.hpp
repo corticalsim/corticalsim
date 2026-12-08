@@ -101,7 +101,7 @@ class System
     // returns a new event tracking tag
     EventTrackingTag get_event_tag() { return event_id++; }
 
-    System(char*);
+    System(std::string_view par_file);
     ~System();
     bool integrity_check();
     void flush_and_reload(bool = true);

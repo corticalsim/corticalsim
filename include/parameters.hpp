@@ -105,9 +105,11 @@ class Parameters
   public:
 
     Parameters(System*);
-    void initialize(const char*);
+    void initialize(std::string_view param_file_path);
     bool reinitialize(const char*);
-    bool read_from_file(const char*, bool);
+    // ToDo (george): boolian flags look obscure at the call site. They should be replaced with a self descriptive enum
+    // flag instead issue #76
+    bool read_from_file(const std::string& param_file_path, bool initial_run);
     bool write_to_file();
     void verify_parameters();
     bool calc_theory_parameters();

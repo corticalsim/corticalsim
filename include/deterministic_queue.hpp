@@ -20,8 +20,11 @@ class DeterministicQueue
         return current_base; // returns the current 'distance'
     }
 
-    void advance_time(double); // advances the parameters to the current system time
-    void store_time(int);      // store 'currentBase' in the cache at a given tag position
+    /// \brief advances the parameters to the current system time
+    void advance_time(double);
+    /// \brief  store 'currentBase' in the cache at a given tag position
+    /// \param tag position in the cache
+    void store_time(int tag);
 
     double progression(int cache_pos) { return current_base - value_cache[cache_pos]; }
 
