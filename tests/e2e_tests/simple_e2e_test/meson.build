@@ -32,5 +32,6 @@ python3,
     args:[ meson.project_source_root() / 'scripts/diff_files.py',
         meson.project_build_root()+'/data/LRP/outputData', meson.current_source_dir()+'/golden_output/LRP/outputData'],
     depends: [corticalsim_simple_e2e_test_runner],
+    suite: 'e2e',
     )
 
