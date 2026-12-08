@@ -1,3 +1,4 @@
+#include <ios>
 #include <sstream>
 
 #include "parameters.hpp"
@@ -69,11 +70,11 @@ Parameters::Parameters(System* s):
     return;
 }
 
-void Parameters::initialize(const char* pf)
+void Parameters::initialize(std::string_view param_file_path)
 {
-    if (!read_from_file(pf, true))
+    if (!read_from_file(std::string{ param_file_path }, true))
     {
-        std::cout << "Failed to load parameters from file [" << pf << "]. Aborting\n";
+        std::cout << "Failed to load parameters from file [" << param_file_path << "]. Aborting\n";
         exit(-1);
     }
     verify_parameters();
@@ -277,24 +278,20 @@ inline void load_param_enum_text(bool& recognized,
     return;
 }
 
-bool Parameters::read_from_file(const char* pf, bool initial_run)
+bool Parameters::read_from_file(const std::string& param_file_path, bool initial_run)
 {
-    if ((pf == nullptr) || (*pf == 0))
-    {
-        return false;
-    }
 
     std::ifstream par_file;
-    par_file.open(pf);
+    par_file.open(param_file_path);
     if (!par_file.good())
     {
-        std::cerr << "Could not open parameter file [" << pf << "].\n";
+        std::cerr << "Could not open parameter file [" << param_file_path << "].\n";
         return false;
     }
 
     if (show_output == 1)
     {
-        std::cout << "Reading parameter file [" << pf << "]\n";
+        std::cout << "Reading parameter file [" << param_file_path << "]\n";
     }
 
     std::string id;

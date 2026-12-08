@@ -3,6 +3,7 @@
 #include "system.hpp"
 #include "mt_tip.hpp"
 #include "parameters.hpp"
+#include <string_view>
 
 void System::collision_probabilities(double angle, double& pcat, double& pzip)
 {
@@ -277,7 +278,7 @@ CollisionType System::collision_result(double angle, int n_parallel, int n_cross
     return CollisionType::CROSSOVER;
 }
 
-System::System(char* par_file):
+System::System(std::string_view par_file):
     geometry(nullptr),
     p(this),
     system_time(0),
