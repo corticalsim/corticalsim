@@ -4,21 +4,28 @@
 #include "types.hpp"
 #include "event.hpp"
 #include "parameters.hpp"
+#include <array>
 
+/// \class DeterministicQueue
+/// \brief 'Smart' queue object that contains logic to transform to and from the system time.
 class DeterministicQueue
-//'Smart' queue object that contains logic to transform to and from the system
-// time.
 {
 
   public:
 
-    System* const system; // pointer to containing system
+    /// pointer to containing system
+    System* const system;
+
+    /// special constructors and asignement operators are explecetely deleted,
+    /// since they were implied by the constant member variable.
+    DeterministicQueue(const DeterministicQueue&) = default;
+    DeterministicQueue(DeterministicQueue&&) = delete;
+    DeterministicQueue& operator=(const DeterministicQueue&) = delete;
+    DeterministicQueue& operator=(DeterministicQueue&&) = delete;
+
     DeterministicQueue(System*, double (System::*dt_func)(double), double (System::*td_func)(double));
 
-    double current_pos()
-    {
-        return current_base; // returns the current 'distance'
-    }
+    double current_pos() { return current_base; }
 
     /// \brief advances the parameters to the current system time
     void advance_time(double);
@@ -28,32 +35,36 @@ class DeterministicQueue
 
     double progression(int cache_pos) { return current_base - value_cache[cache_pos]; }
 
-    // returns the progress of 'currentBase' relative to a given time tag
-    double first_event_time(); // returns the system time of the first scheduled
-                               // event
-    DeterministicEvent pop();  // returns and removes the first scheduled event
+    /// \brief returns the progress of 'currentBase' relative to a given time tag
+    /// \return the system time of the first scheduled event
+    double first_event_time();
+    /// \brief returns and removes the first scheduled event
+    DeterministicEvent pop();
 
-    bool empty()
-    {
-        return queue.empty(); // checks whether the queue is empty
-    }
+    /// \brief checks whether the queue is empty
+    bool empty();
 
-    void flush();                              // empties the queue and resets currentBase
-    void push_global(double, GlobalEventType); // pushes a global event onto the
-                                               // queue at a certain distance
-    // pushes a deterministic (MT) event onto the queue at a certain distance
+    /// \brief empties the queue and resets currentBase
+    void flush();
+    /// \brief pushes a global event onto the queue at a certain distance
+    void push_global(double timedist, GlobalEventType type);
+    /// \brief pushes a deterministic (MT) event onto the queue at a certain distance
     EventTrackingTag push_deterministic(double timedist, EventDescriptor::Index idx);
 
   private:
 
     friend class System;
-    std::priority_queue<DeterministicEvent> queue; // the queue itself
-    double current_base;                           // the current 'distance'
-    double value_cache[POSITION_CACHE_SIZE];       // cache of previous 'distance' values
+    /// the queue itself
+    std::priority_queue<DeterministicEvent> queue;
+    /// the current 'distance'
+    double current_base;
+
+    /// cache of previous 'distance' values
+    std::array<double, POSITION_CACHE_SIZE> value_cache;
     double (System::* const distance_time_conversion_function)(double);
-    // pointer to a function that converts a distance to a time
+    /// pointer to a function that converts a distance to a time
     double (System::* const time_distance_conversion_function)(double);
-    // pointer to a function that converts a time to a distance
+    /// pointer to a function that converts a time to a distance
 };
 
 #endif // DETERMINISTIC_QUEUE

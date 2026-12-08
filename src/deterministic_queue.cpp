@@ -60,6 +60,8 @@ DeterministicEvent DeterministicQueue::pop()
     return event;
 }
 
+bool DeterministicQueue::empty() { return queue.empty(); }
+
 void DeterministicQueue::advance_time(double t)
 {
     // get advanced in time
