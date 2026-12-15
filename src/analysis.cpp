@@ -5,7 +5,23 @@
 #include "system.hpp"
 #include "linalg.hpp"
 
-std::ostream& operator<<(std::ostream& o, const Measurement m)
+namespace
+{
+    auto open_file(const std::filesystem::path& output_dir_path, std::string_view file_name, std::ofstream& file_handle)
+    {
+        std::filesystem::path file_path = output_dir_path / std::filesystem::path{ file_name };
+
+        file_handle.open(file_path.c_str());
+        if (!file_handle)
+        {
+            std::cout << "ERROR: cannot open file for output (" << file_name << ")\n";
+            std::cout << "Attempted path: " << file_path << '\n';
+            exit(1);
+        }
+    };
+} // namespace
+
+std::ostream& operator<<(std::ostream& o, const Measurement& m)
 {
     // set precession to 4 decimal digits
     o.setf(std::ios::fixed, std::ios::floatfield);
@@ -21,10 +37,9 @@ void write_measurement_descriptors(std::ostream& o)
 {
     // write header of the output file
     o << "time\t\t" << " #MT\t" << " <l>\t" << " rho\t" << "rho_opt\t" << " R\t" << "R_x\t" << "R_y\t" << "R_z\r\n";
-    return;
 }
 
-void System::initialize_output(void)
+void System::initialize_output()
 {
 
     // if create sub-directory in enabled
@@ -51,47 +66,16 @@ void System::initialize_output(void)
         }
     }
 
-    // open output parameter file
-    std::string file_name
-    = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/parameters.txt"));
-    parameter_file.open(file_name.c_str());
-    if (!parameter_file)
-    {
-        std::cout << "ERROR: cannot open file for output (parameters)\n";
-        exit(-1);
-    }
+    std::filesystem::path output_dir_path = p.output_dir + "/" + p.geometry + "/outputData/";
+    std::filesystem::create_directories(output_dir_path);
 
-    // open output measurements file
-    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/measurements.txt"));
-    measurement_file.open(file_name.c_str());
-    if (!measurement_file.is_open())
-    {
-        std::cout << "ERROR: cannot open file for output (measurements)\n";
-        exit(-1);
-    }
+    open_file(output_dir_path, "parameters.txt", parameter_file);
+    open_file(output_dir_path, "measurements.txt", measurement_file);
+    open_file(output_dir_path, "Draw_MT_segments.txt", movie_file);
+    open_file(output_dir_path, "heatMapOrder.txt", heat_map_file);
 
     // write in measurement file
     write_measurement_descriptors(measurement_file);
-
-    // open output Draw_MT_segments file
-    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/Draw_MT_segments.txt"));
-    movie_file.open(file_name.c_str());
-    if (!movie_file.is_open())
-    {
-        std::cout << "ERROR: cannot open file for output (Draw_MT_segments.txt)\n";
-        exit(-1);
-    }
-
-    // open output heatMapOrder file
-    file_name = std::string(p.output_dir + "/" + p.geometry + "/outputData" + std::string("/heatMapOrder.txt"));
-    heat_map_file.open(file_name.c_str());
-    if (!heat_map_file.is_open())
-    {
-        std::cout << "ERROR: cannot open file for output (heatMapOrder.txt)\n";
-        exit(-1);
-    }
-
-    return;
 }
 
 void System::close_files()
@@ -100,11 +84,9 @@ void System::close_files()
     parameter_file.close();
     movie_file.close();
     measurement_file.close();
-
-    return;
 }
 
-void System::perform_measurement(void)
+void System::perform_measurement()
 {
     Measurement m;
 

@@ -1,4 +1,5 @@
 #include "system.hpp"
+#include <cstdlib>
 #include <iostream>
 
 #ifndef SIMPLE_E2E_TEST_CONF_PATH
