@@ -30,7 +30,7 @@ corticalsim_simple_e2e_test_runner = custom_target( 'corticalsim_simple_e2e_test
 test('corticalsim_simple_e2e_test',
 python3,
     args:[ meson.project_source_root() / 'scripts/diff_files.py',
-        meson.project_build_root()+'/data/LRP/outputData', meson.current_source_dir()+'/golden_output/LRP/outputData'],
+        meson.project_build_root()+'/data/LRP/outputData', meson.current_source_dir()+'/golden_output/LRP/output_data'],
     depends: [corticalsim_simple_e2e_test_runner],
     suite: 'e2e',
     )
