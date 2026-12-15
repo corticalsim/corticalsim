@@ -33,10 +33,8 @@ jobs:
         run: |
           sudo apt-get install -y meson ninja-build gcc cmake
 
-      - name: Configure and build
+      - name: Run ${{ matrix.suite }} tests
         run: |
             meson setup "$BUILD_DIR" --buildtype=debug
-            meson compile -C "$BUILD_DIR"
+            meson test -C "$BUILD_DIR" --print-errorlogs --suite ${{ matrix.suite }}
 
-      - name: Run ${{ matrix.suite }} tests
-        run: meson test -C "$BUILD_DIR" --print-errorlogs --suite ${{ matrix.suite }}

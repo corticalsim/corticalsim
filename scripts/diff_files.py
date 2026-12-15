@@ -44,6 +44,11 @@ def main():
     if file_names_a != file_names_b:
         print(
             "Error: The provided folders contain differently named files.")
+        print(1, path_a)
+        print(file_names_a)
+        print(80*'~')
+        print(2, path_b)
+        print(file_names_b)
         sys.exit(1)
 
     discrepancies = 0
