@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacecrts" kind="namespace" language="C++">
+    <compoundname>crts</compoundname>
+    <innerclass refid="structcrts_1_1SingletonPool" prot="public">crts::SingletonPool</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/singleton_pool.hpp" line="6" column="1"/>
+  </compounddef>
+</doxygen>

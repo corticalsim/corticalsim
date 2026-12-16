@@ -1,0 +1,835 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classRegion" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>Region</compoundname>
+    <derivedcompoundref refid="classCartesian" prot="public" virt="non-virtual">Cartesian</derivedcompoundref>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classRegion_1a9aca7b7350e6ffa0e2d6320834ad1857" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class Geometry</definition>
+        <argsstring></argsstring>
+        <name>Geometry</name>
+        <qualifiedname>Region::Geometry</qualifiedname>
+        <param>
+          <type><ref refid="classGeometry" kindref="compound">Geometry</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="14" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classRegion_1ab3a5a13fe0f3e14e0ac76088579a0969" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class Trajectory</definition>
+        <argsstring></argsstring>
+        <name>Trajectory</name>
+        <qualifiedname>Region::Trajectory</qualifiedname>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="15" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classRegion_1ab5ddb4312be595dd478f9220c6968e3e" prot="public" static="no" mutable="no">
+        <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *const</type>
+        <definition>Geometry* const Region::geometry</definition>
+        <argsstring></argsstring>
+        <name>geometry</name>
+        <qualifiedname>Region::geometry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="20" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a6d602d271a6213383e2c0003ea1862bf" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Region::area</definition>
+        <argsstring></argsstring>
+        <name>area</name>
+        <qualifiedname>Region::area</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="23" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1ab0101673fe8a85a37748cea0feda0e6a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Region::total_length</definition>
+        <argsstring></argsstring>
+        <name>total_length</name>
+        <qualifiedname>Region::total_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="24" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1ac8a3f83bf8f313feadb3d7538f4d047c" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Region::previous_update_tag</definition>
+        <argsstring></argsstring>
+        <name>previous_update_tag</name>
+        <qualifiedname>Region::previous_update_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="26" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1ad46bf305dbfe7300cb19fad3f9b09c7b" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Region::region_id</definition>
+        <argsstring></argsstring>
+        <name>region_id</name>
+        <qualifiedname>Region::region_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="27" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a36ec579418cc8b4ff0ec9fb6b0010224" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Region::z_offset</definition>
+        <argsstring></argsstring>
+        <name>z_offset</name>
+        <qualifiedname>Region::z_offset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="28" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1af895515a4aa517aa73c01ac1bb416e7c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Region::rot_angle</definition>
+        <argsstring></argsstring>
+        <name>rot_angle</name>
+        <qualifiedname>Region::rot_angle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="29" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1ae7f85959c185d1b4710863dec332ea8e" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Region::peri_meter</definition>
+        <argsstring></argsstring>
+        <name>peri_meter</name>
+        <qualifiedname>Region::peri_meter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="30" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a87b6140a1c2e0f9f52d454b05d736960" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector2d</type>
+        <definition>Eigen::Vector2d Region::mid_point</definition>
+        <argsstring></argsstring>
+        <name>mid_point</name>
+        <qualifiedname>Region::mid_point</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="31" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a9668357ada5ea40aa3099f431f7145dd" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classEdge" kindref="compound">Edge</ref> &gt;</type>
+        <definition>std::vector&lt;Edge&gt; Region::side</definition>
+        <argsstring></argsstring>
+        <name>side</name>
+        <qualifiedname>Region::side</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="32" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a85d3a3968b6287d870bf4bc70b01473d" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Region::side_map</definition>
+        <argsstring></argsstring>
+        <name>side_map</name>
+        <qualifiedname>Region::side_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="33" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1af3137e65d002741b9ac45a5d26cec292" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Region::side_rev_map</definition>
+        <argsstring></argsstring>
+        <name>side_rev_map</name>
+        <qualifiedname>Region::side_rev_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="34" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a9873dc4138de6d85ba72c5d2ecab8a07" prot="public" static="no" mutable="no">
+        <type>Eigen::Quaternion&lt; double &gt;</type>
+        <definition>Eigen::Quaternion&lt;double&gt; Region::q</definition>
+        <argsstring></argsstring>
+        <name>q</name>
+        <qualifiedname>Region::q</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="35" column="23" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1aa2e66767f5e5e6fa52f0baafab818e50" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; Eigen::Vector2d &gt;</type>
+        <definition>std::vector&lt;Eigen::Vector2d&gt; Region::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>Region::vertices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="36" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a70f371876f6e6caaf6d01ffe7a14221e" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; Eigen::Vector3d &gt;</type>
+        <definition>std::vector&lt;Eigen::Vector3d&gt; Region::orientation</definition>
+        <argsstring></argsstring>
+        <name>orientation</name>
+        <qualifiedname>Region::orientation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="37" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a2936485ccc96f6678d2331c6be87f7d0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Region::face_tag</definition>
+        <argsstring></argsstring>
+        <name>face_tag</name>
+        <qualifiedname>Region::face_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="38" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a2fb303e08d7a4a5de1c3ed09ff208ddd" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Region::poly_intersect_mark</definition>
+        <argsstring></argsstring>
+        <name>poly_intersect_mark</name>
+        <qualifiedname>Region::poly_intersect_mark</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="39" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1af29f5400204bf13c2435ee15f484fe2a" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; Region::intersect_edg</definition>
+        <argsstring></argsstring>
+        <name>intersect_edg</name>
+        <qualifiedname>Region::intersect_edg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="40" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a06f294c65dcae017b7c963b33b6d5d25" prot="public" static="no" mutable="no">
+        <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; <ref refid="classTrajectory" kindref="compound">Trajectory</ref>, TRAJECTORY_GRANULARITY &gt;</type>
+        <definition>DLList&lt;Trajectory, TRAJECTORY_GRANULARITY&gt; Region::trajectories</definition>
+        <argsstring></argsstring>
+        <name>trajectories</name>
+        <qualifiedname>Region::trajectories</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="43" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a80c4b2972348aa8625564518de60af21" prot="public" static="no" mutable="no">
+        <type>std::list&lt; <ref refid="classMTTip" kindref="compound">MTTip</ref> * &gt;</type>
+        <definition>std::list&lt;MTTip*&gt; Region::growing_plus_tip_list</definition>
+        <argsstring></argsstring>
+        <name>growing_plus_tip_list</name>
+        <qualifiedname>Region::growing_plus_tip_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="46" column="15" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a702c4edb6a6e52c31fa69060ccd98c3d" prot="public" static="no" mutable="no">
+        <type>std::list&lt; <ref refid="classMTTip" kindref="compound">MTTip</ref> * &gt;</type>
+        <definition>std::list&lt;MTTip*&gt; Region::shrinking_plus_tip_list</definition>
+        <argsstring></argsstring>
+        <name>shrinking_plus_tip_list</name>
+        <qualifiedname>Region::shrinking_plus_tip_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="47" column="15" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classRegion_1a03469b4e84273042603db533661a2e62" prot="public" static="no" mutable="no">
+        <type>std::list&lt; <ref refid="classMTTip" kindref="compound">MTTip</ref> * &gt;</type>
+        <definition>std::list&lt;MTTip*&gt; Region::minus_tip_list</definition>
+        <argsstring></argsstring>
+        <name>minus_tip_list</name>
+        <qualifiedname>Region::minus_tip_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="48" column="15" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classRegion_1aa8d99282c905fb4abd702d1a2ea676ac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>RegionMTTipTag</type>
+        <definition>RegionMTTipTag Region::register_on_region</definition>
+        <argsstring>(MTTip *, TipType, MTType)</argsstring>
+        <name>register_on_region</name>
+        <qualifiedname>Region::register_on_region</qualifiedname>
+        <param>
+          <type><ref refid="classMTTip" kindref="compound">MTTip</ref> *</type>
+          <defname>p_tip</defname>
+        </param>
+        <param>
+          <type>TipType</type>
+          <defname>tiptype</defname>
+        </param>
+        <param>
+          <type>MTType</type>
+          <defname>mttype</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="49" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="122" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a6584338466f846f79b9ad83c34a5d891" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Region::unregister_from_region</definition>
+        <argsstring>(RegionMTTipTag, TipType, MTType)</argsstring>
+        <name>unregister_from_region</name>
+        <qualifiedname>Region::unregister_from_region</qualifiedname>
+        <param>
+          <type>RegionMTTipTag</type>
+          <defname>tag</defname>
+        </param>
+        <param>
+          <type>TipType</type>
+          <defname>tiptype</defname>
+        </param>
+        <param>
+          <type>MTType</type>
+          <defname>mttype</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="50" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="151" bodyend="179"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a1bebd2c7acac2ac35425534d5409d406" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Region::update_region_length</definition>
+        <argsstring>(bool force_update=false)</argsstring>
+        <name>update_region_length</name>
+        <qualifiedname>Region::update_region_length</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>force_update</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="53" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="181" bodyend="198"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a0dfd4cd2e0de7877f923abc4d75fb87e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Region::Region</definition>
+        <argsstring>(Geometry *g, double a)</argsstring>
+        <name>Region</name>
+        <qualifiedname>Region::Region</qualifiedname>
+        <param>
+          <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *</type>
+          <declname>g</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="55" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="55" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a5cde30b344e3a24d9782fe03ffe8dea8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type></type>
+        <definition>virtual Region::~Region</definition>
+        <argsstring>()</argsstring>
+        <name>~Region</name>
+        <qualifiedname>Region::~Region</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="73" column="13" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="73" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a365336eb6a757f10e77d4e103bbb50b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double Region::optical_length</definition>
+        <argsstring>()</argsstring>
+        <name>optical_length</name>
+        <qualifiedname>Region::optical_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="75" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="108" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1aee315daf96ca7fd2e5cb3f63b6b70b01" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Region::translate_vector</definition>
+        <argsstring>(SurfaceVector &amp;, const double)=0</argsstring>
+        <name>translate_vector</name>
+        <qualifiedname>Region::translate_vector</qualifiedname>
+        <reimplementedby refid="classCartesian_1ada1ddb8033b67455b6cb9187d719a3f1">translate_vector</reimplementedby>
+        <param>
+          <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+        </param>
+        <param>
+          <type>const double</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="78" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1adaa2e803886851dcb5c53b88cbd69b7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Region::get_trajectory_coordinates</definition>
+        <argsstring>(SurfaceVector &amp;, double &amp;, std::vector&lt; PointAtEdge &gt; &amp;, TrajectoryVector &amp;)=0</argsstring>
+        <name>get_trajectory_coordinates</name>
+        <qualifiedname>Region::get_trajectory_coordinates</qualifiedname>
+        <reimplementedby refid="classCartesian_1ad651b89019320192a61f90c4f8f7fdbb">get_trajectory_coordinates</reimplementedby>
+        <reimplementedby refid="classTriangle_1a43aba6b2c6023e5d2b997eb5f66d0cda">get_trajectory_coordinates</reimplementedby>
+        <param>
+          <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+        </param>
+        <param>
+          <type>double &amp;</type>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classPointAtEdge" kindref="compound">PointAtEdge</ref> &gt; &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="79" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1af1951e461748a5d4e5458acd78341b5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>double</type>
+        <definition>virtual double Region::intersection_angle</definition>
+        <argsstring>(Trajectory *, Trajectory *)=0</argsstring>
+        <name>intersection_angle</name>
+        <qualifiedname>Region::intersection_angle</qualifiedname>
+        <reimplementedby refid="classCartesian_1a86a323b9f37675229ca372e74d19e0bf">intersection_angle</reimplementedby>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+        </param>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="80" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a055641f9ec6e0f5272f4c209dcf4a617" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Region::output_snapshot</definition>
+        <argsstring>(std::ostream &amp;)=0</argsstring>
+        <name>output_snapshot</name>
+        <qualifiedname>Region::output_snapshot</qualifiedname>
+        <reimplementedby refid="classCartesian_1aa127bc58d9d7948a9cf38f7d676070ca">output_snapshot</reimplementedby>
+        <param>
+          <type>std::ostream &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="81" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1aca301d98e9992b138cc2be6928d7e799" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Region::output_order_heat_map</definition>
+        <argsstring>(std::ostream &amp;, std::vector&lt; double &gt; &amp;, std::vector&lt; Eigen::Vector3d &gt; &amp;)=0</argsstring>
+        <name>output_order_heat_map</name>
+        <qualifiedname>Region::output_order_heat_map</qualifiedname>
+        <reimplementedby refid="classCartesian_1ac99c50086a26a9b00c787a036936ac7e">output_order_heat_map</reimplementedby>
+        <param>
+          <type>std::ostream &amp;</type>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+        </param>
+        <param>
+          <type>std::vector&lt; Eigen::Vector3d &gt; &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="82" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classRegion_1a16c825642cad4e713921645a2fe9670a" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref></type>
+        <definition>TrajectoryVector Region::insert_trajectory</definition>
+        <argsstring>(const SurfaceVector &amp;)</argsstring>
+        <name>insert_trajectory</name>
+        <qualifiedname>Region::insert_trajectory</qualifiedname>
+        <param>
+          <type>const <ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+          <defname>s_vec</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="87" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="5" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1ae021d90a2983bfa72a1658736b2b0f62" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Region::remove_trajectory</definition>
+        <argsstring>(Trajectory *)</argsstring>
+        <name>remove_trajectory</name>
+        <qualifiedname>Region::remove_trajectory</qualifiedname>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+          <defname>tr</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="88" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/region.cpp" bodystart="32" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a53e9834bae6f745c6bf9bf59ffe6c0a0" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Region::make_intersection_list</definition>
+        <argsstring>(Trajectory *)=0</argsstring>
+        <name>make_intersection_list</name>
+        <qualifiedname>Region::make_intersection_list</qualifiedname>
+        <reimplementedby refid="classCartesian_1a4c682d84bdda805a6db105006af6c645">make_intersection_list</reimplementedby>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="89" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1ae80ceac6de85e06c1587148147e6d1b5" prot="protected" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref></type>
+        <definition>virtual SurfaceVector Region::random_surface_vector</definition>
+        <argsstring>()=0</argsstring>
+        <name>random_surface_vector</name>
+        <qualifiedname>Region::random_surface_vector</qualifiedname>
+        <reimplementedby refid="classCartesian_1a3fdcb4b4f6cb471e1020138e5d022ce6">random_surface_vector</reimplementedby>
+        <reimplementedby refid="classTriangle_1ac3f17540980a12407f3aef280d485e78">random_surface_vector</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="90" column="27"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classRegion_1a7060b8f8d41d4ff48bb8e75e6859ae45" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Region::Region</definition>
+        <argsstring>(const Region &amp;)</argsstring>
+        <name>Region</name>
+        <qualifiedname>Region::Region</qualifiedname>
+        <param>
+          <type>const <ref refid="classRegion" kindref="compound">Region</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="96" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classRegion_1a5e7f17c0a57c17896818c71694ddc59f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classRegion" kindref="compound">Region</ref> &amp;</type>
+        <definition>Region &amp; Region::operator=</definition>
+        <argsstring>(const Region &amp;)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>Region::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classRegion" kindref="compound">Region</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="97" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Cartesian</label>
+        <link refid="classCartesian"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Region</label>
+        <link refid="classRegion"/>
+      </node>
+      <node id="3">
+        <label>Triangle</label>
+        <link refid="classTriangle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="5">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="4">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="9">
+        <label>DLList&lt; Trajectory, TRAJECTORY_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="8">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="1">
+        <label>Region</label>
+        <link refid="classRegion"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>trajectories</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="9" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="13" bodyend="98"/>
+    <listofallmembers>
+      <member refid="classRegion_1a6d602d271a6213383e2c0003ea1862bf" prot="public" virt="non-virtual"><scope>Region</scope><name>area</name></member>
+      <member refid="classRegion_1a2936485ccc96f6678d2331c6be87f7d0" prot="public" virt="non-virtual"><scope>Region</scope><name>face_tag</name></member>
+      <member refid="classRegion_1a9aca7b7350e6ffa0e2d6320834ad1857" prot="private" virt="non-virtual"><scope>Region</scope><name>Geometry</name></member>
+      <member refid="classRegion_1ab5ddb4312be595dd478f9220c6968e3e" prot="public" virt="non-virtual"><scope>Region</scope><name>geometry</name></member>
+      <member refid="classRegion_1adaa2e803886851dcb5c53b88cbd69b7c" prot="public" virt="pure-virtual"><scope>Region</scope><name>get_trajectory_coordinates</name></member>
+      <member refid="classRegion_1a80c4b2972348aa8625564518de60af21" prot="public" virt="non-virtual"><scope>Region</scope><name>growing_plus_tip_list</name></member>
+      <member refid="classRegion_1a16c825642cad4e713921645a2fe9670a" prot="protected" virt="non-virtual"><scope>Region</scope><name>insert_trajectory</name></member>
+      <member refid="classRegion_1af29f5400204bf13c2435ee15f484fe2a" prot="public" virt="non-virtual"><scope>Region</scope><name>intersect_edg</name></member>
+      <member refid="classRegion_1af1951e461748a5d4e5458acd78341b5d" prot="public" virt="pure-virtual"><scope>Region</scope><name>intersection_angle</name></member>
+      <member refid="classRegion_1a53e9834bae6f745c6bf9bf59ffe6c0a0" prot="protected" virt="pure-virtual"><scope>Region</scope><name>make_intersection_list</name></member>
+      <member refid="classRegion_1a87b6140a1c2e0f9f52d454b05d736960" prot="public" virt="non-virtual"><scope>Region</scope><name>mid_point</name></member>
+      <member refid="classRegion_1a03469b4e84273042603db533661a2e62" prot="public" virt="non-virtual"><scope>Region</scope><name>minus_tip_list</name></member>
+      <member refid="classRegion_1a5e7f17c0a57c17896818c71694ddc59f" prot="private" virt="non-virtual"><scope>Region</scope><name>operator=</name></member>
+      <member refid="classRegion_1a365336eb6a757f10e77d4e103bbb50b9" prot="public" virt="non-virtual"><scope>Region</scope><name>optical_length</name></member>
+      <member refid="classRegion_1a70f371876f6e6caaf6d01ffe7a14221e" prot="public" virt="non-virtual"><scope>Region</scope><name>orientation</name></member>
+      <member refid="classRegion_1aca301d98e9992b138cc2be6928d7e799" prot="public" virt="pure-virtual"><scope>Region</scope><name>output_order_heat_map</name></member>
+      <member refid="classRegion_1a055641f9ec6e0f5272f4c209dcf4a617" prot="public" virt="pure-virtual"><scope>Region</scope><name>output_snapshot</name></member>
+      <member refid="classRegion_1ae7f85959c185d1b4710863dec332ea8e" prot="public" virt="non-virtual"><scope>Region</scope><name>peri_meter</name></member>
+      <member refid="classRegion_1a2fb303e08d7a4a5de1c3ed09ff208ddd" prot="public" virt="non-virtual"><scope>Region</scope><name>poly_intersect_mark</name></member>
+      <member refid="classRegion_1ac8a3f83bf8f313feadb3d7538f4d047c" prot="public" virt="non-virtual"><scope>Region</scope><name>previous_update_tag</name></member>
+      <member refid="classRegion_1a9873dc4138de6d85ba72c5d2ecab8a07" prot="public" virt="non-virtual"><scope>Region</scope><name>q</name></member>
+      <member refid="classRegion_1ae80ceac6de85e06c1587148147e6d1b5" prot="protected" virt="pure-virtual"><scope>Region</scope><name>random_surface_vector</name></member>
+      <member refid="classRegion_1a0dfd4cd2e0de7877f923abc4d75fb87e" prot="public" virt="non-virtual"><scope>Region</scope><name>Region</name></member>
+      <member refid="classRegion_1a7060b8f8d41d4ff48bb8e75e6859ae45" prot="private" virt="non-virtual"><scope>Region</scope><name>Region</name></member>
+      <member refid="classRegion_1ad46bf305dbfe7300cb19fad3f9b09c7b" prot="public" virt="non-virtual"><scope>Region</scope><name>region_id</name></member>
+      <member refid="classRegion_1aa8d99282c905fb4abd702d1a2ea676ac" prot="public" virt="non-virtual"><scope>Region</scope><name>register_on_region</name></member>
+      <member refid="classRegion_1ae021d90a2983bfa72a1658736b2b0f62" prot="protected" virt="non-virtual"><scope>Region</scope><name>remove_trajectory</name></member>
+      <member refid="classRegion_1af895515a4aa517aa73c01ac1bb416e7c" prot="public" virt="non-virtual"><scope>Region</scope><name>rot_angle</name></member>
+      <member refid="classRegion_1a702c4edb6a6e52c31fa69060ccd98c3d" prot="public" virt="non-virtual"><scope>Region</scope><name>shrinking_plus_tip_list</name></member>
+      <member refid="classRegion_1a9668357ada5ea40aa3099f431f7145dd" prot="public" virt="non-virtual"><scope>Region</scope><name>side</name></member>
+      <member refid="classRegion_1a85d3a3968b6287d870bf4bc70b01473d" prot="public" virt="non-virtual"><scope>Region</scope><name>side_map</name></member>
+      <member refid="classRegion_1af3137e65d002741b9ac45a5d26cec292" prot="public" virt="non-virtual"><scope>Region</scope><name>side_rev_map</name></member>
+      <member refid="classRegion_1ab0101673fe8a85a37748cea0feda0e6a" prot="public" virt="non-virtual"><scope>Region</scope><name>total_length</name></member>
+      <member refid="classRegion_1a06f294c65dcae017b7c963b33b6d5d25" prot="public" virt="non-virtual"><scope>Region</scope><name>trajectories</name></member>
+      <member refid="classRegion_1ab3a5a13fe0f3e14e0ac76088579a0969" prot="private" virt="non-virtual"><scope>Region</scope><name>Trajectory</name></member>
+      <member refid="classRegion_1aee315daf96ca7fd2e5cb3f63b6b70b01" prot="public" virt="pure-virtual"><scope>Region</scope><name>translate_vector</name></member>
+      <member refid="classRegion_1a6584338466f846f79b9ad83c34a5d891" prot="public" virt="non-virtual"><scope>Region</scope><name>unregister_from_region</name></member>
+      <member refid="classRegion_1a1bebd2c7acac2ac35425534d5409d406" prot="public" virt="non-virtual"><scope>Region</scope><name>update_region_length</name></member>
+      <member refid="classRegion_1aa2e66767f5e5e6fa52f0baafab818e50" prot="public" virt="non-virtual"><scope>Region</scope><name>vertices</name></member>
+      <member refid="classRegion_1a36ec579418cc8b4ff0ec9fb6b0010224" prot="public" virt="non-virtual"><scope>Region</scope><name>z_offset</name></member>
+      <member refid="classRegion_1a5cde30b344e3a24d9782fe03ffe8dea8" prot="public" virt="virtual"><scope>Region</scope><name>~Region</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

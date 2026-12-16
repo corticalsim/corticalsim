@@ -1,0 +1,428 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classCartesian" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>Cartesian</compoundname>
+    <basecompoundref refid="classRegion" prot="public" virt="non-virtual">Region</basecompoundref>
+    <derivedcompoundref refid="classTriangle" prot="public" virt="non-virtual">Triangle</derivedcompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classCartesian_1a9a0acc14f473de432cfc277e703c2de1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Cartesian::Cartesian</definition>
+        <argsstring>(Geometry *, double)</argsstring>
+        <name>Cartesian</name>
+        <qualifiedname>Cartesian::Cartesian</qualifiedname>
+        <param>
+          <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *</type>
+          <defname>g</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>a</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="104" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="455" bodyend="460"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1a3fdcb4b4f6cb471e1020138e5d022ce6" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref></type>
+        <definition>virtual SurfaceVector Cartesian::random_surface_vector</definition>
+        <argsstring>()=0</argsstring>
+        <name>random_surface_vector</name>
+        <qualifiedname>Cartesian::random_surface_vector</qualifiedname>
+        <reimplements refid="classRegion_1ae80ceac6de85e06c1587148147e6d1b5">random_surface_vector</reimplements>
+        <reimplementedby refid="classTriangle_1ac3f17540980a12407f3aef280d485e78">random_surface_vector</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="106" column="27"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1ad651b89019320192a61f90c4f8f7fdbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="pure-virtual">
+        <type>void</type>
+        <definition>virtual void Cartesian::get_trajectory_coordinates</definition>
+        <argsstring>(SurfaceVector &amp;, double &amp;, std::vector&lt; PointAtEdge &gt; &amp;, TrajectoryVector &amp;)=0</argsstring>
+        <name>get_trajectory_coordinates</name>
+        <qualifiedname>Cartesian::get_trajectory_coordinates</qualifiedname>
+        <reimplements refid="classRegion_1adaa2e803886851dcb5c53b88cbd69b7c">get_trajectory_coordinates</reimplements>
+        <reimplementedby refid="classTriangle_1a43aba6b2c6023e5d2b997eb5f66d0cda">get_trajectory_coordinates</reimplementedby>
+        <param>
+          <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+        </param>
+        <param>
+          <type>double &amp;</type>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classPointAtEdge" kindref="compound">PointAtEdge</ref> &gt; &amp;</type>
+        </param>
+        <param>
+          <type><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="107" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1a4c682d84bdda805a6db105006af6c645" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Cartesian::make_intersection_list</definition>
+        <argsstring>(Trajectory *)</argsstring>
+        <name>make_intersection_list</name>
+        <qualifiedname>Cartesian::make_intersection_list</qualifiedname>
+        <reimplements refid="classRegion_1a53e9834bae6f745c6bf9bf59ffe6c0a0">make_intersection_list</reimplements>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+          <defname>tr1</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="108" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="715" bodyend="802"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1ada1ddb8033b67455b6cb9187d719a3f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Cartesian::translate_vector</definition>
+        <argsstring>(SurfaceVector &amp;, const double)</argsstring>
+        <name>translate_vector</name>
+        <qualifiedname>Cartesian::translate_vector</qualifiedname>
+        <reimplements refid="classRegion_1aee315daf96ca7fd2e5cb3f63b6b70b01">translate_vector</reimplements>
+        <param>
+          <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+          <defname>s_vec</defname>
+        </param>
+        <param>
+          <type>const double</type>
+          <defname>dist</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="109" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="707" bodyend="713"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1a86a323b9f37675229ca372e74d19e0bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>double</type>
+        <definition>double Cartesian::intersection_angle</definition>
+        <argsstring>(Trajectory *, Trajectory *)</argsstring>
+        <name>intersection_angle</name>
+        <qualifiedname>Cartesian::intersection_angle</qualifiedname>
+        <reimplements refid="classRegion_1af1951e461748a5d4e5458acd78341b5d">intersection_angle</reimplements>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+          <defname>t1</defname>
+        </param>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+          <defname>t2</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="110" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="462" bodyend="492"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1a05433740ec041d4bb8d024da8ec639a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Cartesian::get_order_parameters</definition>
+        <argsstring>(OrderParameters &amp;)</argsstring>
+        <name>get_order_parameters</name>
+        <qualifiedname>Cartesian::get_order_parameters</qualifiedname>
+        <param>
+          <type><ref refid="structOrderParameters" kindref="compound">OrderParameters</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="112" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1a34630f47b4ab16f94d11897128949316" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Cartesian::get_order_parameters_raw_flat</definition>
+        <argsstring>(OrderParametersRaw &amp;, std::vector&lt; Eigen::Vector3d &gt; &amp;, double)</argsstring>
+        <name>get_order_parameters_raw_flat</name>
+        <qualifiedname>Cartesian::get_order_parameters_raw_flat</qualifiedname>
+        <param>
+          <type><ref refid="classOrderParametersRaw" kindref="compound">OrderParametersRaw</ref> &amp;</type>
+          <defname>op_r</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; Eigen::Vector3d &gt; &amp;</type>
+          <defname>orientation</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>area</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="113" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="494" bodyend="602"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1aca174884ebc6fd032a0cdae87c58db72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Cartesian::get_order_parameters_raw_cylinder</definition>
+        <argsstring>(OrderParametersRaw &amp;, double, double, double)</argsstring>
+        <name>get_order_parameters_raw_cylinder</name>
+        <qualifiedname>Cartesian::get_order_parameters_raw_cylinder</qualifiedname>
+        <param>
+          <type><ref refid="classOrderParametersRaw" kindref="compound">OrderParametersRaw</ref> &amp;</type>
+        </param>
+        <param>
+          <type>double</type>
+        </param>
+        <param>
+          <type>double</type>
+        </param>
+        <param>
+          <type>double</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="114" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1aa127bc58d9d7948a9cf38f7d676070ca" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Cartesian::output_snapshot</definition>
+        <argsstring>(std::ostream &amp;)</argsstring>
+        <name>output_snapshot</name>
+        <qualifiedname>Cartesian::output_snapshot</qualifiedname>
+        <reimplements refid="classRegion_1a055641f9ec6e0f5272f4c209dcf4a617">output_snapshot</reimplements>
+        <param>
+          <type>std::ostream &amp;</type>
+          <defname>out</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="116" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="604" bodyend="608"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1ab99fadabb91342992bb2066472174ca4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Cartesian::output_snapshot_offset</definition>
+        <argsstring>(std::ostream &amp;, double, double)</argsstring>
+        <name>output_snapshot_offset</name>
+        <qualifiedname>Cartesian::output_snapshot_offset</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <defname>out</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>x_offset</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>y_offset</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="117" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="617" bodyend="705"/>
+      </memberdef>
+      <memberdef kind="function" id="classCartesian_1ac99c50086a26a9b00c787a036936ac7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Cartesian::output_order_heat_map</definition>
+        <argsstring>(std::ostream &amp;, std::vector&lt; double &gt; &amp;, std::vector&lt; Eigen::Vector3d &gt; &amp;)</argsstring>
+        <name>output_order_heat_map</name>
+        <qualifiedname>Cartesian::output_order_heat_map</qualifiedname>
+        <reimplements refid="classRegion_1aca301d98e9992b138cc2be6928d7e799">output_order_heat_map</reimplements>
+        <param>
+          <type>std::ostream &amp;</type>
+          <defname>out</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <defname>local_order</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; Eigen::Vector3d &gt; &amp;</type>
+          <defname>sv</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="119" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="610" bodyend="615"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>Cartesian</label>
+        <link refid="classCartesian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Region</label>
+        <link refid="classRegion"/>
+      </node>
+      <node id="3">
+        <label>Triangle</label>
+        <link refid="classTriangle"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>Cartesian</label>
+        <link refid="classCartesian"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="5">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="10">
+        <label>DLList&lt; Trajectory, TRAJECTORY_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="9">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="2">
+        <label>Region</label>
+        <link refid="classRegion"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>trajectories</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="100" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="101" bodyend="120"/>
+    <listofallmembers>
+      <member refid="classRegion_1a6d602d271a6213383e2c0003ea1862bf" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>area</name></member>
+      <member refid="classCartesian_1a9a0acc14f473de432cfc277e703c2de1" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>Cartesian</name></member>
+      <member refid="classRegion_1a2936485ccc96f6678d2331c6be87f7d0" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>face_tag</name></member>
+      <member refid="classRegion_1ab5ddb4312be595dd478f9220c6968e3e" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>geometry</name></member>
+      <member refid="classCartesian_1a05433740ec041d4bb8d024da8ec639a0" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>get_order_parameters</name></member>
+      <member refid="classCartesian_1aca174884ebc6fd032a0cdae87c58db72" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>get_order_parameters_raw_cylinder</name></member>
+      <member refid="classCartesian_1a34630f47b4ab16f94d11897128949316" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>get_order_parameters_raw_flat</name></member>
+      <member refid="classCartesian_1ad651b89019320192a61f90c4f8f7fdbb" prot="public" virt="pure-virtual"><scope>Cartesian</scope><name>get_trajectory_coordinates</name></member>
+      <member refid="classRegion_1a80c4b2972348aa8625564518de60af21" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>growing_plus_tip_list</name></member>
+      <member refid="classRegion_1a16c825642cad4e713921645a2fe9670a" prot="protected" virt="non-virtual"><scope>Cartesian</scope><name>insert_trajectory</name></member>
+      <member refid="classRegion_1af29f5400204bf13c2435ee15f484fe2a" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>intersect_edg</name></member>
+      <member refid="classCartesian_1a86a323b9f37675229ca372e74d19e0bf" prot="public" virt="virtual"><scope>Cartesian</scope><name>intersection_angle</name></member>
+      <member refid="classCartesian_1a4c682d84bdda805a6db105006af6c645" prot="public" virt="virtual"><scope>Cartesian</scope><name>make_intersection_list</name></member>
+      <member refid="classRegion_1a87b6140a1c2e0f9f52d454b05d736960" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>mid_point</name></member>
+      <member refid="classRegion_1a03469b4e84273042603db533661a2e62" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>minus_tip_list</name></member>
+      <member refid="classRegion_1a365336eb6a757f10e77d4e103bbb50b9" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>optical_length</name></member>
+      <member refid="classRegion_1a70f371876f6e6caaf6d01ffe7a14221e" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>orientation</name></member>
+      <member refid="classCartesian_1ac99c50086a26a9b00c787a036936ac7e" prot="public" virt="virtual"><scope>Cartesian</scope><name>output_order_heat_map</name></member>
+      <member refid="classCartesian_1aa127bc58d9d7948a9cf38f7d676070ca" prot="public" virt="virtual"><scope>Cartesian</scope><name>output_snapshot</name></member>
+      <member refid="classCartesian_1ab99fadabb91342992bb2066472174ca4" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>output_snapshot_offset</name></member>
+      <member refid="classRegion_1ae7f85959c185d1b4710863dec332ea8e" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>peri_meter</name></member>
+      <member refid="classRegion_1a2fb303e08d7a4a5de1c3ed09ff208ddd" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>poly_intersect_mark</name></member>
+      <member refid="classRegion_1ac8a3f83bf8f313feadb3d7538f4d047c" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>previous_update_tag</name></member>
+      <member refid="classRegion_1a9873dc4138de6d85ba72c5d2ecab8a07" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>q</name></member>
+      <member refid="classCartesian_1a3fdcb4b4f6cb471e1020138e5d022ce6" prot="public" virt="pure-virtual"><scope>Cartesian</scope><name>random_surface_vector</name></member>
+      <member refid="classRegion_1a0dfd4cd2e0de7877f923abc4d75fb87e" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>Region</name></member>
+      <member refid="classRegion_1ad46bf305dbfe7300cb19fad3f9b09c7b" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>region_id</name></member>
+      <member refid="classRegion_1aa8d99282c905fb4abd702d1a2ea676ac" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>register_on_region</name></member>
+      <member refid="classRegion_1ae021d90a2983bfa72a1658736b2b0f62" prot="protected" virt="non-virtual"><scope>Cartesian</scope><name>remove_trajectory</name></member>
+      <member refid="classRegion_1af895515a4aa517aa73c01ac1bb416e7c" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>rot_angle</name></member>
+      <member refid="classRegion_1a702c4edb6a6e52c31fa69060ccd98c3d" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>shrinking_plus_tip_list</name></member>
+      <member refid="classRegion_1a9668357ada5ea40aa3099f431f7145dd" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>side</name></member>
+      <member refid="classRegion_1a85d3a3968b6287d870bf4bc70b01473d" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>side_map</name></member>
+      <member refid="classRegion_1af3137e65d002741b9ac45a5d26cec292" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>side_rev_map</name></member>
+      <member refid="classRegion_1ab0101673fe8a85a37748cea0feda0e6a" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>total_length</name></member>
+      <member refid="classRegion_1a06f294c65dcae017b7c963b33b6d5d25" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>trajectories</name></member>
+      <member refid="classCartesian_1ada1ddb8033b67455b6cb9187d719a3f1" prot="public" virt="virtual"><scope>Cartesian</scope><name>translate_vector</name></member>
+      <member refid="classRegion_1a6584338466f846f79b9ad83c34a5d891" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>unregister_from_region</name></member>
+      <member refid="classRegion_1a1bebd2c7acac2ac35425534d5409d406" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>update_region_length</name></member>
+      <member refid="classRegion_1aa2e66767f5e5e6fa52f0baafab818e50" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>vertices</name></member>
+      <member refid="classRegion_1a36ec579418cc8b4ff0ec9fb6b0010224" prot="public" virt="non-virtual"><scope>Cartesian</scope><name>z_offset</name></member>
+      <member refid="classRegion_1a5cde30b344e3a24d9782fe03ffe8dea8" prot="public" virt="virtual"><scope>Cartesian</scope><name>~Region</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

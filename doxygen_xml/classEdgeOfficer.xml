@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classEdgeOfficer" kind="class" language="C++" prot="public">
+    <compoundname>EdgeOfficer</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classEdgeOfficer_1a753d393bb2bc1da70db1daaff48c52d0" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int EdgeOfficer::cur</definition>
+        <argsstring></argsstring>
+        <name>cur</name>
+        <qualifiedname>EdgeOfficer::cur</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="71" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEdgeOfficer_1acefa76fdd8590e212846c2abef45be3a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double EdgeOfficer::mean_edg_angle</definition>
+        <argsstring></argsstring>
+        <name>mean_edg_angle</name>
+        <qualifiedname>EdgeOfficer::mean_edg_angle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="72" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEdgeOfficer_1af9fb528c0a08d80379abd87f25e57847" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; EdgeOfficer::elements</definition>
+        <argsstring></argsstring>
+        <name>elements</name>
+        <qualifiedname>EdgeOfficer::elements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="73" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEdgeOfficer_1ab3c0edb1dbd3502f523393d1e00eec29" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; EdgeOfficer::edge_sp_store</definition>
+        <argsstring></argsstring>
+        <name>edge_sp_store</name>
+        <qualifiedname>EdgeOfficer::edge_sp_store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="74" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEdgeOfficer_1a1d0e4d7c54384286acb45ad62c740ea2" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::vector&lt; int &gt; &gt;</type>
+        <definition>std::vector&lt;std::vector&lt;int&gt; &gt; EdgeOfficer::edgeface_store</definition>
+        <argsstring></argsstring>
+        <name>edgeface_store</name>
+        <qualifiedname>EdgeOfficer::edgeface_store</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="75" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEdgeOfficer_1aef23afad933268171fa5b6e02e300099" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>EdgeOfficer::EdgeOfficer</definition>
+        <argsstring>(int c)</argsstring>
+        <name>EdgeOfficer</name>
+        <qualifiedname>EdgeOfficer::EdgeOfficer</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="77" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="77" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="67" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="68" bodyend="86"/>
+    <listofallmembers>
+      <member refid="classEdgeOfficer_1a753d393bb2bc1da70db1daaff48c52d0" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>cur</name></member>
+      <member refid="classEdgeOfficer_1ab3c0edb1dbd3502f523393d1e00eec29" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>edge_sp_store</name></member>
+      <member refid="classEdgeOfficer_1a1d0e4d7c54384286acb45ad62c740ea2" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>edgeface_store</name></member>
+      <member refid="classEdgeOfficer_1aef23afad933268171fa5b6e02e300099" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>EdgeOfficer</name></member>
+      <member refid="classEdgeOfficer_1af9fb528c0a08d80379abd87f25e57847" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>elements</name></member>
+      <member refid="classEdgeOfficer_1acefa76fdd8590e212846c2abef45be3a" prot="public" virt="non-virtual"><scope>EdgeOfficer</scope><name>mean_edg_angle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

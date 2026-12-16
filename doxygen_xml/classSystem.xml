@@ -1,0 +1,1481 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classSystem" kind="class" language="C++" prot="public">
+    <compoundname>System</compoundname>
+    <includes refid="system_8hpp" local="no">system.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classSystem_1a42934aedd38a6668b119014b28a2171c" prot="public" static="no" mutable="no">
+        <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *</type>
+        <definition>Geometry* System::geometry</definition>
+        <argsstring></argsstring>
+        <name>geometry</name>
+        <qualifiedname>System::geometry</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="20" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a1001124788e4cdda546446130bc909d7" prot="public" static="no" mutable="no">
+        <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; <ref refid="classMicrotubule" kindref="compound">Microtubule</ref>, MICROTUBULE_GRANULARITY &gt;</type>
+        <definition>DLList&lt;Microtubule, MICROTUBULE_GRANULARITY&gt; System::growing_mts</definition>
+        <argsstring></argsstring>
+        <name>growing_mts</name>
+        <qualifiedname>System::growing_mts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="21" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a27eaf0767cea27d986a9ebb2bee49b42" prot="public" static="no" mutable="no">
+        <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; <ref refid="classMicrotubule" kindref="compound">Microtubule</ref>, MICROTUBULE_GRANULARITY &gt;</type>
+        <definition>DLList&lt;Microtubule, MICROTUBULE_GRANULARITY&gt; System::shrinking_mts</definition>
+        <argsstring></argsstring>
+        <name>shrinking_mts</name>
+        <qualifiedname>System::shrinking_mts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="22" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a3a0fdc16d376075d0d6add08785980d2" prot="public" static="no" mutable="no">
+        <type><ref refid="classCompactList" kindref="compound">CompactList</ref>&lt; <ref refid="classOccupiedIntersection" kindref="compound">OccupiedIntersection</ref>, OCCUPIED_INTERSECTION_GRANULARITY &gt;</type>
+        <definition>CompactList&lt;OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY&gt; System::occupied_intersection_list</definition>
+        <argsstring></argsstring>
+        <name>occupied_intersection_list</name>
+        <qualifiedname>System::occupied_intersection_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="25" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a2f1ab3b920aaf5c7bae8e60d12fba011" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; System::growing_tips_reg</definition>
+        <argsstring></argsstring>
+        <name>growing_tips_reg</name>
+        <qualifiedname>System::growing_tips_reg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="28" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a7c4454eb1437b06739d02edeebf599e9" prot="public" static="no" mutable="no">
+        <type><ref refid="classParameters" kindref="compound">Parameters</ref></type>
+        <definition>Parameters System::p</definition>
+        <argsstring></argsstring>
+        <name>p</name>
+        <qualifiedname>System::p</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="30" column="16" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a3f8e5c6a84c2f7fa6fea51f9c7d43122" prot="public" static="no" mutable="no">
+        <type><ref refid="classRandHub" kindref="compound">RandHub</ref></type>
+        <definition>RandHub System::random_gen</definition>
+        <argsstring></argsstring>
+        <name>random_gen</name>
+        <qualifiedname>System::random_gen</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="33" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a39f3ec80c23b01572064bceaf42df754" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::system_time</definition>
+        <argsstring></argsstring>
+        <name>system_time</name>
+        <qualifiedname>System::system_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="36" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a33f8b0aacad5244a071307d2cbb747c1" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::system_time_offset</definition>
+        <argsstring></argsstring>
+        <name>system_time_offset</name>
+        <qualifiedname>System::system_time_offset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="39" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1adc3bcd6c9eff77b6c8cec6ba71cdb7e9" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::current_time_tag</definition>
+        <argsstring></argsstring>
+        <name>current_time_tag</name>
+        <qualifiedname>System::current_time_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="41" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a637e1cff4a0bfd1e6df7c95354e9cb65" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::total_length</definition>
+        <argsstring></argsstring>
+        <name>total_length</name>
+        <qualifiedname>System::total_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="42" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a58458dde414827ca8268f6c6695d14f5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::mem_usage</definition>
+        <argsstring></argsstring>
+        <name>mem_usage</name>
+        <qualifiedname>System::mem_usage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="43" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ab14f8ef6206b505c2a94e5a50dd3e064" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool System::stop_signal</definition>
+        <argsstring></argsstring>
+        <name>stop_signal</name>
+        <qualifiedname>System::stop_signal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="44" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a172e605e0c396574131733739cb66707" prot="public" static="no" mutable="no">
+        <type>time_t</type>
+        <definition>time_t System::wall_clock_start_time</definition>
+        <argsstring></argsstring>
+        <name>wall_clock_start_time</name>
+        <qualifiedname>System::wall_clock_start_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="46" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a37a19103e853273e9561ef0fba1cf5f5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_s_event_count</definition>
+        <argsstring></argsstring>
+        <name>total_s_event_count</name>
+        <qualifiedname>System::total_s_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="47" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1acf6243e2da7f43e3d170624d653c0932" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_valid_d_event_count</definition>
+        <argsstring></argsstring>
+        <name>total_valid_d_event_count</name>
+        <qualifiedname>System::total_valid_d_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="48" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a1cea0d47bbddd30df7a1e035ca7fe7fd" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_invalid_d_event_count</definition>
+        <argsstring></argsstring>
+        <name>total_invalid_d_event_count</name>
+        <qualifiedname>System::total_invalid_d_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="49" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a46203368db2c3f61894036d3d8501f03" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_length_severing_count</definition>
+        <argsstring></argsstring>
+        <name>total_length_severing_count</name>
+        <qualifiedname>System::total_length_severing_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="50" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a361dafa0321c0287ca87083d698a9dbe" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_intersection_severing_count</definition>
+        <argsstring></argsstring>
+        <name>total_intersection_severing_count</name>
+        <qualifiedname>System::total_intersection_severing_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="51" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a7b56649067f515dd630bf9ab3d908fa3" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::boundary_crossing_count</definition>
+        <argsstring></argsstring>
+        <name>boundary_crossing_count</name>
+        <qualifiedname>System::boundary_crossing_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="52" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ae325c37978210af76c0221bc67d80eb6" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_zipper_count</definition>
+        <argsstring></argsstring>
+        <name>total_zipper_count</name>
+        <qualifiedname>System::total_zipper_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="53" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a53181054060da3ff1810322dc0a37b05" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_crossover_count</definition>
+        <argsstring></argsstring>
+        <name>total_crossover_count</name>
+        <qualifiedname>System::total_crossover_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="54" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a22df14b8a5e239dae3a9ac8de1ba3968" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::total_induced_catastrophe_count</definition>
+        <argsstring></argsstring>
+        <name>total_induced_catastrophe_count</name>
+        <qualifiedname>System::total_induced_catastrophe_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="55" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a185348d3fd7b88067f7f3a8935e69826" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::count_segments</definition>
+        <argsstring></argsstring>
+        <name>count_segments</name>
+        <qualifiedname>System::count_segments</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="57" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a2186745a23896eae94c1fd1d6e504a60" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::count_trajectories</definition>
+        <argsstring></argsstring>
+        <name>count_trajectories</name>
+        <qualifiedname>System::count_trajectories</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="58" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a584a341ccc8118a5767a0a0d686dcf50" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int System::count_intersections</definition>
+        <argsstring></argsstring>
+        <name>count_intersections</name>
+        <qualifiedname>System::count_intersections</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="59" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1aadaf8683508cf4f53503093225e44a26" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::next_stochastic_event_time</definition>
+        <argsstring></argsstring>
+        <name>next_stochastic_event_time</name>
+        <qualifiedname>System::next_stochastic_event_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="62" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ab3704bbd1ba88b01a950cdb2f4e3ef03" prot="public" static="no" mutable="no">
+        <type>StochasticEventType</type>
+        <definition>StochasticEventType System::next_stochastic_event_type</definition>
+        <argsstring></argsstring>
+        <name>next_stochastic_event_type</name>
+        <qualifiedname>System::next_stochastic_event_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="63" column="25" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a953911f13e6317b4a59ad80c4318c79c" prot="public" static="no" mutable="no">
+        <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref></type>
+        <definition>DeterministicQueue System::time_queue</definition>
+        <argsstring></argsstring>
+        <name>time_queue</name>
+        <qualifiedname>System::time_queue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="66" column="24" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a6b34a2b00c1646384030866653cdbed9" prot="public" static="no" mutable="no">
+        <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref></type>
+        <definition>DeterministicQueue System::v_plus_queue</definition>
+        <argsstring></argsstring>
+        <name>v_plus_queue</name>
+        <qualifiedname>System::v_plus_queue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="69" column="24" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1aad5c99ea92968af6800d523298b95bc7" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::next_status_event_time</definition>
+        <argsstring></argsstring>
+        <name>next_status_event_time</name>
+        <qualifiedname>System::next_status_event_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="79" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a570d6029c4e6732a7dcf105d2218ff42" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::next_snapshot_event_time</definition>
+        <argsstring></argsstring>
+        <name>next_snapshot_event_time</name>
+        <qualifiedname>System::next_snapshot_event_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="80" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1abef41c4fb4d42922ce95567f6ce297c9" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::next_parameter_event_time</definition>
+        <argsstring></argsstring>
+        <name>next_parameter_event_time</name>
+        <qualifiedname>System::next_parameter_event_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="81" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ab168027b9a544ef930eeaab5465538da" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::next_ppb_event_time</definition>
+        <argsstring></argsstring>
+        <name>next_ppb_event_time</name>
+        <qualifiedname>System::next_ppb_event_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="82" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="82" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a3963acb0779f51b70e6bde5caa3a6787" prot="public" static="no" mutable="no">
+        <type>EventDescriptor::Index</type>
+        <definition>EventDescriptor::Index System::event_descriptor_id</definition>
+        <argsstring></argsstring>
+        <name>event_descriptor_id</name>
+        <qualifiedname>System::event_descriptor_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="85" column="28" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="85" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a47dab36279d4019feb25d0deaddec647" prot="public" static="no" mutable="no">
+        <type>std::map&lt; EventDescriptor::Index, <ref refid="classEventDescriptor" kindref="compound">EventDescriptor</ref> * &gt;</type>
+        <definition>std::map&lt;EventDescriptor::Index, EventDescriptor*&gt; System::event_descriptor_map</definition>
+        <argsstring></argsstring>
+        <name>event_descriptor_map</name>
+        <qualifiedname>System::event_descriptor_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="88" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1acba667f76db1fb09941932aeb1c2c7ee" prot="public" static="no" mutable="no">
+        <type>EventTrackingTag</type>
+        <definition>EventTrackingTag System::event_id</definition>
+        <argsstring></argsstring>
+        <name>event_id</name>
+        <qualifiedname>System::event_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="100" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ab0277f36ba56841b5c3a289961be08bf" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double System::binomial_table[MAXBINOM][MAXBINOM]</definition>
+        <argsstring>[MAXBINOM][MAXBINOM]</argsstring>
+        <name>binomial_table</name>
+        <qualifiedname>System::binomial_table</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="139" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1aca8bd631f510656b23a115f06204b93a" prot="public" static="no" mutable="no">
+        <type>std::ofstream</type>
+        <definition>std::ofstream System::parameter_file</definition>
+        <argsstring></argsstring>
+        <name>parameter_file</name>
+        <qualifiedname>System::parameter_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="145" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a0fa159d92a6c702e8c73d16a5f573f1e" prot="public" static="no" mutable="no">
+        <type>std::ofstream</type>
+        <definition>std::ofstream System::movie_file</definition>
+        <argsstring></argsstring>
+        <name>movie_file</name>
+        <qualifiedname>System::movie_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="146" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ae336371a08a88cf81330f729dd75260b" prot="public" static="no" mutable="no">
+        <type>std::ofstream</type>
+        <definition>std::ofstream System::heat_map_file</definition>
+        <argsstring></argsstring>
+        <name>heat_map_file</name>
+        <qualifiedname>System::heat_map_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="147" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1ad45564d2ead572c997c0b3db9b98712f" prot="public" static="no" mutable="no">
+        <type>std::ofstream</type>
+        <definition>std::ofstream System::measurement_file</definition>
+        <argsstring></argsstring>
+        <name>measurement_file</name>
+        <qualifiedname>System::measurement_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="148" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1adb9825d82967ae2de1c0563bfd74b193" prot="public" static="no" mutable="no">
+        <type>std::ofstream</type>
+        <definition>std::ofstream System::order_director_file</definition>
+        <argsstring></argsstring>
+        <name>order_director_file</name>
+        <qualifiedname>System::order_director_file</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="149" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a2743af37f693d6ff4ac7343e0431b7e6" prot="public" static="no" mutable="no">
+        <type>std::deque&lt; <ref refid="classMeasurement" kindref="compound">Measurement</ref> &gt;</type>
+        <definition>std::deque&lt;Measurement&gt; System::measurement_history</definition>
+        <argsstring></argsstring>
+        <name>measurement_history</name>
+        <qualifiedname>System::measurement_history</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="150" column="16" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classSystem_1a9afe93d2dbf5a8ee1f4ec9b4888acc97" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool System::data_saved</definition>
+        <argsstring></argsstring>
+        <name>data_saved</name>
+        <qualifiedname>System::data_saved</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="151" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="151" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classSystem_1a2f5ecd1f4ae074e45728a42fbaee3c7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int System::estimate_memory_footprint</definition>
+        <argsstring>()</argsstring>
+        <name>estimate_memory_footprint</name>
+        <qualifiedname>System::estimate_memory_footprint</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="60" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="468" bodyend="482"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a65f2a629ae5b50c23c98575cd3c0141b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double System::identity</definition>
+        <argsstring>(double i)</argsstring>
+        <name>identity</name>
+        <qualifiedname>System::identity</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="71" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a4d7b7a6c0edb1f1a78f23b1ffc5372a1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double System::v_plus_to_time</definition>
+        <argsstring>(double)</argsstring>
+        <name>v_plus_to_time</name>
+        <qualifiedname>System::v_plus_to_time</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>dist</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="74" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="716" bodyend="766"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ae13f1fcdc7573a1c868980136b8d8e5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double System::time_to_v_plus</definition>
+        <argsstring>(double)</argsstring>
+        <name>time_to_v_plus</name>
+        <qualifiedname>System::time_to_v_plus</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>time</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="77" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="768" bodyend="790"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a9342bd5b60105bed3b6ee98ce0e71fda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>EventDescriptor::Index</type>
+        <definition>EventDescriptor::Index System::register_event_descriptor</definition>
+        <argsstring>(EventDescriptor *)</argsstring>
+        <name>register_event_descriptor</name>
+        <qualifiedname>System::register_event_descriptor</qualifiedname>
+        <param>
+          <type><ref refid="classEventDescriptor" kindref="compound">EventDescriptor</ref> *</type>
+          <defname>ei</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="91" column="28" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1789" bodyend="1801"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a996661908e506aee5b74bdfddf0b8b7a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::unregister_event_descriptor</definition>
+        <argsstring>(EventDescriptor::Index)</argsstring>
+        <name>unregister_event_descriptor</name>
+        <qualifiedname>System::unregister_event_descriptor</qualifiedname>
+        <param>
+          <type>EventDescriptor::Index</type>
+          <defname>ei</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="94" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1803" bodyend="1807"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1abda1696c0547cbc43bcb9d4e2611edb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classEventDescriptor" kindref="compound">EventDescriptor</ref> *</type>
+        <definition>EventDescriptor * System::get_event_descriptor</definition>
+        <argsstring>(EventDescriptor::Index)</argsstring>
+        <name>get_event_descriptor</name>
+        <qualifiedname>System::get_event_descriptor</qualifiedname>
+        <param>
+          <type>EventDescriptor::Index</type>
+          <defname>idx</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="97" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1809" bodyend="1820"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a5faa5f65c94e13d986181748ffdd8cf7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>EventTrackingTag</type>
+        <definition>EventTrackingTag System::get_event_tag</definition>
+        <argsstring>()</argsstring>
+        <name>get_event_tag</name>
+        <qualifiedname>System::get_event_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="103" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="103" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ab994929781b2bad3f20b6dc9d212401c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>System::System</definition>
+        <argsstring>(std::string_view par_file)</argsstring>
+        <name>System</name>
+        <qualifiedname>System::System</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>par_file</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>read parameters</para>
+<para>initialize the random seed with the desired one</para>
+<para>used in multiPcross &amp; multiPzip events</para>
+<para>perform further initialization</para>
+<para>start creating MT events</para>
+<para>if snapShot events are requested</para>
+<para>if parameter file is updated on run</para>
+<para>if parameter file is updated on run</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="105" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="283" bodyend="364"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a3be70bb338e3f062f821173fd15680d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>System::~System</definition>
+        <argsstring>()</argsstring>
+        <name>~System</name>
+        <qualifiedname>System::~System</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="106" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="366" bodyend="373"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a3dd75ba9a0ff4793401054c43adc2ebb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool System::integrity_check</definition>
+        <argsstring>()</argsstring>
+        <name>integrity_check</name>
+        <qualifiedname>System::integrity_check</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="107" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="484" bodyend="519"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1aba0bd3ee798890441cc238b9346232fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::flush_and_reload</definition>
+        <argsstring>(bool=true)</argsstring>
+        <name>flush_and_reload</name>
+        <qualifiedname>System::flush_and_reload</qualifiedname>
+        <param>
+          <type>bool</type>
+          <defname>refresh_parameter_event</defname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="108" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="521" bodyend="649"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ae51e4a5a7bcbec9489746dc4aa6b2a63" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::advance_time</definition>
+        <argsstring>(double next_time)</argsstring>
+        <name>advance_time</name>
+        <qualifiedname>System::advance_time</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>next_time</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="109" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="792" bodyend="817"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1abef4fa489cfb7bf3d5fcfdb31ef7b936" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::update_all</definition>
+        <argsstring>(bool force_update=false)</argsstring>
+        <name>update_all</name>
+        <qualifiedname>System::update_all</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>force_update</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="112" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="819" bodyend="867"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1aed60183267e0ccdd68601f0e045b21a5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::emergency_break</definition>
+        <argsstring>()</argsstring>
+        <name>emergency_break</name>
+        <qualifiedname>System::emergency_break</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="113" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="459" bodyend="466"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1aeba91d52244afd7213d7c9f7c931eb75" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::run</definition>
+        <argsstring>(double, std::string &amp;, std::string &amp;)</argsstring>
+        <name>run</name>
+        <qualifiedname>System::run</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>sim_time</defname>
+        </param>
+        <param>
+          <type>std::string &amp;</type>
+          <defname>c_s</defname>
+        </param>
+        <param>
+          <type>std::string &amp;</type>
+          <defname>m_s</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="115" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="375" bodyend="457"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a4f6b7380ab15b10d7612edcabe2f6689" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::next_event</definition>
+        <argsstring>(void)</argsstring>
+        <name>next_event</name>
+        <qualifiedname>System::next_event</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="116" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="869" bodyend="980"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a840dc1ea334735a56c5ec39e37a14749" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_global_event</definition>
+        <argsstring>(DeterministicEvent &amp;)</argsstring>
+        <name>handle_global_event</name>
+        <qualifiedname>System::handle_global_event</qualifiedname>
+        <param>
+          <type><ref refid="classDeterministicEvent" kindref="compound">DeterministicEvent</ref> &amp;</type>
+          <defname>event</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="117" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1614" bodyend="1787"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1aa9a04b035c55a30d64ad811c0cf17fc9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::determine_stochastic_event</definition>
+        <argsstring>()</argsstring>
+        <name>determine_stochastic_event</name>
+        <qualifiedname>System::determine_stochastic_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="118" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1472" bodyend="1612"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a33d771c4a3d2f02d8b9a587391c3a9cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_nucleation_event</definition>
+        <argsstring>()</argsstring>
+        <name>handle_nucleation_event</name>
+        <qualifiedname>System::handle_nucleation_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="119" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1431" bodyend="1470"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a93592d73b923fe5ad66e6c2b73c7e455" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_severing_event</definition>
+        <argsstring>()</argsstring>
+        <name>handle_severing_event</name>
+        <qualifiedname>System::handle_severing_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="120" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1140" bodyend="1157"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ad4092d954bee2b806ad6422f697b1c17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_severing_at_cross_event</definition>
+        <argsstring>()</argsstring>
+        <name>handle_severing_at_cross_event</name>
+        <qualifiedname>System::handle_severing_at_cross_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="123" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ab5b6717d7d4366daa75da09072eb01d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_rescue_event</definition>
+        <argsstring>()</argsstring>
+        <name>handle_rescue_event</name>
+        <qualifiedname>System::handle_rescue_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="126" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1077" bodyend="1138"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1af79794a96dad48b25e5714bae9260eaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::handle_catastrophe_event</definition>
+        <argsstring>()</argsstring>
+        <name>handle_catastrophe_event</name>
+        <qualifiedname>System::handle_catastrophe_event</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="127" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="982" bodyend="1075"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a8f5804542092fa3bbdd4bdc42e726f2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::random_position_on_microtubule</definition>
+        <argsstring>(double &amp;cut_length, Segment *&amp;cut_seg)</argsstring>
+        <name>random_position_on_microtubule</name>
+        <qualifiedname>System::random_position_on_microtubule</qualifiedname>
+        <param>
+          <type>double &amp;</type>
+          <declname>cut_length</declname>
+        </param>
+        <param>
+          <type><ref refid="classSegment" kindref="compound">Segment</ref> *&amp;</type>
+          <declname>cut_seg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="128" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1159" bodyend="1322"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ade3200b38d7d41b88b2ba2809e038bf3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>CollisionType</type>
+        <definition>CollisionType System::collision_result</definition>
+        <argsstring>(double, int, int)</argsstring>
+        <name>collision_result</name>
+        <qualifiedname>System::collision_result</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>angle</defname>
+        </param>
+        <param>
+          <type>int</type>
+          <defname>n_parallel</defname>
+        </param>
+        <param>
+          <type>int</type>
+          <defname>n_cross</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="132" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="140" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ac728d96e376d63a21abb20e9c5071a04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::collision_probabilities</definition>
+        <argsstring>(double, double &amp;, double &amp;)</argsstring>
+        <name>collision_probabilities</name>
+        <qualifiedname>System::collision_probabilities</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>angle</defname>
+        </param>
+        <param>
+          <type>double &amp;</type>
+          <defname>pcat</defname>
+        </param>
+        <param>
+          <type>double &amp;</type>
+          <defname>pzip</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="136" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="10" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1aaa8d4ca640fce4ad63793caa6cef1736" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::make_binomial_table</definition>
+        <argsstring>(void)</argsstring>
+        <name>make_binomial_table</name>
+        <qualifiedname>System::make_binomial_table</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="140" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="1839" bodyend="1859"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ac97ca17a6c93f527b0931259467422ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double System::multi_pcross</definition>
+        <argsstring>(int npar, int ncoll, double x_single, double z_single)</argsstring>
+        <name>multi_pcross</name>
+        <qualifiedname>System::multi_pcross</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>npar</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ncoll</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>x_single</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>z_single</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="142" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="103" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a6b7a765fe6f8a0ef81f20cf68f0aa5d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double System::multi_pzip</definition>
+        <argsstring>(int npar, int ncoll, double x_single, double z_single)</argsstring>
+        <name>multi_pzip</name>
+        <qualifiedname>System::multi_pzip</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>npar</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>ncoll</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>x_single</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>z_single</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="143" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/system.cpp" bodystart="120" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a42a18cf653136f9c9aa6e6459eddba21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::initialize_output</definition>
+        <argsstring>()</argsstring>
+        <name>initialize_output</name>
+        <qualifiedname>System::initialize_output</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="152" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/analysis.cpp" bodystart="39" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a3d80811d832b74322e9f0cacf0587b72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::perform_measurement</definition>
+        <argsstring>()</argsstring>
+        <name>perform_measurement</name>
+        <qualifiedname>System::perform_measurement</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="153" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/analysis.cpp" bodystart="59" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a94393d4f3637ad61934722c361a6c99c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::write_measurements_to_file</definition>
+        <argsstring>(int=0)</argsstring>
+        <name>write_measurements_to_file</name>
+        <qualifiedname>System::write_measurements_to_file</qualifiedname>
+        <param>
+          <type>int</type>
+          <defname>number_to_keep</defname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="154" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/analysis.cpp" bodystart="171" bodyend="185"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a7bc8b282bb8d3d9abb94d846df124fa5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::close_files</definition>
+        <argsstring>()</argsstring>
+        <name>close_files</name>
+        <qualifiedname>System::close_files</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>close the output files before the program terminates</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="155" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/analysis.cpp" bodystart="51" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a4a89ceffce26c1c212ce29f35664f654" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::remove_occupied_intersection</definition>
+        <argsstring>(Intersection &amp;is)</argsstring>
+        <name>remove_occupied_intersection</name>
+        <qualifiedname>System::remove_occupied_intersection</qualifiedname>
+        <param>
+          <type><ref refid="classIntersection" kindref="compound">Intersection</ref> &amp;</type>
+          <declname>is</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="159" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1a1abf2076798324186746cc9174e13f81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void System::add_occupied_intersection</definition>
+        <argsstring>(IntersectionItr is)</argsstring>
+        <name>add_occupied_intersection</name>
+        <qualifiedname>System::add_occupied_intersection</qualifiedname>
+        <param>
+          <type>IntersectionItr</type>
+          <declname>is</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="163" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classSystem_1ac888972ef9b5778076b1cb552320ae52" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>System::System</definition>
+        <argsstring>(const System &amp;)</argsstring>
+        <name>System</name>
+        <qualifiedname>System::System</qualifiedname>
+        <param>
+          <type>const <ref refid="classSystem" kindref="compound">System</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="170" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classSystem_1ab96adee223ec4fd0da0edeff35ec3599" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classSystem" kindref="compound">System</ref> &amp;</type>
+        <definition>System &amp; System::operator=</definition>
+        <argsstring>(const System &amp;)</argsstring>
+        <name>operator=</name>
+        <qualifiedname>System::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classSystem" kindref="compound">System</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="171" column="12"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Master object defining an interacting microtubule (mt) system. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="4">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="3">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="7">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="1">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/system.hpp" line="16" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/system.hpp" bodystart="17" bodyend="172"/>
+    <listofallmembers>
+      <member refid="classSystem_1a1abf2076798324186746cc9174e13f81" prot="public" virt="non-virtual"><scope>System</scope><name>add_occupied_intersection</name></member>
+      <member refid="classSystem_1ae51e4a5a7bcbec9489746dc4aa6b2a63" prot="public" virt="non-virtual"><scope>System</scope><name>advance_time</name></member>
+      <member refid="classSystem_1ab0277f36ba56841b5c3a289961be08bf" prot="public" virt="non-virtual"><scope>System</scope><name>binomial_table</name></member>
+      <member refid="classSystem_1a7b56649067f515dd630bf9ab3d908fa3" prot="public" virt="non-virtual"><scope>System</scope><name>boundary_crossing_count</name></member>
+      <member refid="classSystem_1a7bc8b282bb8d3d9abb94d846df124fa5" prot="public" virt="non-virtual"><scope>System</scope><name>close_files</name></member>
+      <member refid="classSystem_1ac728d96e376d63a21abb20e9c5071a04" prot="public" virt="non-virtual"><scope>System</scope><name>collision_probabilities</name></member>
+      <member refid="classSystem_1ade3200b38d7d41b88b2ba2809e038bf3" prot="public" virt="non-virtual"><scope>System</scope><name>collision_result</name></member>
+      <member refid="classSystem_1a584a341ccc8118a5767a0a0d686dcf50" prot="public" virt="non-virtual"><scope>System</scope><name>count_intersections</name></member>
+      <member refid="classSystem_1a185348d3fd7b88067f7f3a8935e69826" prot="public" virt="non-virtual"><scope>System</scope><name>count_segments</name></member>
+      <member refid="classSystem_1a2186745a23896eae94c1fd1d6e504a60" prot="public" virt="non-virtual"><scope>System</scope><name>count_trajectories</name></member>
+      <member refid="classSystem_1adc3bcd6c9eff77b6c8cec6ba71cdb7e9" prot="public" virt="non-virtual"><scope>System</scope><name>current_time_tag</name></member>
+      <member refid="classSystem_1a9afe93d2dbf5a8ee1f4ec9b4888acc97" prot="public" virt="non-virtual"><scope>System</scope><name>data_saved</name></member>
+      <member refid="classSystem_1aa9a04b035c55a30d64ad811c0cf17fc9" prot="public" virt="non-virtual"><scope>System</scope><name>determine_stochastic_event</name></member>
+      <member refid="classSystem_1aed60183267e0ccdd68601f0e045b21a5" prot="public" virt="non-virtual"><scope>System</scope><name>emergency_break</name></member>
+      <member refid="classSystem_1a2f5ecd1f4ae074e45728a42fbaee3c7f" prot="public" virt="non-virtual"><scope>System</scope><name>estimate_memory_footprint</name></member>
+      <member refid="classSystem_1a3963acb0779f51b70e6bde5caa3a6787" prot="public" virt="non-virtual"><scope>System</scope><name>event_descriptor_id</name></member>
+      <member refid="classSystem_1a47dab36279d4019feb25d0deaddec647" prot="public" virt="non-virtual"><scope>System</scope><name>event_descriptor_map</name></member>
+      <member refid="classSystem_1acba667f76db1fb09941932aeb1c2c7ee" prot="public" virt="non-virtual"><scope>System</scope><name>event_id</name></member>
+      <member refid="classSystem_1aba0bd3ee798890441cc238b9346232fa" prot="public" virt="non-virtual"><scope>System</scope><name>flush_and_reload</name></member>
+      <member refid="classSystem_1a42934aedd38a6668b119014b28a2171c" prot="public" virt="non-virtual"><scope>System</scope><name>geometry</name></member>
+      <member refid="classSystem_1abda1696c0547cbc43bcb9d4e2611edb8" prot="public" virt="non-virtual"><scope>System</scope><name>get_event_descriptor</name></member>
+      <member refid="classSystem_1a5faa5f65c94e13d986181748ffdd8cf7" prot="public" virt="non-virtual"><scope>System</scope><name>get_event_tag</name></member>
+      <member refid="classSystem_1a1001124788e4cdda546446130bc909d7" prot="public" virt="non-virtual"><scope>System</scope><name>growing_mts</name></member>
+      <member refid="classSystem_1a2f1ab3b920aaf5c7bae8e60d12fba011" prot="public" virt="non-virtual"><scope>System</scope><name>growing_tips_reg</name></member>
+      <member refid="classSystem_1af79794a96dad48b25e5714bae9260eaa" prot="public" virt="non-virtual"><scope>System</scope><name>handle_catastrophe_event</name></member>
+      <member refid="classSystem_1a840dc1ea334735a56c5ec39e37a14749" prot="public" virt="non-virtual"><scope>System</scope><name>handle_global_event</name></member>
+      <member refid="classSystem_1a33d771c4a3d2f02d8b9a587391c3a9cf" prot="public" virt="non-virtual"><scope>System</scope><name>handle_nucleation_event</name></member>
+      <member refid="classSystem_1ab5b6717d7d4366daa75da09072eb01d6" prot="public" virt="non-virtual"><scope>System</scope><name>handle_rescue_event</name></member>
+      <member refid="classSystem_1ad4092d954bee2b806ad6422f697b1c17" prot="public" virt="non-virtual"><scope>System</scope><name>handle_severing_at_cross_event</name></member>
+      <member refid="classSystem_1a93592d73b923fe5ad66e6c2b73c7e455" prot="public" virt="non-virtual"><scope>System</scope><name>handle_severing_event</name></member>
+      <member refid="classSystem_1ae336371a08a88cf81330f729dd75260b" prot="public" virt="non-virtual"><scope>System</scope><name>heat_map_file</name></member>
+      <member refid="classSystem_1a65f2a629ae5b50c23c98575cd3c0141b" prot="public" virt="non-virtual"><scope>System</scope><name>identity</name></member>
+      <member refid="classSystem_1a42a18cf653136f9c9aa6e6459eddba21" prot="public" virt="non-virtual"><scope>System</scope><name>initialize_output</name></member>
+      <member refid="classSystem_1a3dd75ba9a0ff4793401054c43adc2ebb" prot="public" virt="non-virtual"><scope>System</scope><name>integrity_check</name></member>
+      <member refid="classSystem_1aaa8d4ca640fce4ad63793caa6cef1736" prot="public" virt="non-virtual"><scope>System</scope><name>make_binomial_table</name></member>
+      <member refid="classSystem_1ad45564d2ead572c997c0b3db9b98712f" prot="public" virt="non-virtual"><scope>System</scope><name>measurement_file</name></member>
+      <member refid="classSystem_1a2743af37f693d6ff4ac7343e0431b7e6" prot="public" virt="non-virtual"><scope>System</scope><name>measurement_history</name></member>
+      <member refid="classSystem_1a58458dde414827ca8268f6c6695d14f5" prot="public" virt="non-virtual"><scope>System</scope><name>mem_usage</name></member>
+      <member refid="classSystem_1a0fa159d92a6c702e8c73d16a5f573f1e" prot="public" virt="non-virtual"><scope>System</scope><name>movie_file</name></member>
+      <member refid="classSystem_1ac97ca17a6c93f527b0931259467422ef" prot="public" virt="non-virtual"><scope>System</scope><name>multi_pcross</name></member>
+      <member refid="classSystem_1a6b7a765fe6f8a0ef81f20cf68f0aa5d0" prot="public" virt="non-virtual"><scope>System</scope><name>multi_pzip</name></member>
+      <member refid="classSystem_1a4f6b7380ab15b10d7612edcabe2f6689" prot="public" virt="non-virtual"><scope>System</scope><name>next_event</name></member>
+      <member refid="classSystem_1abef41c4fb4d42922ce95567f6ce297c9" prot="public" virt="non-virtual"><scope>System</scope><name>next_parameter_event_time</name></member>
+      <member refid="classSystem_1ab168027b9a544ef930eeaab5465538da" prot="public" virt="non-virtual"><scope>System</scope><name>next_ppb_event_time</name></member>
+      <member refid="classSystem_1a570d6029c4e6732a7dcf105d2218ff42" prot="public" virt="non-virtual"><scope>System</scope><name>next_snapshot_event_time</name></member>
+      <member refid="classSystem_1aad5c99ea92968af6800d523298b95bc7" prot="public" virt="non-virtual"><scope>System</scope><name>next_status_event_time</name></member>
+      <member refid="classSystem_1aadaf8683508cf4f53503093225e44a26" prot="public" virt="non-virtual"><scope>System</scope><name>next_stochastic_event_time</name></member>
+      <member refid="classSystem_1ab3704bbd1ba88b01a950cdb2f4e3ef03" prot="public" virt="non-virtual"><scope>System</scope><name>next_stochastic_event_type</name></member>
+      <member refid="classSystem_1a3a0fdc16d376075d0d6add08785980d2" prot="public" virt="non-virtual"><scope>System</scope><name>occupied_intersection_list</name></member>
+      <member refid="classSystem_1ab96adee223ec4fd0da0edeff35ec3599" prot="private" virt="non-virtual"><scope>System</scope><name>operator=</name></member>
+      <member refid="classSystem_1adb9825d82967ae2de1c0563bfd74b193" prot="public" virt="non-virtual"><scope>System</scope><name>order_director_file</name></member>
+      <member refid="classSystem_1a7c4454eb1437b06739d02edeebf599e9" prot="public" virt="non-virtual"><scope>System</scope><name>p</name></member>
+      <member refid="classSystem_1aca8bd631f510656b23a115f06204b93a" prot="public" virt="non-virtual"><scope>System</scope><name>parameter_file</name></member>
+      <member refid="classSystem_1a3d80811d832b74322e9f0cacf0587b72" prot="public" virt="non-virtual"><scope>System</scope><name>perform_measurement</name></member>
+      <member refid="classSystem_1a3f8e5c6a84c2f7fa6fea51f9c7d43122" prot="public" virt="non-virtual"><scope>System</scope><name>random_gen</name></member>
+      <member refid="classSystem_1a8f5804542092fa3bbdd4bdc42e726f2b" prot="public" virt="non-virtual"><scope>System</scope><name>random_position_on_microtubule</name></member>
+      <member refid="classSystem_1a9342bd5b60105bed3b6ee98ce0e71fda" prot="public" virt="non-virtual"><scope>System</scope><name>register_event_descriptor</name></member>
+      <member refid="classSystem_1a4a89ceffce26c1c212ce29f35664f654" prot="public" virt="non-virtual"><scope>System</scope><name>remove_occupied_intersection</name></member>
+      <member refid="classSystem_1aeba91d52244afd7213d7c9f7c931eb75" prot="public" virt="non-virtual"><scope>System</scope><name>run</name></member>
+      <member refid="classSystem_1a27eaf0767cea27d986a9ebb2bee49b42" prot="public" virt="non-virtual"><scope>System</scope><name>shrinking_mts</name></member>
+      <member refid="classSystem_1ab14f8ef6206b505c2a94e5a50dd3e064" prot="public" virt="non-virtual"><scope>System</scope><name>stop_signal</name></member>
+      <member refid="classSystem_1ab994929781b2bad3f20b6dc9d212401c" prot="public" virt="non-virtual"><scope>System</scope><name>System</name></member>
+      <member refid="classSystem_1ac888972ef9b5778076b1cb552320ae52" prot="private" virt="non-virtual"><scope>System</scope><name>System</name></member>
+      <member refid="classSystem_1a39f3ec80c23b01572064bceaf42df754" prot="public" virt="non-virtual"><scope>System</scope><name>system_time</name></member>
+      <member refid="classSystem_1a33f8b0aacad5244a071307d2cbb747c1" prot="public" virt="non-virtual"><scope>System</scope><name>system_time_offset</name></member>
+      <member refid="classSystem_1a953911f13e6317b4a59ad80c4318c79c" prot="public" virt="non-virtual"><scope>System</scope><name>time_queue</name></member>
+      <member refid="classSystem_1ae13f1fcdc7573a1c868980136b8d8e5d" prot="public" virt="non-virtual"><scope>System</scope><name>time_to_v_plus</name></member>
+      <member refid="classSystem_1a53181054060da3ff1810322dc0a37b05" prot="public" virt="non-virtual"><scope>System</scope><name>total_crossover_count</name></member>
+      <member refid="classSystem_1a22df14b8a5e239dae3a9ac8de1ba3968" prot="public" virt="non-virtual"><scope>System</scope><name>total_induced_catastrophe_count</name></member>
+      <member refid="classSystem_1a361dafa0321c0287ca87083d698a9dbe" prot="public" virt="non-virtual"><scope>System</scope><name>total_intersection_severing_count</name></member>
+      <member refid="classSystem_1a1cea0d47bbddd30df7a1e035ca7fe7fd" prot="public" virt="non-virtual"><scope>System</scope><name>total_invalid_d_event_count</name></member>
+      <member refid="classSystem_1a637e1cff4a0bfd1e6df7c95354e9cb65" prot="public" virt="non-virtual"><scope>System</scope><name>total_length</name></member>
+      <member refid="classSystem_1a46203368db2c3f61894036d3d8501f03" prot="public" virt="non-virtual"><scope>System</scope><name>total_length_severing_count</name></member>
+      <member refid="classSystem_1a37a19103e853273e9561ef0fba1cf5f5" prot="public" virt="non-virtual"><scope>System</scope><name>total_s_event_count</name></member>
+      <member refid="classSystem_1acf6243e2da7f43e3d170624d653c0932" prot="public" virt="non-virtual"><scope>System</scope><name>total_valid_d_event_count</name></member>
+      <member refid="classSystem_1ae325c37978210af76c0221bc67d80eb6" prot="public" virt="non-virtual"><scope>System</scope><name>total_zipper_count</name></member>
+      <member refid="classSystem_1a996661908e506aee5b74bdfddf0b8b7a" prot="public" virt="non-virtual"><scope>System</scope><name>unregister_event_descriptor</name></member>
+      <member refid="classSystem_1abef4fa489cfb7bf3d5fcfdb31ef7b936" prot="public" virt="non-virtual"><scope>System</scope><name>update_all</name></member>
+      <member refid="classSystem_1a6b34a2b00c1646384030866653cdbed9" prot="public" virt="non-virtual"><scope>System</scope><name>v_plus_queue</name></member>
+      <member refid="classSystem_1a4d7b7a6c0edb1f1a78f23b1ffc5372a1" prot="public" virt="non-virtual"><scope>System</scope><name>v_plus_to_time</name></member>
+      <member refid="classSystem_1a172e605e0c396574131733739cb66707" prot="public" virt="non-virtual"><scope>System</scope><name>wall_clock_start_time</name></member>
+      <member refid="classSystem_1a94393d4f3637ad61934722c361a6c99c" prot="public" virt="non-virtual"><scope>System</scope><name>write_measurements_to_file</name></member>
+      <member refid="classSystem_1a3be70bb338e3f062f821173fd15680d0" prot="public" virt="non-virtual"><scope>System</scope><name>~System</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

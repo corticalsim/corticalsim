@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classOrderParametersRaw" kind="class" language="C++" prot="public">
+    <compoundname>OrderParametersRaw</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classOrderParametersRaw_1aed04417e78523e0ec12cdea4079fc5cb" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::local_l</definition>
+        <argsstring></argsstring>
+        <name>local_l</name>
+        <qualifiedname>OrderParametersRaw::local_l</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="131" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a694e5451d322bfc122d8ef93019da3bb" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::local_l_opt</definition>
+        <argsstring></argsstring>
+        <name>local_l_opt</name>
+        <qualifiedname>OrderParametersRaw::local_l_opt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="132" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a8211bc67b8d80c702eeba35f1cae4217" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qxx</definition>
+        <argsstring></argsstring>
+        <name>qxx</name>
+        <qualifiedname>OrderParametersRaw::qxx</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="133" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a205b20d6eae6add8a629bacdaa4c28cb" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qxy</definition>
+        <argsstring></argsstring>
+        <name>qxy</name>
+        <qualifiedname>OrderParametersRaw::qxy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="134" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1ad0097c0d2db8bd2a44015e3e1a29315b" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qxz</definition>
+        <argsstring></argsstring>
+        <name>qxz</name>
+        <qualifiedname>OrderParametersRaw::qxz</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="135" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a85caf0adb23cae5a4060cf427d60da0a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qyy</definition>
+        <argsstring></argsstring>
+        <name>qyy</name>
+        <qualifiedname>OrderParametersRaw::qyy</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="136" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a0decb000f694067519e1fb7c8ee8c823" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qyz</definition>
+        <argsstring></argsstring>
+        <name>qyz</name>
+        <qualifiedname>OrderParametersRaw::qyz</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="137" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a443706fdf09f06d305066bab7922b0e2" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::qzz</definition>
+        <argsstring></argsstring>
+        <name>qzz</name>
+        <qualifiedname>OrderParametersRaw::qzz</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="138" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1ab277a6cf7939eeab8f8d536895f6da88" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParametersRaw::local_order</definition>
+        <argsstring></argsstring>
+        <name>local_order</name>
+        <qualifiedname>OrderParametersRaw::local_order</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="139" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classOrderParametersRaw_1a5ffeb1ddd61e8aa304c966c959148715" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector3d</type>
+        <definition>Eigen::Vector3d OrderParametersRaw::sv</definition>
+        <argsstring></argsstring>
+        <name>sv</name>
+        <qualifiedname>OrderParametersRaw::sv</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="140" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="140" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classOrderParametersRaw_1ad31851846086a9f41ad4e7a3550a092e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>OrderParametersRaw::OrderParametersRaw</definition>
+        <argsstring>(void)</argsstring>
+        <name>OrderParametersRaw</name>
+        <qualifiedname>OrderParametersRaw::OrderParametersRaw</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="142" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="142" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="classOrderParametersRaw_1a0d2e8f2da41f1f522c28f40ceb65ca94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double OrderParametersRaw::extract_r</definition>
+        <argsstring>(double director[3], std::string geometry)</argsstring>
+        <name>extract_r</name>
+        <qualifiedname>OrderParametersRaw::extract_r</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>director</declname>
+          <array>[3]</array>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>geometry</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="158" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="158" bodyend="203"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="127" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="128" bodyend="204"/>
+    <listofallmembers>
+      <member refid="classOrderParametersRaw_1a0d2e8f2da41f1f522c28f40ceb65ca94" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>extract_r</name></member>
+      <member refid="classOrderParametersRaw_1aed04417e78523e0ec12cdea4079fc5cb" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>local_l</name></member>
+      <member refid="classOrderParametersRaw_1a694e5451d322bfc122d8ef93019da3bb" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>local_l_opt</name></member>
+      <member refid="classOrderParametersRaw_1ab277a6cf7939eeab8f8d536895f6da88" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>local_order</name></member>
+      <member refid="classOrderParametersRaw_1ad31851846086a9f41ad4e7a3550a092e" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>OrderParametersRaw</name></member>
+      <member refid="classOrderParametersRaw_1a8211bc67b8d80c702eeba35f1cae4217" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qxx</name></member>
+      <member refid="classOrderParametersRaw_1a205b20d6eae6add8a629bacdaa4c28cb" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qxy</name></member>
+      <member refid="classOrderParametersRaw_1ad0097c0d2db8bd2a44015e3e1a29315b" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qxz</name></member>
+      <member refid="classOrderParametersRaw_1a85caf0adb23cae5a4060cf427d60da0a" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qyy</name></member>
+      <member refid="classOrderParametersRaw_1a0decb000f694067519e1fb7c8ee8c823" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qyz</name></member>
+      <member refid="classOrderParametersRaw_1a443706fdf09f06d305066bab7922b0e2" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>qzz</name></member>
+      <member refid="classOrderParametersRaw_1a5ffeb1ddd61e8aa304c966c959148715" prot="public" virt="non-virtual"><scope>OrderParametersRaw</scope><name>sv</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

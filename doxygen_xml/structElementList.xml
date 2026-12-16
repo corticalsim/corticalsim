@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structElementList" kind="struct" language="C++" prot="public">
+    <compoundname>ElementList</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structElementList_1a1fad69e59f2c4064ef908502181b1259" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ElementList::mid_point</definition>
+        <argsstring></argsstring>
+        <name>mid_point</name>
+        <qualifiedname>ElementList::mid_point</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="63" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1a44a61c52d30aa733814586f51646f703" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ElementList::length</definition>
+        <argsstring></argsstring>
+        <name>length</name>
+        <qualifiedname>ElementList::length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="64" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1a9872ce6af0e086bb5227da283d1e4634" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; ElementList::nodes</definition>
+        <argsstring></argsstring>
+        <name>nodes</name>
+        <qualifiedname>ElementList::nodes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="65" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1a13328af09c75b9c5ac2be8a44efc7bd3" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; ElementList::shared_element</definition>
+        <argsstring></argsstring>
+        <name>shared_element</name>
+        <qualifiedname>ElementList::shared_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="66" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1a3340faf8331663e1ab5e2f916f235976" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; ElementList::shared_edge</definition>
+        <argsstring></argsstring>
+        <name>shared_edge</name>
+        <qualifiedname>ElementList::shared_edge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="67" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1a25fc4e1f2f912bcbd150c38d40e0d01f" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double ElementList::edge_3d_angle</definition>
+        <argsstring></argsstring>
+        <name>edge_3d_angle</name>
+        <qualifiedname>ElementList::edge_3d_angle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="68" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structElementList_1aacdd9a0fdab8cbbefb1d401413f5e337" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector3d</type>
+        <definition>Eigen::Vector3d ElementList::intersection_by_plane</definition>
+        <argsstring></argsstring>
+        <name>intersection_by_plane</name>
+        <qualifiedname>ElementList::intersection_by_plane</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="69" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structElementList_1ae2d7329bdbfaf1f8dcb864776ee6de9b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>ElementList::ElementList</definition>
+        <argsstring>()</argsstring>
+        <name>ElementList</name>
+        <qualifiedname>ElementList::ElementList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="71" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="71" bodyend="84"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="60" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="61" bodyend="85"/>
+    <listofallmembers>
+      <member refid="structElementList_1a25fc4e1f2f912bcbd150c38d40e0d01f" prot="public" virt="non-virtual"><scope>ElementList</scope><name>edge_3d_angle</name></member>
+      <member refid="structElementList_1ae2d7329bdbfaf1f8dcb864776ee6de9b" prot="public" virt="non-virtual"><scope>ElementList</scope><name>ElementList</name></member>
+      <member refid="structElementList_1aacdd9a0fdab8cbbefb1d401413f5e337" prot="public" virt="non-virtual"><scope>ElementList</scope><name>intersection_by_plane</name></member>
+      <member refid="structElementList_1a44a61c52d30aa733814586f51646f703" prot="public" virt="non-virtual"><scope>ElementList</scope><name>length</name></member>
+      <member refid="structElementList_1a1fad69e59f2c4064ef908502181b1259" prot="public" virt="non-virtual"><scope>ElementList</scope><name>mid_point</name></member>
+      <member refid="structElementList_1a9872ce6af0e086bb5227da283d1e4634" prot="public" virt="non-virtual"><scope>ElementList</scope><name>nodes</name></member>
+      <member refid="structElementList_1a3340faf8331663e1ab5e2f916f235976" prot="public" virt="non-virtual"><scope>ElementList</scope><name>shared_edge</name></member>
+      <member refid="structElementList_1a13328af09c75b9c5ac2be8a44efc7bd3" prot="public" virt="non-virtual"><scope>ElementList</scope><name>shared_element</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classPointAtEdge" kind="class" language="C++" prot="public">
+    <compoundname>PointAtEdge</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classPointAtEdge_1ab416be2ccad98ec8923c4eca174b7474" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double PointAtEdge::x</definition>
+        <argsstring></argsstring>
+        <name>x</name>
+        <qualifiedname>PointAtEdge::x</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="25" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classPointAtEdge_1aaf6a0251d93bee38e1f0ddc9a25396d0" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double PointAtEdge::y</definition>
+        <argsstring></argsstring>
+        <name>y</name>
+        <qualifiedname>PointAtEdge::y</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="26" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classPointAtEdge_1a6ef21d368093ae6025410d7e1ba0fc2d" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double PointAtEdge::z</definition>
+        <argsstring></argsstring>
+        <name>z</name>
+        <qualifiedname>PointAtEdge::z</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="27" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classPointAtEdge_1a7f0ead35fc712a7476ea616e4890d9f5" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int PointAtEdge::next_element</definition>
+        <argsstring></argsstring>
+        <name>next_element</name>
+        <qualifiedname>PointAtEdge::next_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="29" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classPointAtEdge_1af368a00c67652bac0112e240535d1a09" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>PointAtEdge::PointAtEdge</definition>
+        <argsstring>(double x1, double y1, double z1, int n1)</argsstring>
+        <name>PointAtEdge</name>
+        <qualifiedname>PointAtEdge::PointAtEdge</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>x1</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>y1</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>z1</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="31" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="31" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" line="21" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/intersection.hpp" bodystart="22" bodyend="38"/>
+    <listofallmembers>
+      <member refid="classPointAtEdge_1a7f0ead35fc712a7476ea616e4890d9f5" prot="public" virt="non-virtual"><scope>PointAtEdge</scope><name>next_element</name></member>
+      <member refid="classPointAtEdge_1af368a00c67652bac0112e240535d1a09" prot="public" virt="non-virtual"><scope>PointAtEdge</scope><name>PointAtEdge</name></member>
+      <member refid="classPointAtEdge_1ab416be2ccad98ec8923c4eca174b7474" prot="public" virt="non-virtual"><scope>PointAtEdge</scope><name>x</name></member>
+      <member refid="classPointAtEdge_1aaf6a0251d93bee38e1f0ddc9a25396d0" prot="public" virt="non-virtual"><scope>PointAtEdge</scope><name>y</name></member>
+      <member refid="classPointAtEdge_1a6ef21d368093ae6025410d7e1ba0fc2d" prot="public" virt="non-virtual"><scope>PointAtEdge</scope><name>z</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

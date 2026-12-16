@@ -1,0 +1,780 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classDLList" kind="class" language="C++" prot="public">
+    <compoundname>DLList</compoundname>
+    <innerclass refid="structDLList_1_1PoolTag" prot="private">DLList::PoolTag</innerclass>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+      <param>
+        <type>int</type>
+        <declname>AllocatorGranularity</declname>
+        <defname>AllocatorGranularity</defname>
+        <defval>32</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classDLList_1aa6686efc697c71c25b502f0fdf987767" prot="private" static="no">
+        <type><ref refid="structcrts_1_1SingletonPool" kindref="compound">crts::SingletonPool</ref>&lt; T &gt;</type>
+        <definition>using DLList&lt; T, AllocatorGranularity &gt;::MemPool =  crts::SingletonPool&lt;T&gt;</definition>
+        <argsstring></argsstring>
+        <name>MemPool</name>
+        <qualifiedname>DLList::MemPool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="45" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classDLList_1a83f597cc88b4b5cbc684e02d8cdd9b0e" prot="private" static="no">
+        <type>boost::singleton_pool&lt; PoolTag, sizeof(T), boost::default_user_allocator_new_delete, boost::details::pool::null_mutex, AllocatorGranularity &gt;</type>
+        <definition>using DLList&lt; T, AllocatorGranularity &gt;::MemPool =  boost::singleton_pool&lt;PoolTag,
+                                          sizeof(T),
+                                          boost::default_user_allocator_new_delete,
+                                          boost::details::pool::null_mutex,
+                                          AllocatorGranularity&gt;</definition>
+        <argsstring></argsstring>
+        <name>MemPool</name>
+        <qualifiedname>DLList::MemPool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="53" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classDLList_1a48c3a45c7efac647040704c5f13731f7" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int DLList&lt; T, AllocatorGranularity &gt;::num_elements</definition>
+        <argsstring></argsstring>
+        <name>num_elements</name>
+        <qualifiedname>DLList::num_elements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="36" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDLList_1af69336dc6ece6765d8de54b47abcc391" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::first_element</definition>
+        <argsstring></argsstring>
+        <name>first_element</name>
+        <qualifiedname>DLList::first_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="42" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDLList_1a0ac155e73aa18acb44288526585933d6" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::last_element</definition>
+        <argsstring></argsstring>
+        <name>last_element</name>
+        <qualifiedname>DLList::last_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="43" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classDLList_1ad052f296c0d90cda418a509e12b34911" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, I &gt;::unlink_element</definition>
+        <argsstring>(T *)</argsstring>
+        <name>unlink_element</name>
+        <qualifiedname>DLList::unlink_element</qualifiedname>
+        <param>
+          <type>T *</type>
+          <defname>element</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="47" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="117" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a52a490b7c0cd4e7a6b7ddcf52c41d585" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, I &gt;::link_element</definition>
+        <argsstring>(T *)</argsstring>
+        <name>link_element</name>
+        <qualifiedname>DLList::link_element</qualifiedname>
+        <param>
+          <type>T *</type>
+          <defname>new_element</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="48" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="97" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a1cc6ab309b5135503631580db78af24a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::unlink_element</definition>
+        <argsstring>(T *)</argsstring>
+        <name>unlink_element</name>
+        <qualifiedname>DLList::unlink_element</qualifiedname>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="59" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a78ba93bd9be04b2f741e84ae29510424" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::link_element</definition>
+        <argsstring>(T *)</argsstring>
+        <name>link_element</name>
+        <qualifiedname>DLList::link_element</qualifiedname>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="60" column="7"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDLList_1a8675690761e5e17c4b96b3c76af9a36f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DLList&lt; T, AllocatorGranularity &gt;::DLList</definition>
+        <argsstring>()</argsstring>
+        <name>DLList</name>
+        <qualifiedname>DLList::DLList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="52" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="52" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1aad32bccc91d50c0ccc0ce817b386fcce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DLList&lt; T, I &gt;::~DLList</definition>
+        <argsstring>()</argsstring>
+        <name>~DLList</name>
+        <qualifiedname>DLList::~DLList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="56" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="82" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1aee1afb13a89d773c700597cad91ddc23" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int DLList&lt; T, AllocatorGranularity &gt;::size</definition>
+        <argsstring>()</argsstring>
+        <name>size</name>
+        <qualifiedname>DLList::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="58" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="58" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a964a7d33a790dd3fb23a42d1f5d7ee1d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::first</definition>
+        <argsstring>()</argsstring>
+        <name>first</name>
+        <qualifiedname>DLList::first</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="60" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="60" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a15db4f2cc2a1c30f830646d097eea041" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::last</definition>
+        <argsstring>()</argsstring>
+        <name>last</name>
+        <qualifiedname>DLList::last</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="62" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="62" bodyend="62"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ade8677fd59b94dc4b3e251bd170b42ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::next</definition>
+        <argsstring>(T *el)</argsstring>
+        <name>next</name>
+        <qualifiedname>DLList::next</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>el</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="64" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ad3da642f073801d0302fc13343126bf7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::previous</definition>
+        <argsstring>(T *el)</argsstring>
+        <name>previous</name>
+        <qualifiedname>DLList::previous</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>el</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="66" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a0abb64516ef7fcbca75ebab72c577c88" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, I &gt;::create</definition>
+        <argsstring>()</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <briefdescription>
+<para>The following functions create a new element from the heap and insert it into the linked list. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="68" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="152" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a924ddfa64fa38c2e98765c41a6a4cf89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <defname>par1</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="70" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="160" bodyend="164"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ab37ee074a308aa955dd372d1e36331cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q, R)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <defname>par1</defname>
+        </param>
+        <param>
+          <type>R</type>
+          <defname>par2</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="72" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="168" bodyend="172"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a46a16cef9667e50088a495004336d5b3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+          <param>
+            <type>class S</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q, R, S)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <defname>par1</defname>
+        </param>
+        <param>
+          <type>R</type>
+          <defname>par2</defname>
+        </param>
+        <param>
+          <type>S</type>
+          <defname>par3</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="74" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="176" bodyend="180"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ac70ee5357459d8377df877b08ddc82ea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, I &gt;::remove</definition>
+        <argsstring>(T *)</argsstring>
+        <name>remove</name>
+        <qualifiedname>DLList::remove</qualifiedname>
+        <param>
+          <type>T *</type>
+          <defname>element</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="75" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="141" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ab090be0634ff5ae19850395dbbaf352a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, I &gt;::remove_all</definition>
+        <argsstring>()</argsstring>
+        <name>remove_all</name>
+        <qualifiedname>DLList::remove_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="76" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="88" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ac495990b8712b2b231a65b904920b55b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::import</definition>
+        <argsstring>(DLList&lt; T, AllocatorGranularity &gt; &amp;, T *)</argsstring>
+        <name>import</name>
+        <qualifiedname>DLList::import</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; T, AllocatorGranularity &gt; &amp;</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="77" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1af8383ff3122650dbd0750c135b8d481d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::import_set</definition>
+        <argsstring>(DLList&lt; T, AllocatorGranularity &gt; &amp;, T *, T *)</argsstring>
+        <name>import_set</name>
+        <qualifiedname>DLList::import_set</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; T, AllocatorGranularity &gt; &amp;</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="78" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a8675690761e5e17c4b96b3c76af9a36f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DLList&lt; T, AllocatorGranularity &gt;::DLList</definition>
+        <argsstring>()</argsstring>
+        <name>DLList</name>
+        <qualifiedname>DLList::DLList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="64" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="64" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1aa18e728cc104229bd33aa91a2bb50beb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DLList&lt; T, AllocatorGranularity &gt;::~DLList</definition>
+        <argsstring>()</argsstring>
+        <name>~DLList</name>
+        <qualifiedname>DLList::~DLList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="68" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1aee1afb13a89d773c700597cad91ddc23" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int DLList&lt; T, AllocatorGranularity &gt;::size</definition>
+        <argsstring>()</argsstring>
+        <name>size</name>
+        <qualifiedname>DLList::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="70" column="16" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a964a7d33a790dd3fb23a42d1f5d7ee1d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::first</definition>
+        <argsstring>()</argsstring>
+        <name>first</name>
+        <qualifiedname>DLList::first</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="72" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a15db4f2cc2a1c30f830646d097eea041" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::last</definition>
+        <argsstring>()</argsstring>
+        <name>last</name>
+        <qualifiedname>DLList::last</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="74" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ade8677fd59b94dc4b3e251bd170b42ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::next</definition>
+        <argsstring>(T *el)</argsstring>
+        <name>next</name>
+        <qualifiedname>DLList::next</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>el</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="76" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="76" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ad3da642f073801d0302fc13343126bf7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::previous</definition>
+        <argsstring>(T *el)</argsstring>
+        <name>previous</name>
+        <qualifiedname>DLList::previous</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>el</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="78" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1aa07c0773c25fee1c9119301d138ede03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>()</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="80" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ac82afa46df33e20d5191582ed00a786a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="82" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a5835b6ff75b6eee8f719f650e912d0e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q, R)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <param>
+          <type>R</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="84" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1acc42eaaf2fea61ff9d9a0531f77156ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+          <param>
+            <type>class S</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * DLList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q, R, S)</argsstring>
+        <name>create</name>
+        <qualifiedname>DLList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <param>
+          <type>R</type>
+        </param>
+        <param>
+          <type>S</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="86" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a3bb06e7d7b8623ed504da9a8460557d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::remove</definition>
+        <argsstring>(T *)</argsstring>
+        <name>remove</name>
+        <qualifiedname>DLList::remove</qualifiedname>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="87" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1a40d3b557ccf5ae46d98eecec0ef49d79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::remove_all</definition>
+        <argsstring>()</argsstring>
+        <name>remove_all</name>
+        <qualifiedname>DLList::remove_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="88" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1ac495990b8712b2b231a65b904920b55b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::import</definition>
+        <argsstring>(DLList&lt; T, AllocatorGranularity &gt; &amp;, T *)</argsstring>
+        <name>import</name>
+        <qualifiedname>DLList::import</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; T, AllocatorGranularity &gt; &amp;</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="89" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLList_1af8383ff3122650dbd0750c135b8d481d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DLList&lt; T, AllocatorGranularity &gt;::import_set</definition>
+        <argsstring>(DLList&lt; T, AllocatorGranularity &gt; &amp;, T *, T *)</argsstring>
+        <name>import_set</name>
+        <qualifiedname>DLList::import_set</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref>&lt; T, AllocatorGranularity &gt; &amp;</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="90" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="32" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="33" bodyend="79"/>
+    <listofallmembers>
+      <member refid="classDLList_1a0abb64516ef7fcbca75ebab72c577c88" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1a924ddfa64fa38c2e98765c41a6a4cf89" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1ab37ee074a308aa955dd372d1e36331cd" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1a46a16cef9667e50088a495004336d5b3" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1aa07c0773c25fee1c9119301d138ede03" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1ac82afa46df33e20d5191582ed00a786a" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1a5835b6ff75b6eee8f719f650e912d0e5" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1acc42eaaf2fea61ff9d9a0531f77156ce" prot="public" virt="non-virtual"><scope>DLList</scope><name>create</name></member>
+      <member refid="classDLList_1a8675690761e5e17c4b96b3c76af9a36f" prot="public" virt="non-virtual"><scope>DLList</scope><name>DLList</name></member>
+      <member refid="classDLList_1a8675690761e5e17c4b96b3c76af9a36f" prot="public" virt="non-virtual"><scope>DLList</scope><name>DLList</name></member>
+      <member refid="classDLList_1a964a7d33a790dd3fb23a42d1f5d7ee1d" prot="public" virt="non-virtual"><scope>DLList</scope><name>first</name></member>
+      <member refid="classDLList_1a964a7d33a790dd3fb23a42d1f5d7ee1d" prot="public" virt="non-virtual"><scope>DLList</scope><name>first</name></member>
+      <member refid="classDLList_1af69336dc6ece6765d8de54b47abcc391" prot="private" virt="non-virtual"><scope>DLList</scope><name>first_element</name></member>
+      <member refid="classDLList_1ac495990b8712b2b231a65b904920b55b" prot="public" virt="non-virtual"><scope>DLList</scope><name>import</name></member>
+      <member refid="classDLList_1ac495990b8712b2b231a65b904920b55b" prot="public" virt="non-virtual"><scope>DLList</scope><name>import</name></member>
+      <member refid="classDLList_1af8383ff3122650dbd0750c135b8d481d" prot="public" virt="non-virtual"><scope>DLList</scope><name>import_set</name></member>
+      <member refid="classDLList_1af8383ff3122650dbd0750c135b8d481d" prot="public" virt="non-virtual"><scope>DLList</scope><name>import_set</name></member>
+      <member refid="classDLList_1a15db4f2cc2a1c30f830646d097eea041" prot="public" virt="non-virtual"><scope>DLList</scope><name>last</name></member>
+      <member refid="classDLList_1a15db4f2cc2a1c30f830646d097eea041" prot="public" virt="non-virtual"><scope>DLList</scope><name>last</name></member>
+      <member refid="classDLList_1a0ac155e73aa18acb44288526585933d6" prot="private" virt="non-virtual"><scope>DLList</scope><name>last_element</name></member>
+      <member refid="classDLList_1a52a490b7c0cd4e7a6b7ddcf52c41d585" prot="private" virt="non-virtual"><scope>DLList</scope><name>link_element</name></member>
+      <member refid="classDLList_1a78ba93bd9be04b2f741e84ae29510424" prot="private" virt="non-virtual"><scope>DLList</scope><name>link_element</name></member>
+      <member refid="classDLList_1aa6686efc697c71c25b502f0fdf987767" prot="private" virt="non-virtual"><scope>DLList</scope><name>MemPool</name></member>
+      <member refid="classDLList_1a83f597cc88b4b5cbc684e02d8cdd9b0e" prot="private" virt="non-virtual"><scope>DLList</scope><name>MemPool</name></member>
+      <member refid="classDLList_1ade8677fd59b94dc4b3e251bd170b42ef" prot="public" virt="non-virtual"><scope>DLList</scope><name>next</name></member>
+      <member refid="classDLList_1ade8677fd59b94dc4b3e251bd170b42ef" prot="public" virt="non-virtual"><scope>DLList</scope><name>next</name></member>
+      <member refid="classDLList_1a48c3a45c7efac647040704c5f13731f7" prot="private" virt="non-virtual"><scope>DLList</scope><name>num_elements</name></member>
+      <member refid="classDLList_1ad3da642f073801d0302fc13343126bf7" prot="public" virt="non-virtual"><scope>DLList</scope><name>previous</name></member>
+      <member refid="classDLList_1ad3da642f073801d0302fc13343126bf7" prot="public" virt="non-virtual"><scope>DLList</scope><name>previous</name></member>
+      <member refid="classDLList_1ac70ee5357459d8377df877b08ddc82ea" prot="public" virt="non-virtual"><scope>DLList</scope><name>remove</name></member>
+      <member refid="classDLList_1a3bb06e7d7b8623ed504da9a8460557d4" prot="public" virt="non-virtual"><scope>DLList</scope><name>remove</name></member>
+      <member refid="classDLList_1ab090be0634ff5ae19850395dbbaf352a" prot="public" virt="non-virtual"><scope>DLList</scope><name>remove_all</name></member>
+      <member refid="classDLList_1a40d3b557ccf5ae46d98eecec0ef49d79" prot="public" virt="non-virtual"><scope>DLList</scope><name>remove_all</name></member>
+      <member refid="classDLList_1aee1afb13a89d773c700597cad91ddc23" prot="public" virt="non-virtual"><scope>DLList</scope><name>size</name></member>
+      <member refid="classDLList_1aee1afb13a89d773c700597cad91ddc23" prot="public" virt="non-virtual"><scope>DLList</scope><name>size</name></member>
+      <member refid="classDLList_1ad052f296c0d90cda418a509e12b34911" prot="private" virt="non-virtual"><scope>DLList</scope><name>unlink_element</name></member>
+      <member refid="classDLList_1a1cc6ab309b5135503631580db78af24a" prot="private" virt="non-virtual"><scope>DLList</scope><name>unlink_element</name></member>
+      <member refid="classDLList_1aad32bccc91d50c0ccc0ce817b386fcce" prot="public" virt="non-virtual"><scope>DLList</scope><name>~DLList</name></member>
+      <member refid="classDLList_1aa18e728cc104229bd33aa91a2bb50beb" prot="public" virt="non-virtual"><scope>DLList</scope><name>~DLList</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

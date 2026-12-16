@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structOrderParameters" kind="struct" language="C++" prot="public">
+    <compoundname>OrderParameters</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structOrderParameters_1acdd0e1d0f5d5cc19b4d5e32dee08b874" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParameters::r</definition>
+        <argsstring></argsstring>
+        <name>r</name>
+        <qualifiedname>OrderParameters::r</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="121" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structOrderParameters_1af8207677fb8d75c035113211f8c9de4c" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParameters::c</definition>
+        <argsstring></argsstring>
+        <name>c</name>
+        <qualifiedname>OrderParameters::c</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="121" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structOrderParameters_1a8d696a1278b49cb4363ffbfa2647d485" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double OrderParameters::rdirector[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>rdirector</name>
+        <qualifiedname>OrderParameters::rdirector</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="122" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structOrderParameters_1a37e33bbc867b4689c7da39b48579e1fb" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; double &gt;</type>
+        <definition>std::vector&lt;double&gt; OrderParameters::local_order</definition>
+        <argsstring></argsstring>
+        <name>local_order</name>
+        <qualifiedname>OrderParameters::local_order</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="123" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structOrderParameters_1a82697ea9b10c5dd27795051eb88423de" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; Eigen::Vector3d &gt;</type>
+        <definition>std::vector&lt;Eigen::Vector3d&gt; OrderParameters::sv</definition>
+        <argsstring></argsstring>
+        <name>sv</name>
+        <qualifiedname>OrderParameters::sv</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="124" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="124" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" line="119" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/parameters.hpp" bodystart="120" bodyend="125"/>
+    <listofallmembers>
+      <member refid="structOrderParameters_1af8207677fb8d75c035113211f8c9de4c" prot="public" virt="non-virtual"><scope>OrderParameters</scope><name>c</name></member>
+      <member refid="structOrderParameters_1a37e33bbc867b4689c7da39b48579e1fb" prot="public" virt="non-virtual"><scope>OrderParameters</scope><name>local_order</name></member>
+      <member refid="structOrderParameters_1acdd0e1d0f5d5cc19b4d5e32dee08b874" prot="public" virt="non-virtual"><scope>OrderParameters</scope><name>r</name></member>
+      <member refid="structOrderParameters_1a8d696a1278b49cb4363ffbfa2647d485" prot="public" virt="non-virtual"><scope>OrderParameters</scope><name>rdirector</name></member>
+      <member refid="structOrderParameters_1a82697ea9b10c5dd27795051eb88423de" prot="public" virt="non-virtual"><scope>OrderParameters</scope><name>sv</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

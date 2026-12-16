@@ -1,0 +1,494 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classDeterministicQueue" kind="class" language="C++" prot="public">
+    <compoundname>DeterministicQueue</compoundname>
+    <includes refid="deterministic__queue_8hpp" local="no">deterministic_queue.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classDeterministicQueue_1a2c1ccf8ffd03de26b1ca541b3be65215" prot="public" static="no" mutable="no">
+        <type><ref refid="classSystem" kindref="compound">System</ref> *const</type>
+        <definition>System* const DeterministicQueue::system</definition>
+        <argsstring></argsstring>
+        <name>system</name>
+        <qualifiedname>DeterministicQueue::system</qualifiedname>
+        <briefdescription>
+<para>pointer to containing system </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="17" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classDeterministicQueue_1af18a9ee98e70982bfe2975391d7221a5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class System</definition>
+        <argsstring></argsstring>
+        <name>System</name>
+        <qualifiedname>DeterministicQueue::System</qualifiedname>
+        <param>
+          <type><ref refid="classSystem" kindref="compound">System</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="56" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classDeterministicQueue_1ae0eddbd3deb8b51b7b966fae34b15928" prot="private" static="no" mutable="no">
+        <type>std::priority_queue&lt; <ref refid="classDeterministicEvent" kindref="compound">DeterministicEvent</ref> &gt;</type>
+        <definition>std::priority_queue&lt;DeterministicEvent&gt; DeterministicQueue::queue</definition>
+        <argsstring></argsstring>
+        <name>queue</name>
+        <qualifiedname>DeterministicQueue::queue</qualifiedname>
+        <briefdescription>
+<para>the queue itself </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="58" column="25" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDeterministicQueue_1a73fcda1c2d4e380fd9996c8f5f9c7127" prot="private" static="no" mutable="no">
+        <type>double</type>
+        <definition>double DeterministicQueue::current_base</definition>
+        <argsstring></argsstring>
+        <name>current_base</name>
+        <qualifiedname>DeterministicQueue::current_base</qualifiedname>
+        <briefdescription>
+<para>the current &apos;distance&apos; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="60" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDeterministicQueue_1a0732f520a22c7a665dc68c141b217e04" prot="private" static="no" mutable="no">
+        <type>std::array&lt; double, POSITION_CACHE_SIZE &gt;</type>
+        <definition>std::array&lt;double, POSITION_CACHE_SIZE&gt; DeterministicQueue::value_cache</definition>
+        <argsstring></argsstring>
+        <name>value_cache</name>
+        <qualifiedname>DeterministicQueue::value_cache</qualifiedname>
+        <briefdescription>
+<para>cache of previous &apos;distance&apos; values </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="63" column="16" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDeterministicQueue_1ac7951636ccd95762d1d4c81b355d2d0b" prot="private" static="no" mutable="no">
+        <type>double(System::*const</type>
+        <definition>double(System::*const DeterministicQueue::distance_time_conversion_function) (double)</definition>
+        <argsstring>)(double)</argsstring>
+        <name>distance_time_conversion_function</name>
+        <qualifiedname>DeterministicQueue::distance_time_conversion_function</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="64" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDeterministicQueue_1af805f0f3b78225b3644f3a429cf7bffd" prot="private" static="no" mutable="no">
+        <type>double(System::*const</type>
+        <definition>double(System::*const DeterministicQueue::time_distance_conversion_function) (double)</definition>
+        <argsstring>)(double)</argsstring>
+        <name>time_distance_conversion_function</name>
+        <qualifiedname>DeterministicQueue::time_distance_conversion_function</qualifiedname>
+        <briefdescription>
+<para>pointer to a function that converts a distance to a time </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="66" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDeterministicQueue_1a9a2e833d167e16fc3459cf9f57d43a60" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DeterministicQueue::DeterministicQueue</definition>
+        <argsstring>(const DeterministicQueue &amp;)=default</argsstring>
+        <name>DeterministicQueue</name>
+        <qualifiedname>DeterministicQueue::DeterministicQueue</qualifiedname>
+        <param>
+          <type>const <ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>special constructors and asignement operators are explecetely deleted, since they were implied by the constant member variable. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="21" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1ab66fae70b742f9bcb769beecb549c991" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DeterministicQueue::DeterministicQueue</definition>
+        <argsstring>(DeterministicQueue &amp;&amp;)=delete</argsstring>
+        <name>DeterministicQueue</name>
+        <qualifiedname>DeterministicQueue::DeterministicQueue</qualifiedname>
+        <param>
+          <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="22" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a988e91d6ff4550221501123b388a2817" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;</type>
+        <definition>DeterministicQueue &amp; DeterministicQueue::operator=</definition>
+        <argsstring>(const DeterministicQueue &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>DeterministicQueue::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="23" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a3a0a223852a3985170feeef5fb6f1564" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;</type>
+        <definition>DeterministicQueue &amp; DeterministicQueue::operator=</definition>
+        <argsstring>(DeterministicQueue &amp;&amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>DeterministicQueue::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="24" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1aa2e62561b0c7a2779f407ebaa36c1bc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>DeterministicQueue::DeterministicQueue</definition>
+        <argsstring>(System *, double(System::*dt_func)(double), double(System::*td_func)(double))</argsstring>
+        <name>DeterministicQueue</name>
+        <qualifiedname>DeterministicQueue::DeterministicQueue</qualifiedname>
+        <param>
+          <type><ref refid="classSystem" kindref="compound">System</ref> *</type>
+          <defname>s</defname>
+        </param>
+        <param>
+          <type>double(System::*)(double)</type>
+          <declname>dt_func</declname>
+        </param>
+        <param>
+          <type>double(System::*)(double)</type>
+          <declname>td_func</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="26" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="4" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1afc2598f1fcc0c4e0b07ca59aba0b2ec2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double DeterministicQueue::current_pos</definition>
+        <argsstring>()</argsstring>
+        <name>current_pos</name>
+        <qualifiedname>DeterministicQueue::current_pos</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="28" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="28" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a453573d64968bca15c649e5e955e0bae" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DeterministicQueue::advance_time</definition>
+        <argsstring>(double)</argsstring>
+        <name>advance_time</name>
+        <qualifiedname>DeterministicQueue::advance_time</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>t</defname>
+        </param>
+        <briefdescription>
+<para>advances the parameters to the current system time </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="31" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="65" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a5c7fe371c770bd0c9ea5b72cc1648feb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DeterministicQueue::store_time</definition>
+        <argsstring>(int tag)</argsstring>
+        <name>store_time</name>
+        <qualifiedname>DeterministicQueue::store_time</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>tag</declname>
+        </param>
+        <briefdescription>
+<para>store &apos;currentBase&apos; in the cache at a given tag position </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>tag</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>position in the cache </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="34" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="72" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a903d3657406270d5688f3e6707bfa766" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>double</type>
+        <definition>double DeterministicQueue::progression</definition>
+        <argsstring>(int cache_pos)</argsstring>
+        <name>progression</name>
+        <qualifiedname>DeterministicQueue::progression</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>cache_pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="36" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="36" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1aa9a76e6a22492444ef3382922fa9425f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double DeterministicQueue::first_event_time</definition>
+        <argsstring>()</argsstring>
+        <name>first_event_time</name>
+        <qualifiedname>DeterministicQueue::first_event_time</qualifiedname>
+        <briefdescription>
+<para>returns the progress of &apos;currentBase&apos; relative to a given time tag </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>the system time of the first scheduled event </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="40" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="14" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a82c37a75babaa862779ea10beb28e772" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classDeterministicEvent" kindref="compound">DeterministicEvent</ref></type>
+        <definition>DeterministicEvent DeterministicQueue::pop</definition>
+        <argsstring>()</argsstring>
+        <name>pop</name>
+        <qualifiedname>DeterministicQueue::pop</qualifiedname>
+        <briefdescription>
+<para>returns and removes the first scheduled event </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="42" column="24" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="54" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a863e6c35c04d198f1d99539aaa05de1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool DeterministicQueue::empty</definition>
+        <argsstring>()</argsstring>
+        <name>empty</name>
+        <qualifiedname>DeterministicQueue::empty</qualifiedname>
+        <briefdescription>
+<para>checks whether the queue is empty </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="45" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="63" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a807809811343ba876cc6a7b281803010" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DeterministicQueue::flush</definition>
+        <argsstring>()</argsstring>
+        <name>flush</name>
+        <qualifiedname>DeterministicQueue::flush</qualifiedname>
+        <briefdescription>
+<para>empties the queue and resets currentBase </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="48" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="40" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1a02ee668abfe67005db39961d149c93ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void DeterministicQueue::push_global</definition>
+        <argsstring>(double timedist, GlobalEventType type)</argsstring>
+        <name>push_global</name>
+        <qualifiedname>DeterministicQueue::push_global</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>timedist</declname>
+        </param>
+        <param>
+          <type>GlobalEventType</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>pushes a global event onto the queue at a certain distance </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="50" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="78" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classDeterministicQueue_1ab8fc0ace5144326a6965573306296a22" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>EventTrackingTag</type>
+        <definition>EventTrackingTag DeterministicQueue::push_deterministic</definition>
+        <argsstring>(double timedist, EventDescriptor::Index idx)</argsstring>
+        <name>push_deterministic</name>
+        <qualifiedname>DeterministicQueue::push_deterministic</qualifiedname>
+        <param>
+          <type>double</type>
+          <declname>timedist</declname>
+        </param>
+        <param>
+          <type>EventDescriptor::Index</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+<para>pushes a deterministic (MT) event onto the queue at a certain distance </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="52" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="90" bodyend="100"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>&apos;Smart&apos; queue object that contains logic to transform to and from the system time. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="5">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="4">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="1">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="2">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" line="11" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp" bodystart="12" bodyend="68"/>
+    <listofallmembers>
+      <member refid="classDeterministicQueue_1a453573d64968bca15c649e5e955e0bae" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>advance_time</name></member>
+      <member refid="classDeterministicQueue_1a73fcda1c2d4e380fd9996c8f5f9c7127" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>current_base</name></member>
+      <member refid="classDeterministicQueue_1afc2598f1fcc0c4e0b07ca59aba0b2ec2" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>current_pos</name></member>
+      <member refid="classDeterministicQueue_1a9a2e833d167e16fc3459cf9f57d43a60" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>DeterministicQueue</name></member>
+      <member refid="classDeterministicQueue_1ab66fae70b742f9bcb769beecb549c991" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>DeterministicQueue</name></member>
+      <member refid="classDeterministicQueue_1aa2e62561b0c7a2779f407ebaa36c1bc7" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>DeterministicQueue</name></member>
+      <member refid="classDeterministicQueue_1ac7951636ccd95762d1d4c81b355d2d0b" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>distance_time_conversion_function</name></member>
+      <member refid="classDeterministicQueue_1a863e6c35c04d198f1d99539aaa05de1a" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>empty</name></member>
+      <member refid="classDeterministicQueue_1aa9a76e6a22492444ef3382922fa9425f" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>first_event_time</name></member>
+      <member refid="classDeterministicQueue_1a807809811343ba876cc6a7b281803010" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>flush</name></member>
+      <member refid="classDeterministicQueue_1a988e91d6ff4550221501123b388a2817" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>operator=</name></member>
+      <member refid="classDeterministicQueue_1a3a0a223852a3985170feeef5fb6f1564" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>operator=</name></member>
+      <member refid="classDeterministicQueue_1a82c37a75babaa862779ea10beb28e772" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>pop</name></member>
+      <member refid="classDeterministicQueue_1a903d3657406270d5688f3e6707bfa766" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>progression</name></member>
+      <member refid="classDeterministicQueue_1ab8fc0ace5144326a6965573306296a22" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>push_deterministic</name></member>
+      <member refid="classDeterministicQueue_1a02ee668abfe67005db39961d149c93ba" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>push_global</name></member>
+      <member refid="classDeterministicQueue_1ae0eddbd3deb8b51b7b966fae34b15928" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>queue</name></member>
+      <member refid="classDeterministicQueue_1a5c7fe371c770bd0c9ea5b72cc1648feb" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>store_time</name></member>
+      <member refid="classDeterministicQueue_1af18a9ee98e70982bfe2975391d7221a5" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>System</name></member>
+      <member refid="classDeterministicQueue_1a2c1ccf8ffd03de26b1ca541b3be65215" prot="public" virt="non-virtual"><scope>DeterministicQueue</scope><name>system</name></member>
+      <member refid="classDeterministicQueue_1af805f0f3b78225b3644f3a429cf7bffd" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>time_distance_conversion_function</name></member>
+      <member refid="classDeterministicQueue_1a0732f520a22c7a665dc68c141b217e04" prot="private" virt="non-virtual"><scope>DeterministicQueue</scope><name>value_cache</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

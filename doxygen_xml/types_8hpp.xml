@@ -1,0 +1,1039 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="types_8hpp" kind="file" language="C++">
+    <compoundname>types.hpp</compoundname>
+    <includes local="no">cstdint</includes>
+    <includes local="no">vector</includes>
+    <includes local="no">list</includes>
+    <includes local="no">map</includes>
+    <includes local="no">queue</includes>
+    <includes local="no">string</includes>
+    <includes local="no">cstring</includes>
+    <includes local="no">cmath</includes>
+    <includes local="no">iomanip</includes>
+    <includes local="no">fstream</includes>
+    <includes local="no">float.h</includes>
+    <includes local="no">sys/stat.h</includes>
+    <includes local="no">cstddef</includes>
+    <includes refid="randhub_8hpp" local="yes">randhub.hpp</includes>
+    <includes refid="DLList_8hpp" local="yes">DLList.hpp</includes>
+    <includes refid="CompactList_8hpp" local="yes">CompactList.hpp</includes>
+    <includedby refid="DLList__old__impl_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp</includedby>
+    <includedby refid="deterministic__queue_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp</includedby>
+    <includedby refid="edge_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/edge.hpp</includedby>
+    <includedby refid="event_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/event.hpp</includedby>
+    <includedby refid="geometry_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/geometry.hpp</includedby>
+    <includedby refid="intersection_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/intersection.hpp</includedby>
+    <includedby refid="measurement_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/measurement.hpp</includedby>
+    <includedby refid="mesh_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/mesh.hpp</includedby>
+    <includedby refid="microtubule_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/microtubule.hpp</includedby>
+    <includedby refid="mt__tip_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/mt_tip.hpp</includedby>
+    <includedby refid="parameters_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/parameters.hpp</includedby>
+    <includedby refid="region_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/region.hpp</includedby>
+    <includedby refid="segment_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/segment.hpp</includedby>
+    <includedby refid="surface_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/surface.hpp</includedby>
+    <includedby refid="system_8hpp" local="yes">/home/runner/work/corticalsim/corticalsim/include/system.hpp</includedby>
+    <includedby refid="analysis_8cpp" local="yes">/home/runner/work/corticalsim/corticalsim/src/analysis.cpp</includedby>
+    <incdepgraph>
+      <node id="24">
+        <label>CompactList.hpp</label>
+        <link refid="CompactList_8hpp_source"/>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>CompactList_old_impl.hpp</label>
+        <link refid="CompactList__old__impl_8hpp_source"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>DLList.hpp</label>
+        <link refid="DLList_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>DLList_old_impl.hpp</label>
+        <link refid="DLList__old__impl_8hpp_source"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="1" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>randhub.hpp</label>
+        <link refid="randhub_8hpp_source"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/corticalsim/corticalsim/include/types.hpp</label>
+        <link refid="types_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>boost/pool/singleton_pool.hpp</label>
+      </node>
+      <node id="17">
+        <label>chrono</label>
+      </node>
+      <node id="9">
+        <label>cmath</label>
+      </node>
+      <node id="14">
+        <label>cstddef</label>
+      </node>
+      <node id="2">
+        <label>cstdint</label>
+      </node>
+      <node id="8">
+        <label>cstring</label>
+      </node>
+      <node id="12">
+        <label>float.h</label>
+      </node>
+      <node id="11">
+        <label>fstream</label>
+      </node>
+      <node id="10">
+        <label>iomanip</label>
+      </node>
+      <node id="26">
+        <label>iostream</label>
+      </node>
+      <node id="16">
+        <label>limits</label>
+      </node>
+      <node id="4">
+        <label>list</label>
+      </node>
+      <node id="5">
+        <label>map</label>
+      </node>
+      <node id="23">
+        <label>new</label>
+      </node>
+      <node id="18">
+        <label>numeric</label>
+      </node>
+      <node id="6">
+        <label>queue</label>
+      </node>
+      <node id="19">
+        <label>random</label>
+      </node>
+      <node id="7">
+        <label>string</label>
+      </node>
+      <node id="13">
+        <label>sys/stat.h</label>
+      </node>
+      <node id="3">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>/home/runner/work/corticalsim/corticalsim/include/DLList.hpp</label>
+        <link refid="DLList_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="1" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp</label>
+        <link refid="DLList__old__impl_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>/home/runner/work/corticalsim/corticalsim/include/deterministic_queue.hpp</label>
+        <link refid="deterministic__queue_8hpp_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>/home/runner/work/corticalsim/corticalsim/include/edge.hpp</label>
+        <link refid="edge_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>/home/runner/work/corticalsim/corticalsim/include/event.hpp</label>
+        <link refid="event_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>/home/runner/work/corticalsim/corticalsim/include/geometry.hpp</label>
+        <link refid="geometry_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>/home/runner/work/corticalsim/corticalsim/include/intersection.hpp</label>
+        <link refid="intersection_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>/home/runner/work/corticalsim/corticalsim/include/measurement.hpp</label>
+        <link refid="measurement_8hpp_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>/home/runner/work/corticalsim/corticalsim/include/mesh.hpp</label>
+        <link refid="mesh_8hpp_source"/>
+      </node>
+      <node id="8">
+        <label>/home/runner/work/corticalsim/corticalsim/include/microtubule.hpp</label>
+        <link refid="microtubule_8hpp_source"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>/home/runner/work/corticalsim/corticalsim/include/mt_tip.hpp</label>
+        <link refid="mt__tip_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>/home/runner/work/corticalsim/corticalsim/include/parameters.hpp</label>
+        <link refid="parameters_8hpp_source"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>/home/runner/work/corticalsim/corticalsim/include/region.hpp</label>
+        <link refid="region_8hpp_source"/>
+      </node>
+      <node id="10">
+        <label>/home/runner/work/corticalsim/corticalsim/include/segment.hpp</label>
+        <link refid="segment_8hpp_source"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>/home/runner/work/corticalsim/corticalsim/include/surface.hpp</label>
+        <link refid="surface_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>/home/runner/work/corticalsim/corticalsim/include/system.hpp</label>
+        <link refid="system_8hpp_source"/>
+      </node>
+      <node id="4">
+        <label>/home/runner/work/corticalsim/corticalsim/include/trajectory.hpp</label>
+        <link refid="trajectory_8hpp_source"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/corticalsim/corticalsim/include/types.hpp</label>
+        <link refid="types_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="types_8hpp_1a2f10abd650e471fae2d7e8c63d41206a" prot="public" static="no">
+        <name>PROGRAM_VERSION</name>
+        <initializer>&quot;BC.2018&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="40" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="types_8hpp_1afe4aaa073735427f62664ebad4f77d64" prot="public" static="no">
+        <name>CROSS_SEV</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="41" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="types_8hpp_1aad5b0058bb63a9152d503c4f473409be" prot="public" static="no" strong="yes">
+        <type>std::int8_t</type>
+        <name>Direction</name>
+        <enumvalue id="types_8hpp_1aad5b0058bb63a9152d503c4f473409beabfec72bb37910c61f36b6c29a1f7ec31" prot="public">
+          <name>FORWARD</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1aad5b0058bb63a9152d503c4f473409bea6377b4908ae38f9a57fe9120cf179eb1" prot="public">
+          <name>BACKWARD</name>
+          <initializer>= -1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="81" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="82" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25d" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>DeterministicEventType</name>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25dab50339a10e1de285ac99d4c3990b8693" prot="public">
+          <name>NONE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25da48d536b2de1195d0c9f6ea8ab884085e" prot="public">
+          <name>WALL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25dafc3ca10632f0c7aa3aaea07a234377db" prot="public">
+          <name>COLLISION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25dacd00a5351670cbf514cbf8d59599aac3" prot="public">
+          <name>BACKTRACK</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25da1a7ab3e2d0830f4426a49e8b3d14d84d" prot="public">
+          <name>END_OF_SEGMENT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a2e35d5fbce45f4eb7f0bb3fde967f25da6a5799ffa80b2e544a1ea8864da9e44f" prot="public">
+          <name>DISAPPEAR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="89" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="90" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1ad268d446b49a96513138900987fa6818" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>GlobalEventType</name>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818a84e4213ee54478574ea15a166ea10152" prot="public">
+          <name>MEASURE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818a46b8744c6bc840d2cb241fa165f3e204" prot="public">
+          <name>SNAPSHOT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818a615a46af313786fc4e349f34118be111" prot="public">
+          <name>STOP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818a5f241c8c8f985b3c51e05d39cf030f4c" prot="public">
+          <name>STATUS</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818adc722af1ff0df3a7a5ff91d4ad479bcf" prot="public">
+          <name>PARAMETER_CHANGE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ad268d446b49a96513138900987fa6818ad4be49cc4f50300aa307438683ef6f57" prot="public">
+          <name>SIGNAL_PPB</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="99" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="100" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>StochasticEventType</name>
+        <enumvalue id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4af058be61d031cab7fbeb2c0ec226869d" prot="public">
+          <name>CATASTROPHE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4ac16da04ab47d3a5fd1bb89b0a811dbd4" prot="public">
+          <name>RESCUE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4a88e88d6e229db838ffd1a9edfb0882d7" prot="public">
+          <name>KATANIN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4aa59398e9f619006d20901dcf684c1c65" prot="public">
+          <name>SEVERING_AT_CROSS</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a6eee8e9fcf914cd93a1393f7c48142d4af345aaf3af76f2b9f51f5c40822650c8" prot="public">
+          <name>NUCLEATION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="109" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="110" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1a283986bca662219e0644bc0e72b315c8" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>CollisionType</name>
+        <enumvalue id="types_8hpp_1a283986bca662219e0644bc0e72b315c8a07db1192938d82f8a4e5cf26b5b65ca7" prot="public">
+          <name>ZIPPER</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a283986bca662219e0644bc0e72b315c8aa45fe4acad9816ca7a9c3128f0643453" prot="public">
+          <name>CROSSOVER</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a283986bca662219e0644bc0e72b315c8abb93c7df89414ed496a85a1519ba1bc9" prot="public">
+          <name>INDUCED_CATASTROPHE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="118" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="119" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1ae2e40d8262a02958ce899c1d4c8a2fd3" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>NucleationType</name>
+        <enumvalue id="types_8hpp_1ae2e40d8262a02958ce899c1d4c8a2fd3a099d59049574174a1c19567d38b479c2" prot="public">
+          <name>ISOTROPIC</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ae2e40d8262a02958ce899c1d4c8a2fd3a2d3a414d5e7111f9b951a7b5c1c7ba38" prot="public">
+          <name>COUNT_LAST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="125" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="126" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1a58e4c757cbb7ddd968f5ba968b9173a1" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>InteractionType</name>
+        <enumvalue id="types_8hpp_1a58e4c757cbb7ddd968f5ba968b9173a1a3964cc76f0e832fc8b694395b68b09ac" prot="public">
+          <name>ZIP_FIRST</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a58e4c757cbb7ddd968f5ba968b9173a1a3518593f486a1cff82b48d61b09d9693" prot="public">
+          <name>CAT_FIRST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a58e4c757cbb7ddd968f5ba968b9173a1a2d3a414d5e7111f9b951a7b5c1c7ba38" prot="public">
+          <name>COUNT_LAST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="133" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="134" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>BundleType</name>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4ae5564829e2f85f6a6873a9d5c4f26d09" prot="public">
+          <name>SIMPLE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4a27a5fc888f51915241ab4c1fa0ab8157" prot="public">
+          <name>STICKY</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4a37c1be69fff351aaf55a752388d7b2ab" prot="public">
+          <name>NO_ZIP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4aec5c73604032b3c2d30a2132265d2921" prot="public">
+          <name>MULTI_COLLISION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4aa698bfd132cdcd0795546321132aab86" prot="public">
+          <name>NCOLLISION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1a89e9598edeb05bad0f291f9a840129c4a2d3a414d5e7111f9b951a7b5c1c7ba38" prot="public">
+          <name>COUNT_LAST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="142" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="143" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1ae230e1a72bee78dffc36137867768177" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>TipType</name>
+        <enumvalue id="types_8hpp_1ae230e1a72bee78dffc36137867768177affc0d9b54a1fe677c4c9e6b050e67c81" prot="public">
+          <name>MINUS</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ae230e1a72bee78dffc36137867768177a883acd43c77567e1c3baced84ccf6ed7" prot="public">
+          <name>PLUS</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="154" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="155" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="enum" id="types_8hpp_1ac201d3b5a9d82d7f7906ff98f5388622" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>MTType</name>
+        <enumvalue id="types_8hpp_1ac201d3b5a9d82d7f7906ff98f5388622a53a5c6962088d681882494048d2f0817" prot="public">
+          <name>GROWING</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="types_8hpp_1ac201d3b5a9d82d7f7906ff98f5388622aff1f34de72566813b10e966b03977ac0" prot="public">
+          <name>SHRINKING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="160" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="161" bodyend="164"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="types_8hpp_1a3d3f7bc363137d23f3c346f7ae5a7153" prot="public" static="no">
+        <type>std::multimap&lt; double, <ref refid="classIntersection" kindref="compound">Intersection</ref> &gt;::iterator</type>
+        <definition>using IntersectionItr =  std::multimap&lt;double, Intersection&gt;::iterator</definition>
+        <argsstring></argsstring>
+        <name>IntersectionItr</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="74" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="types_8hpp_1af2fbc20f353c2b8b56baf61c913e4d14" prot="public" static="no">
+        <type>int</type>
+        <definition>using EventTrackingTag =  int</definition>
+        <argsstring></argsstring>
+        <name>EventTrackingTag</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="75" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="types_8hpp_1a7d7dec26fb9b40648277d18e51d5dcd4" prot="public" static="no">
+        <type>std::list&lt; <ref refid="classSegment" kindref="compound">Segment</ref> * &gt;::iterator</type>
+        <definition>using TrjSegmentTag =  std::list&lt;Segment*&gt;::iterator</definition>
+        <argsstring></argsstring>
+        <name>TrjSegmentTag</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="76" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="types_8hpp_1ad4a0f751a5054de2c13e69b2721425cb" prot="public" static="no">
+        <type>std::list&lt; <ref refid="classMTTip" kindref="compound">MTTip</ref> * &gt;::iterator</type>
+        <definition>using TrjMTTipTag =  std::list&lt;MTTip*&gt;::iterator</definition>
+        <argsstring></argsstring>
+        <name>TrjMTTipTag</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="77" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="types_8hpp_1a5468a2cb835d7a30ef025fd3e6e0c5df" prot="public" static="no">
+        <type>std::list&lt; <ref refid="classMTTip" kindref="compound">MTTip</ref> * &gt;::iterator</type>
+        <definition>using RegionMTTipTag =  std::list&lt;MTTip*&gt;::iterator</definition>
+        <argsstring></argsstring>
+        <name>RegionMTTipTag</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="78" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="types_8hpp_1ab6487a47091733a597af45962755abb1" prot="public" static="no" extern="yes" mutable="no">
+        <type>std::string</type>
+        <definition>std::string direction_type_text[]</definition>
+        <argsstring>[]</argsstring>
+        <name>direction_type_text</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="87" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/src/parameters.cpp" bodystart="7" bodyend="7" declfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" declline="87" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="types_8hpp_1aa6d88bdf94423880f2bd76f928637a98" prot="public" static="no" extern="yes" mutable="no">
+        <type>std::string</type>
+        <definition>std::string nucleation_type_text[]</definition>
+        <argsstring>[]</argsstring>
+        <name>nucleation_type_text</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="131" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/src/parameters.cpp" bodystart="10" bodyend="10" declfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" declline="131" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="types_8hpp_1a48b135d44077908ec1f45128687b423d" prot="public" static="no" extern="yes" mutable="no">
+        <type>std::string</type>
+        <definition>std::string interaction_type_text[]</definition>
+        <argsstring>[]</argsstring>
+        <name>interaction_type_text</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="140" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/src/parameters.cpp" bodystart="9" bodyend="9" declfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" declline="140" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="variable" id="types_8hpp_1a7600071a2213f98d2a24ba37d2c3c4b2" prot="public" static="no" extern="yes" mutable="no">
+        <type>std::string</type>
+        <definition>std::string bundle_type_text[]</definition>
+        <argsstring>[]</argsstring>
+        <name>bundle_type_text</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp" line="152" column="20" bodyfile="/home/runner/work/corticalsim/corticalsim/src/parameters.cpp" bodystart="11" bodyend="11" declfile="/home/runner/work/corticalsim/corticalsim/include/types.hpp" declline="152" declcolumn="20"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>TYPES_HPP</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TYPES_HPP</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">/*******************************************************************************************************************************************************/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//<sp/>For<sp/>details<sp/>of<sp/>simulation<sp/>implementation:</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Chakrabortty<sp/>B,<sp/>Blilou<sp/>I,<sp/>Scheres<sp/>B,<sp/>Mulder<sp/>BM<sp/>(2018)<sp/>A<sp/>computational</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">//<sp/>framework<sp/>for<sp/>cortical<sp/>microtubule<sp/>dynamics<sp/>in<sp/>realistically<sp/>shaped<sp/>plant</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//<sp/>cells.<sp/>PLoS<sp/>Comput<sp/>Biol<sp/>14(2):<sp/>e1005959.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>https://doi.org/10.1371/journal.pcbi.1005959</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">/***********************************************************************************************/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>This<sp/>is<sp/>a<sp/>framework<sp/>to<sp/>simulate<sp/>cortical<sp/>microtubule<sp/>dynamics<sp/>in<sp/>arbitrary</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Shaped<sp/>plant<sp/>cells.<sp/>The<sp/>program<sp/>is<sp/>developed<sp/>by<sp/>Bandan<sp/>Chakrabortty</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>(07/03/2013)<sp/>and<sp/>some<sp/>basic<sp/>implementations<sp/>are<sp/>used<sp/>from<sp/>(cortSim:1.20)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//<sp/>developed<sp/>by<sp/>Simon<sp/>Tindemans<sp/>(01/04/2008)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">/*********************************************************************************************/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>IMPORTANT:<sp/>pitfalls<sp/>to<sp/>watch<sp/>out<sp/>for<sp/>when<sp/>extending<sp/>the<sp/>code</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>*<sp/>The<sp/>microtubule<sp/>is<sp/>only<sp/>assumed<sp/>to<sp/>grow<sp/>in<sp/>length<sp/>at<sp/>the<sp/>plus<sp/>end.<sp/>This<sp/>is</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>not<sp/>an<sp/>MTTip<sp/>property,<sp/>but<sp/>a<sp/>property<sp/>of<sp/>the<sp/>Microtubule<sp/>functions.</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>Two-sided<sp/>growth<sp/>can<sp/>be<sp/>enabled,<sp/>but<sp/>needs<sp/>plus/minus<sp/>distinctions<sp/>for<sp/>the</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>events.<sp/>Also,<sp/>tips<sp/>with<sp/>velocity<sp/>zero<sp/>(usually<sp/>non-treadmilling<sp/>minus<sp/>ends)</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>are<sp/>assumed<sp/>to<sp/>be<sp/>in<sp/>a<sp/>&apos;shrinking&apos;<sp/>state.</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>*<sp/>The<sp/>program<sp/>assumes<sp/>a<sp/>stable<sp/>sort<sp/>order<sp/>for<sp/>the<sp/>intersection<sp/>lists.<sp/>This</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>is<sp/>true<sp/>in<sp/>practice<sp/>(in<sp/>all<sp/>common<sp/>implementations),<sp/>but<sp/>not<sp/>mandated<sp/>by<sp/>the</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>standard.</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>*<sp/>If<sp/>the<sp/>tubulin<sp/>pool<sp/>size<sp/>is<sp/>decreased<sp/>on<sp/>the<sp/>fly,<sp/>care<sp/>should<sp/>be<sp/>taken</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>that<sp/>the<sp/>actual<sp/>density<sp/>doesn&apos;t<sp/>exceed<sp/>the<sp/>pool<sp/>size.<sp/>In<sp/>this<sp/>situation,<sp/>the</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>behaviour<sp/>is<sp/>undefined.</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>*<sp/>In<sp/>microtubule.cpp<sp/>and<sp/>system.cpp,<sp/>compiler<sp/>warnings<sp/>are<sp/>(should<sp/>be)</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>issued<sp/>for<sp/>using<sp/>the<sp/>&apos;this&apos;<sp/>pointer<sp/>within<sp/>the<sp/>initializer<sp/>list,<sp/>because<sp/>the</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>&apos;this&apos;<sp/>pointer<sp/>cannot<sp/>be<sp/>used<sp/>until<sp/>the<sp/>initialization<sp/>has<sp/>completed.<sp/>The</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/><sp/><sp/>current<sp/>use<sp/>is<sp/>ok,<sp/>because<sp/>the<sp/>pointer<sp/>is<sp/>only<sp/>used<sp/>to<sp/>store<sp/>the<sp/>address</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/>of<sp/>the<sp/>parent<sp/>object.<sp/>NOTE:<sp/>when<sp/>making<sp/>changes<sp/>to<sp/>the<sp/>code,<sp/>take<sp/>care<sp/>NOT</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/>to<sp/>use<sp/>this<sp/>pointer<sp/>within<sp/>the<sp/>constructors<sp/>of<sp/>other<sp/>objects!</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstdint&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PROGRAM_VERSION<sp/>&quot;BC.2018&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CROSS_SEV</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;vector&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;list&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;map&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;queue&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstring&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cmath&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;iomanip&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;fstream&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;float.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;sys/stat.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;cstddef&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;randhub.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;DLList.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;CompactList.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classSystem" kindref="compound">System</ref>;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classMicrotubule" kindref="compound">Microtubule</ref>;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classSegment" kindref="compound">Segment</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classMTTip" kindref="compound">MTTip</ref>;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classDeterministicEvent" kindref="compound">DeterministicEvent</ref>;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classParameters" kindref="compound">Parameters</ref>;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classGeometry" kindref="compound">Geometry</ref>;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classRegion" kindref="compound">Region</ref>;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classTrajectory" kindref="compound">Trajectory</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classIntersection" kindref="compound">Intersection</ref>;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CROSS_SEV</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOccupiedIntersection" kindref="compound">OccupiedIntersection</ref>;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">IntersectionItr<sp/>=<sp/>std::multimap&lt;double,<sp/>Intersection&gt;::iterator;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">EventTrackingTag<sp/>=<sp/>int;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TrjSegmentTag<sp/>=<sp/>std::list&lt;Segment*&gt;::iterator;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TrjMTTipTag<sp/>=<sp/>std::list&lt;MTTip*&gt;::iterator;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">RegionMTTipTag<sp/>=<sp/>std::list&lt;MTTip*&gt;::iterator;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="comment">//<sp/>new<sp/>data<sp/>type<sp/>definition</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>Direction<sp/>:<sp/>std::int8_t</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>FORWARD<sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>BACKWARD<sp/>=<sp/>-1,</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>std::string<sp/>direction_type_text[];</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>DeterministicEventType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="90"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>NONE<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>WALL,</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>COLLISION,</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>BACKTRACK,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>END_OF_SEGMENT,</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>DISAPPEAR,</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>GlobalEventType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>MEASURE<sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>SNAPSHOT,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>STOP,</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>STATUS,</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>PARAMETER_CHANGE,</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>SIGNAL_PPB,</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>StochasticEventType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>CATASTROPHE<sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>RESCUE,</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>KATANIN,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>SEVERING_AT_CROSS,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>NUCLEATION,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>CollisionType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>ZIPPER<sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>CROSSOVER,</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>INDUCED_CATASTROPHE,</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>NucleationType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>ISOTROPIC<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>COUNT_LAST,</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>std::string<sp/>nucleation_type_text[];</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>InteractionType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="134"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>ZIP_FIRST<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>CAT_FIRST,</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>COUNT_LAST,</highlight></codeline>
+<codeline lineno="138"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>std::string<sp/>interaction_type_text[];</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>BundleType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="143"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>SIMPLE<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>STICKY,</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>NO_ZIP,</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>MULTI_COLLISION,</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>NCOLLISION,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>COUNT_LAST,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>std::string<sp/>bundle_type_text[];</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>TipType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>MINUS<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>PLUS,</highlight></codeline>
+<codeline lineno="158"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>MTType<sp/>:<sp/>std::uint8_t</highlight></codeline>
+<codeline lineno="161"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/>GROWING<sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/>SHRINKING,</highlight></codeline>
+<codeline lineno="164"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>TYPES_HPP</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/types.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classTriangle" kind="class" language="C++" prot="public">
+    <compoundname>Triangle</compoundname>
+    <basecompoundref refid="classCartesian" prot="public" virt="non-virtual">Cartesian</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classTriangle_1a0a8441f71c4e819f56f923ba589c329d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Triangle::Triangle</definition>
+        <argsstring>(double, Geometry *)</argsstring>
+        <name>Triangle</name>
+        <qualifiedname>Triangle::Triangle</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>element_area</defname>
+        </param>
+        <param>
+          <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *</type>
+          <defname>g</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="126" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="804" bodyend="809"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriangle_1ac3f17540980a12407f3aef280d485e78" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref></type>
+        <definition>SurfaceVector Triangle::random_surface_vector</definition>
+        <argsstring>()</argsstring>
+        <name>random_surface_vector</name>
+        <qualifiedname>Triangle::random_surface_vector</qualifiedname>
+        <reimplements refid="classCartesian_1a3fdcb4b4f6cb471e1020138e5d022ce6">random_surface_vector</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="128" column="19" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="811" bodyend="836"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriangle_1a43aba6b2c6023e5d2b997eb5f66d0cda" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void Triangle::get_trajectory_coordinates</definition>
+        <argsstring>(SurfaceVector &amp;, double &amp;, std::vector&lt; PointAtEdge &gt; &amp;, TrajectoryVector &amp;)</argsstring>
+        <name>get_trajectory_coordinates</name>
+        <qualifiedname>Triangle::get_trajectory_coordinates</qualifiedname>
+        <reimplements refid="classCartesian_1ad651b89019320192a61f90c4f8f7fdbb">get_trajectory_coordinates</reimplements>
+        <param>
+          <type><ref refid="structSurfaceVector" kindref="compound">SurfaceVector</ref> &amp;</type>
+          <defname>s_vec</defname>
+        </param>
+        <param>
+          <type>double &amp;</type>
+          <defname>total_length</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classPointAtEdge" kindref="compound">PointAtEdge</ref> &gt; &amp;</type>
+          <defname>end_point</defname>
+        </param>
+        <param>
+          <type><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref> &amp;</type>
+          <defname>t_vec</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="129" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="838" bodyend="950"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Cartesian</label>
+        <link refid="classCartesian"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Region</label>
+        <link refid="classRegion"/>
+      </node>
+      <node id="1">
+        <label>Triangle</label>
+        <link refid="classTriangle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Cartesian</label>
+        <link refid="classCartesian"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="6">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="11">
+        <label>DLList&lt; Trajectory, TRAJECTORY_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="10">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="3">
+        <label>Region</label>
+        <link refid="classRegion"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>trajectories</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Triangle</label>
+        <link refid="classTriangle"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/region.hpp" line="122" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/region.hpp" bodystart="123" bodyend="130"/>
+    <listofallmembers>
+      <member refid="classRegion_1a6d602d271a6213383e2c0003ea1862bf" prot="public" virt="non-virtual"><scope>Triangle</scope><name>area</name></member>
+      <member refid="classCartesian_1a9a0acc14f473de432cfc277e703c2de1" prot="public" virt="non-virtual"><scope>Triangle</scope><name>Cartesian</name></member>
+      <member refid="classRegion_1a2936485ccc96f6678d2331c6be87f7d0" prot="public" virt="non-virtual"><scope>Triangle</scope><name>face_tag</name></member>
+      <member refid="classRegion_1ab5ddb4312be595dd478f9220c6968e3e" prot="public" virt="non-virtual"><scope>Triangle</scope><name>geometry</name></member>
+      <member refid="classCartesian_1a05433740ec041d4bb8d024da8ec639a0" prot="public" virt="non-virtual"><scope>Triangle</scope><name>get_order_parameters</name></member>
+      <member refid="classCartesian_1aca174884ebc6fd032a0cdae87c58db72" prot="public" virt="non-virtual"><scope>Triangle</scope><name>get_order_parameters_raw_cylinder</name></member>
+      <member refid="classCartesian_1a34630f47b4ab16f94d11897128949316" prot="public" virt="non-virtual"><scope>Triangle</scope><name>get_order_parameters_raw_flat</name></member>
+      <member refid="classTriangle_1a43aba6b2c6023e5d2b997eb5f66d0cda" prot="public" virt="virtual"><scope>Triangle</scope><name>get_trajectory_coordinates</name></member>
+      <member refid="classRegion_1a80c4b2972348aa8625564518de60af21" prot="public" virt="non-virtual"><scope>Triangle</scope><name>growing_plus_tip_list</name></member>
+      <member refid="classRegion_1a16c825642cad4e713921645a2fe9670a" prot="protected" virt="non-virtual"><scope>Triangle</scope><name>insert_trajectory</name></member>
+      <member refid="classRegion_1af29f5400204bf13c2435ee15f484fe2a" prot="public" virt="non-virtual"><scope>Triangle</scope><name>intersect_edg</name></member>
+      <member refid="classCartesian_1a86a323b9f37675229ca372e74d19e0bf" prot="public" virt="virtual"><scope>Triangle</scope><name>intersection_angle</name></member>
+      <member refid="classCartesian_1a4c682d84bdda805a6db105006af6c645" prot="public" virt="virtual"><scope>Triangle</scope><name>make_intersection_list</name></member>
+      <member refid="classRegion_1a87b6140a1c2e0f9f52d454b05d736960" prot="public" virt="non-virtual"><scope>Triangle</scope><name>mid_point</name></member>
+      <member refid="classRegion_1a03469b4e84273042603db533661a2e62" prot="public" virt="non-virtual"><scope>Triangle</scope><name>minus_tip_list</name></member>
+      <member refid="classRegion_1a365336eb6a757f10e77d4e103bbb50b9" prot="public" virt="non-virtual"><scope>Triangle</scope><name>optical_length</name></member>
+      <member refid="classRegion_1a70f371876f6e6caaf6d01ffe7a14221e" prot="public" virt="non-virtual"><scope>Triangle</scope><name>orientation</name></member>
+      <member refid="classCartesian_1ac99c50086a26a9b00c787a036936ac7e" prot="public" virt="virtual"><scope>Triangle</scope><name>output_order_heat_map</name></member>
+      <member refid="classCartesian_1aa127bc58d9d7948a9cf38f7d676070ca" prot="public" virt="virtual"><scope>Triangle</scope><name>output_snapshot</name></member>
+      <member refid="classCartesian_1ab99fadabb91342992bb2066472174ca4" prot="public" virt="non-virtual"><scope>Triangle</scope><name>output_snapshot_offset</name></member>
+      <member refid="classRegion_1ae7f85959c185d1b4710863dec332ea8e" prot="public" virt="non-virtual"><scope>Triangle</scope><name>peri_meter</name></member>
+      <member refid="classRegion_1a2fb303e08d7a4a5de1c3ed09ff208ddd" prot="public" virt="non-virtual"><scope>Triangle</scope><name>poly_intersect_mark</name></member>
+      <member refid="classRegion_1ac8a3f83bf8f313feadb3d7538f4d047c" prot="public" virt="non-virtual"><scope>Triangle</scope><name>previous_update_tag</name></member>
+      <member refid="classRegion_1a9873dc4138de6d85ba72c5d2ecab8a07" prot="public" virt="non-virtual"><scope>Triangle</scope><name>q</name></member>
+      <member refid="classTriangle_1ac3f17540980a12407f3aef280d485e78" prot="public" virt="virtual"><scope>Triangle</scope><name>random_surface_vector</name></member>
+      <member refid="classRegion_1a0dfd4cd2e0de7877f923abc4d75fb87e" prot="public" virt="non-virtual"><scope>Triangle</scope><name>Region</name></member>
+      <member refid="classRegion_1ad46bf305dbfe7300cb19fad3f9b09c7b" prot="public" virt="non-virtual"><scope>Triangle</scope><name>region_id</name></member>
+      <member refid="classRegion_1aa8d99282c905fb4abd702d1a2ea676ac" prot="public" virt="non-virtual"><scope>Triangle</scope><name>register_on_region</name></member>
+      <member refid="classRegion_1ae021d90a2983bfa72a1658736b2b0f62" prot="protected" virt="non-virtual"><scope>Triangle</scope><name>remove_trajectory</name></member>
+      <member refid="classRegion_1af895515a4aa517aa73c01ac1bb416e7c" prot="public" virt="non-virtual"><scope>Triangle</scope><name>rot_angle</name></member>
+      <member refid="classRegion_1a702c4edb6a6e52c31fa69060ccd98c3d" prot="public" virt="non-virtual"><scope>Triangle</scope><name>shrinking_plus_tip_list</name></member>
+      <member refid="classRegion_1a9668357ada5ea40aa3099f431f7145dd" prot="public" virt="non-virtual"><scope>Triangle</scope><name>side</name></member>
+      <member refid="classRegion_1a85d3a3968b6287d870bf4bc70b01473d" prot="public" virt="non-virtual"><scope>Triangle</scope><name>side_map</name></member>
+      <member refid="classRegion_1af3137e65d002741b9ac45a5d26cec292" prot="public" virt="non-virtual"><scope>Triangle</scope><name>side_rev_map</name></member>
+      <member refid="classRegion_1ab0101673fe8a85a37748cea0feda0e6a" prot="public" virt="non-virtual"><scope>Triangle</scope><name>total_length</name></member>
+      <member refid="classRegion_1a06f294c65dcae017b7c963b33b6d5d25" prot="public" virt="non-virtual"><scope>Triangle</scope><name>trajectories</name></member>
+      <member refid="classCartesian_1ada1ddb8033b67455b6cb9187d719a3f1" prot="public" virt="virtual"><scope>Triangle</scope><name>translate_vector</name></member>
+      <member refid="classTriangle_1a0a8441f71c4e819f56f923ba589c329d" prot="public" virt="non-virtual"><scope>Triangle</scope><name>Triangle</name></member>
+      <member refid="classRegion_1a6584338466f846f79b9ad83c34a5d891" prot="public" virt="non-virtual"><scope>Triangle</scope><name>unregister_from_region</name></member>
+      <member refid="classRegion_1a1bebd2c7acac2ac35425534d5409d406" prot="public" virt="non-virtual"><scope>Triangle</scope><name>update_region_length</name></member>
+      <member refid="classRegion_1aa2e66767f5e5e6fa52f0baafab818e50" prot="public" virt="non-virtual"><scope>Triangle</scope><name>vertices</name></member>
+      <member refid="classRegion_1a36ec579418cc8b4ff0ec9fb6b0010224" prot="public" virt="non-virtual"><scope>Triangle</scope><name>z_offset</name></member>
+      <member refid="classRegion_1a5cde30b344e3a24d9782fe03ffe8dea8" prot="public" virt="virtual"><scope>Triangle</scope><name>~Region</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

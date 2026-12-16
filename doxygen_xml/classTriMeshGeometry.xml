@@ -1,0 +1,228 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classTriMeshGeometry" kind="class" language="C++" prot="public">
+    <compoundname>TriMeshGeometry</compoundname>
+    <basecompoundref refid="classGeometry" prot="public" virt="non-virtual">Geometry</basecompoundref>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classTriMeshGeometry_1a40963b47b6cfd7ffc48cc1ff98a9e168" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>TriMeshGeometry::TriMeshGeometry</definition>
+        <argsstring>(System *)</argsstring>
+        <name>TriMeshGeometry</name>
+        <qualifiedname>TriMeshGeometry::TriMeshGeometry</qualifiedname>
+        <param>
+          <type><ref refid="classSystem" kindref="compound">System</ref> *</type>
+          <defname>s</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="76" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="235" bodyend="242"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriMeshGeometry_1a35ac8f3ae44c89b84c61510137c49e86" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="classTrajectoryVector" kindref="compound">TrajectoryVector</ref></type>
+        <definition>TrajectoryVector TriMeshGeometry::extend_trajectory</definition>
+        <argsstring>(Trajectory *, Direction)</argsstring>
+        <name>extend_trajectory</name>
+        <qualifiedname>TriMeshGeometry::extend_trajectory</qualifiedname>
+        <reimplements refid="classGeometry_1a048c36758a2477530ecfe1cf30b76c8a">extend_trajectory</reimplements>
+        <param>
+          <type><ref refid="classTrajectory" kindref="compound">Trajectory</ref> *</type>
+          <defname>oldtr</defname>
+        </param>
+        <param>
+          <type>Direction</type>
+          <defname>dir</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="77" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="369" bodyend="453"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriMeshGeometry_1adcf7848680fb24e4e35e371f45cea54e" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TriMeshGeometry::get_order_parameters</definition>
+        <argsstring>(OrderParameters &amp;)</argsstring>
+        <name>get_order_parameters</name>
+        <qualifiedname>TriMeshGeometry::get_order_parameters</qualifiedname>
+        <reimplements refid="classGeometry_1a27b692ae3fdbd4ff436c50e67aa89d9b">get_order_parameters</reimplements>
+        <param>
+          <type><ref refid="structOrderParameters" kindref="compound">OrderParameters</ref> &amp;</type>
+          <defname>op</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>calculate Q(2) tensor order parameter</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="78" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="244" bodyend="285"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriMeshGeometry_1a7889f7413fc10edb632988c550e2e85c" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TriMeshGeometry::output_snapshot</definition>
+        <argsstring>(std::ostream &amp;)</argsstring>
+        <name>output_snapshot</name>
+        <qualifiedname>TriMeshGeometry::output_snapshot</qualifiedname>
+        <reimplements refid="classGeometry_1a6972fcd3300f08f991f20e80f3b174e1">output_snapshot</reimplements>
+        <param>
+          <type>std::ostream &amp;</type>
+          <defname>out</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="79" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="287" bodyend="298"/>
+      </memberdef>
+      <memberdef kind="function" id="classTriMeshGeometry_1aa7fc8d77a903f5a6e279ebf0c171d990" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void TriMeshGeometry::output_order_heat_map</definition>
+        <argsstring>(std::ostream &amp;, std::vector&lt; double &gt; &amp;, std::vector&lt; Eigen::Vector3d &gt; &amp;)</argsstring>
+        <name>output_order_heat_map</name>
+        <qualifiedname>TriMeshGeometry::output_order_heat_map</qualifiedname>
+        <reimplements refid="classGeometry_1ad8e79f6eee38a17f582e8796dfc8bf71">output_order_heat_map</reimplements>
+        <param>
+          <type>std::ostream &amp;</type>
+          <defname>out</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; double &gt; &amp;</type>
+          <defname>local_order</defname>
+        </param>
+        <param>
+          <type>std::vector&lt; Eigen::Vector3d &gt; &amp;</type>
+          <defname>sv</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="80" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/geometry.cpp" bodystart="300" bodyend="367"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+      </node>
+      <node id="1">
+        <label>TriMeshGeometry</label>
+        <link refid="classTriMeshGeometry"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="5">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="4">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="8">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="3">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>TriMeshGeometry</label>
+        <link refid="classTriMeshGeometry"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" line="72" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/geometry.hpp" bodystart="73" bodyend="81"/>
+    <listofallmembers>
+      <member refid="classGeometry_1ae69ec17b78b5ebd7e6fe8b7a9a2b6880" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>area</name></member>
+      <member refid="classGeometry_1a7f69d827d24ca8ebb91b5f74791d34ac" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>area_ppb</name></member>
+      <member refid="classGeometry_1a30444b9e968b2e2e6af2970f7b21bcdd" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>areain_mesh</name></member>
+      <member refid="classGeometry_1a8e9d0267fd8ddad7c6730ef79164e369" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>call_translator</name></member>
+      <member refid="classGeometry_1a6b1168126cac1067b83d9e8c16df6b1a" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>create_and_link_trajectory</name></member>
+      <member refid="classGeometry_1a95e898b34994b56906cecd0d95217f0f" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>create_trajectory</name></member>
+      <member refid="classGeometry_1a2ba05977f63c8a61df6134ecafb6196c" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>element_max</name></member>
+      <member refid="classTriMeshGeometry_1a35ac8f3ae44c89b84c61510137c49e86" prot="public" virt="virtual"><scope>TriMeshGeometry</scope><name>extend_trajectory</name></member>
+      <member refid="classGeometry_1aa41031126654cb848d6e45bc360bf4ad" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>Geometry</name></member>
+      <member refid="classTriMeshGeometry_1adcf7848680fb24e4e35e371f45cea54e" prot="public" virt="virtual"><scope>TriMeshGeometry</scope><name>get_order_parameters</name></member>
+      <member refid="classGeometry_1a6da1291bfc9cc4583ac6b639e089e210" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>global_vertex</name></member>
+      <member refid="classGeometry_1ac954489a97c8da1d299c28ccc966b852" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>integrity_check</name></member>
+      <member refid="classGeometry_1ad55b6e8334ae789e987a0b3b93cc67dd" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>nucleous_position</name></member>
+      <member refid="classGeometry_1ae6615140fbe31d97d430ba26505dd3ac" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>object_cm</name></member>
+      <member refid="classGeometry_1a8bb003860a2293c3f494e904cb180d4f" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>object_pa</name></member>
+      <member refid="classGeometry_1a20bdd772f784a82bd3ade10bd4fb2708" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>optical_length</name></member>
+      <member refid="classTriMeshGeometry_1aa7fc8d77a903f5a6e279ebf0c171d990" prot="public" virt="virtual"><scope>TriMeshGeometry</scope><name>output_order_heat_map</name></member>
+      <member refid="classTriMeshGeometry_1a7889f7413fc10edb632988c550e2e85c" prot="public" virt="virtual"><scope>TriMeshGeometry</scope><name>output_snapshot</name></member>
+      <member refid="classGeometry_1ac32f7ba467f282c34bbde6b6a2efe7bf" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>patch_area</name></member>
+      <member refid="classGeometry_1a9f6665a48ecd81a531df2e84b0876a40" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>ppb</name></member>
+      <member refid="classGeometry_1ac5564d3b9b6e708a3a123f43464454e3" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>ppb_edge_list</name></member>
+      <member refid="classGeometry_1ae5e689cb80f28317c2251454c7d7ce63" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>random_surface_vector</name></member>
+      <member refid="classGeometry_1aa189b01be4de8952768af81695ef4532" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>regions</name></member>
+      <member refid="classGeometry_1ad4073c4acdaa5b5966ffc0d91f8202b3" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>regions_index</name></member>
+      <member refid="classGeometry_1aba93a84c623c4ee62db697573a422bb0" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>system</name></member>
+      <member refid="classGeometry_1a4b026f8536ef684f79ca637f3539050c" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>trajectory_count</name></member>
+      <member refid="classTriMeshGeometry_1a40963b47b6cfd7ffc48cc1ff98a9e168" prot="public" virt="non-virtual"><scope>TriMeshGeometry</scope><name>TriMeshGeometry</name></member>
+      <member refid="classGeometry_1aedd2e92f79197c6f0671c5d14cf72578" prot="public" virt="virtual"><scope>TriMeshGeometry</scope><name>~Geometry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

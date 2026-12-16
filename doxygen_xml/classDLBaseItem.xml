@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classDLBaseItem" kind="class" language="C++" prot="public">
+    <compoundname>DLBaseItem</compoundname>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classDLBaseItem_1a7573484a4e1e4bac2bc46bb8f434c579" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class X</type>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>I</declname>
+            <defname>I</defname>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>friend class DLList</definition>
+        <argsstring></argsstring>
+        <name>DLList</name>
+        <qualifiedname>DLBaseItem::DLList</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="216" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="classDLBaseItem_1acf9581507c9f2c224fa08161df6996fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class X</type>
+          </param>
+          <param>
+            <type>int</type>
+            <declname>I</declname>
+            <defname>I</defname>
+          </param>
+        </templateparamlist>
+        <type>class</type>
+        <definition>class DLList</definition>
+        <argsstring></argsstring>
+        <name>DLList</name>
+        <qualifiedname>DLBaseItem::DLList</qualifiedname>
+        <param>
+          <type><ref refid="classDLList" kindref="compound">DLList</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="232" column="18" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="232" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classDLBaseItem_1a29478d0ddd40c38b66f4687e65b9bfc8" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::next_element</definition>
+        <argsstring></argsstring>
+        <name>next_element</name>
+        <qualifiedname>DLBaseItem::next_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="220" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="220" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classDLBaseItem_1a90d4dc12ee0b3b9f14ab0543ffb8a9bf" prot="private" static="no" mutable="no">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::previous_element</definition>
+        <argsstring></argsstring>
+        <name>previous_element</name>
+        <qualifiedname>DLBaseItem::previous_element</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="221" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="221" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classDLBaseItem_1a37cc554fea30b8c59b9314b822399bb9" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type></type>
+        <definition>virtual DLBaseItem&lt; T &gt;::~DLBaseItem</definition>
+        <argsstring>()</argsstring>
+        <name>~DLBaseItem</name>
+        <qualifiedname>DLBaseItem::~DLBaseItem</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="226" column="13" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="226" bodyend="226"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLBaseItem_1a37cc554fea30b8c59b9314b822399bb9" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type></type>
+        <definition>virtual DLBaseItem&lt; T &gt;::~DLBaseItem</definition>
+        <argsstring>()</argsstring>
+        <name>~DLBaseItem</name>
+        <qualifiedname>DLBaseItem::~DLBaseItem</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="242" column="13" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="242" bodyend="242"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classDLBaseItem_1ab8234a87e1c20633ac16292baff94dc4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::next</definition>
+        <argsstring>()</argsstring>
+        <name>next</name>
+        <qualifiedname>DLBaseItem::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="230" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="230" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLBaseItem_1ae18a479d3f1b66db2b923c2d936e340b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::previous</definition>
+        <argsstring>()</argsstring>
+        <name>previous</name>
+        <qualifiedname>DLBaseItem::previous</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="232" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="232" bodyend="232"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLBaseItem_1ab8234a87e1c20633ac16292baff94dc4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::next</definition>
+        <argsstring>()</argsstring>
+        <name>next</name>
+        <qualifiedname>DLBaseItem::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="246" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="246" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="classDLBaseItem_1ae18a479d3f1b66db2b923c2d936e340b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * DLBaseItem&lt; T &gt;::previous</definition>
+        <argsstring>()</argsstring>
+        <name>previous</name>
+        <qualifiedname>DLBaseItem::previous</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" line="248" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_old_impl.hpp" bodystart="248" bodyend="248"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" line="211" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/DLList_impl.hpp" bodystart="212" bodyend="233"/>
+    <listofallmembers>
+      <member refid="classDLBaseItem_1a7573484a4e1e4bac2bc46bb8f434c579" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>DLList</name></member>
+      <member refid="classDLBaseItem_1acf9581507c9f2c224fa08161df6996fa" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>DLList</name></member>
+      <member refid="classDLBaseItem_1ab8234a87e1c20633ac16292baff94dc4" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>next</name></member>
+      <member refid="classDLBaseItem_1ab8234a87e1c20633ac16292baff94dc4" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>next</name></member>
+      <member refid="classDLBaseItem_1a29478d0ddd40c38b66f4687e65b9bfc8" prot="private" virt="non-virtual"><scope>DLBaseItem</scope><name>next_element</name></member>
+      <member refid="classDLBaseItem_1ae18a479d3f1b66db2b923c2d936e340b" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>previous</name></member>
+      <member refid="classDLBaseItem_1ae18a479d3f1b66db2b923c2d936e340b" prot="public" virt="non-virtual"><scope>DLBaseItem</scope><name>previous</name></member>
+      <member refid="classDLBaseItem_1a90d4dc12ee0b3b9f14ab0543ffb8a9bf" prot="private" virt="non-virtual"><scope>DLBaseItem</scope><name>previous_element</name></member>
+      <member refid="classDLBaseItem_1a37cc554fea30b8c59b9314b822399bb9" prot="protected" virt="virtual"><scope>DLBaseItem</scope><name>~DLBaseItem</name></member>
+      <member refid="classDLBaseItem_1a37cc554fea30b8c59b9314b822399bb9" prot="protected" virt="virtual"><scope>DLBaseItem</scope><name>~DLBaseItem</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

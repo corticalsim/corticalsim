@@ -1,0 +1,601 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classCompactList" kind="class" language="C++" prot="public">
+    <compoundname>CompactList</compoundname>
+    <innerclass refid="structCompactList_1_1PoolTag" prot="private">CompactList::PoolTag</innerclass>
+    <templateparamlist>
+      <param>
+        <type>class T</type>
+      </param>
+      <param>
+        <type>int</type>
+        <declname>AllocatorGranularity</declname>
+        <defname>AllocatorGranularity</defname>
+        <defval>32</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classCompactList_1ac550fb840b56bd8303b6d7a67e4ae8f4" prot="private" static="no">
+        <type><ref refid="structcrts_1_1SingletonPool" kindref="compound">crts::SingletonPool</ref>&lt; T &gt;</type>
+        <definition>using CompactList&lt; T, AllocatorGranularity &gt;::MemPool =  crts::SingletonPool&lt;T&gt;</definition>
+        <argsstring></argsstring>
+        <name>MemPool</name>
+        <qualifiedname>CompactList::MemPool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="24" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classCompactList_1a4d8a377231911d48af42ef669fff7c12" prot="private" static="no">
+        <type>boost::singleton_pool&lt; PoolTag, sizeof(T), boost::default_user_allocator_new_delete, boost::details::pool::null_mutex, AllocatorGranularity &gt;</type>
+        <definition>using CompactList&lt; T, AllocatorGranularity &gt;::MemPool =  boost::singleton_pool&lt;PoolTag,
+                                          sizeof(T),
+                                          boost::default_user_allocator_new_delete,
+                                          boost::details::pool::null_mutex,
+                                          AllocatorGranularity&gt;</definition>
+        <argsstring></argsstring>
+        <name>MemPool</name>
+        <qualifiedname>CompactList::MemPool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="25" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classCompactList_1aedf8fca1d13027123ff8844114ce60e5" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; T * &gt;</type>
+        <definition>std::vector&lt; T * &gt; CompactList&lt; T, AllocatorGranularity &gt;::elements</definition>
+        <argsstring></argsstring>
+        <name>elements</name>
+        <qualifiedname>CompactList::elements</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="16" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classCompactList_1acd8fb8ede854bacebaec35525dc57ad4" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, I &gt;::insert_element</definition>
+        <argsstring>(T *new_element)</argsstring>
+        <name>insert_element</name>
+        <qualifiedname>CompactList::insert_element</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>new_element</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="25" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="114" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1acf1cc57ceabf08e88b344ee70b416c0d" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, I &gt;::remove</definition>
+        <argsstring>(T *)</argsstring>
+        <name>remove</name>
+        <qualifiedname>CompactList::remove</qualifiedname>
+        <param>
+          <type>T *</type>
+          <defname>element</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="26" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="73" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a4087f3f282577c5983e3303ca3dd1e9a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, I &gt;::remove_all</definition>
+        <argsstring>()</argsstring>
+        <name>remove_all</name>
+        <qualifiedname>CompactList::remove_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="27" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="63" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a9ac07d0b87eefaf73ff1c313eca40143" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::insert_element</definition>
+        <argsstring>(T *new_element)</argsstring>
+        <name>insert_element</name>
+        <qualifiedname>CompactList::insert_element</qualifiedname>
+        <param>
+          <type>T *</type>
+          <declname>new_element</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="31" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a711d2c5abce60ba70681e1f529b9d044" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, AllocatorGranularity &gt;::remove</definition>
+        <argsstring>(T *)</argsstring>
+        <name>remove</name>
+        <qualifiedname>CompactList::remove</qualifiedname>
+        <param>
+          <type>T *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="32" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a46aed44a67f7f003f32aff2563426dfb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, AllocatorGranularity &gt;::remove_all</definition>
+        <argsstring>()</argsstring>
+        <name>remove_all</name>
+        <qualifiedname>CompactList::remove_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="33" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classCompactList_1a9102adbc50f2c46f36bc4658dfbbdd77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>CompactList&lt; T, AllocatorGranularity &gt;::CompactList</definition>
+        <argsstring>()</argsstring>
+        <name>CompactList</name>
+        <qualifiedname>CompactList::CompactList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="31" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="31" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1abbbb9bd0140365ecd622969836abcf05" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>CompactList&lt; T, I &gt;::~CompactList</definition>
+        <argsstring>()</argsstring>
+        <name>~CompactList</name>
+        <qualifiedname>CompactList::~CompactList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="37" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="57" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1ab6e51c9123bb744f86bd3bb8f5a134a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::element_address</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>element_address</name>
+        <qualifiedname>CompactList::element_address</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="39" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="39" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a88844853b9ed142ca1413cf354fe6cc7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, I &gt;::remove_element</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>remove_element</name>
+        <qualifiedname>CompactList::remove_element</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="41" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="123" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1aa05bb7296bf6303961ce7c30d8a6436c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int CompactList&lt; T, AllocatorGranularity &gt;::size</definition>
+        <argsstring>()</argsstring>
+        <name>size</name>
+        <qualifiedname>CompactList::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="43" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a76104fc8e56f0c173137ec4c63b12313" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T &amp;</type>
+        <definition>T &amp; CompactList&lt; T, AllocatorGranularity &gt;::operator[]</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>CompactList::operator[]</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="45" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a5101b012a1ae469dae4885123dec8895" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, I &gt;::create</definition>
+        <argsstring>()</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="47" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="83" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a957670591be3265e34928a6adc7dcc9d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q par1)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <declname>par1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="49" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="91" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a5ac56ab9e7353216ec3f77389abd3267" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q par1, R par2)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <declname>par1</declname>
+        </param>
+        <param>
+          <type>R</type>
+          <declname>par2</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="51" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="99" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a6d7c602a05730002215ac25ada6985ee" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+          <param>
+            <type>class S</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, I &gt;::create</definition>
+        <argsstring>(Q par1, R par2, S par3)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+          <declname>par1</declname>
+        </param>
+        <param>
+          <type>R</type>
+          <declname>par2</declname>
+        </param>
+        <param>
+          <type>S</type>
+          <declname>par3</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="53" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="107" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a9102adbc50f2c46f36bc4658dfbbdd77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>CompactList&lt; T, AllocatorGranularity &gt;::CompactList</definition>
+        <argsstring>()</argsstring>
+        <name>CompactList</name>
+        <qualifiedname>CompactList::CompactList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="37" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" bodystart="37" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a80782915e4ebeb9ba57674de687b7c42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>CompactList&lt; T, AllocatorGranularity &gt;::~CompactList</definition>
+        <argsstring>()</argsstring>
+        <name>~CompactList</name>
+        <qualifiedname>CompactList::~CompactList</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="43" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1ab6e51c9123bb744f86bd3bb8f5a134a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::element_address</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>element_address</name>
+        <qualifiedname>CompactList::element_address</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="45" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1aedc9e2f81ff4d7af5ba5cf1f21d51888" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void CompactList&lt; T, AllocatorGranularity &gt;::remove_element</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>remove_element</name>
+        <qualifiedname>CompactList::remove_element</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="47" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1aa05bb7296bf6303961ce7c30d8a6436c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int CompactList&lt; T, AllocatorGranularity &gt;::size</definition>
+        <argsstring>()</argsstring>
+        <name>size</name>
+        <qualifiedname>CompactList::size</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="49" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a76104fc8e56f0c173137ec4c63b12313" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>T &amp;</type>
+        <definition>T &amp; CompactList&lt; T, AllocatorGranularity &gt;::operator[]</definition>
+        <argsstring>(int idx)</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>CompactList::operator[]</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="51" column="7" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" bodystart="51" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1aef4fa21e95615533c304092006af013d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>()</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="53" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a7ae79e28ac1fafb68a37a1ccbe5090b3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="55" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1acfc93e5e126d0fc4ae296ac17d93f1d5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q, R)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <param>
+          <type>R</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="57" column="7"/>
+      </memberdef>
+      <memberdef kind="function" id="classCompactList_1a9fe2283cde111e4fa949b146f27287c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Q</type>
+          </param>
+          <param>
+            <type>class R</type>
+          </param>
+          <param>
+            <type>class S</type>
+          </param>
+        </templateparamlist>
+        <type>T *</type>
+        <definition>T * CompactList&lt; T, AllocatorGranularity &gt;::create</definition>
+        <argsstring>(Q, R, S)</argsstring>
+        <name>create</name>
+        <qualifiedname>CompactList::create</qualifiedname>
+        <param>
+          <type>Q</type>
+        </param>
+        <param>
+          <type>R</type>
+        </param>
+        <param>
+          <type>S</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_old_impl.hpp" line="59" column="7"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" line="12" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/CompactList_impl.hpp" bodystart="13" bodyend="54"/>
+    <listofallmembers>
+      <member refid="classCompactList_1a9102adbc50f2c46f36bc4658dfbbdd77" prot="public" virt="non-virtual"><scope>CompactList</scope><name>CompactList</name></member>
+      <member refid="classCompactList_1a9102adbc50f2c46f36bc4658dfbbdd77" prot="public" virt="non-virtual"><scope>CompactList</scope><name>CompactList</name></member>
+      <member refid="classCompactList_1a5101b012a1ae469dae4885123dec8895" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1a957670591be3265e34928a6adc7dcc9d" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1a5ac56ab9e7353216ec3f77389abd3267" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1a6d7c602a05730002215ac25ada6985ee" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1aef4fa21e95615533c304092006af013d" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1a7ae79e28ac1fafb68a37a1ccbe5090b3" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1acfc93e5e126d0fc4ae296ac17d93f1d5" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1a9fe2283cde111e4fa949b146f27287c4" prot="public" virt="non-virtual"><scope>CompactList</scope><name>create</name></member>
+      <member refid="classCompactList_1ab6e51c9123bb744f86bd3bb8f5a134a4" prot="public" virt="non-virtual"><scope>CompactList</scope><name>element_address</name></member>
+      <member refid="classCompactList_1ab6e51c9123bb744f86bd3bb8f5a134a4" prot="public" virt="non-virtual"><scope>CompactList</scope><name>element_address</name></member>
+      <member refid="classCompactList_1aedf8fca1d13027123ff8844114ce60e5" prot="private" virt="non-virtual"><scope>CompactList</scope><name>elements</name></member>
+      <member refid="classCompactList_1acd8fb8ede854bacebaec35525dc57ad4" prot="private" virt="non-virtual"><scope>CompactList</scope><name>insert_element</name></member>
+      <member refid="classCompactList_1a9ac07d0b87eefaf73ff1c313eca40143" prot="private" virt="non-virtual"><scope>CompactList</scope><name>insert_element</name></member>
+      <member refid="classCompactList_1ac550fb840b56bd8303b6d7a67e4ae8f4" prot="private" virt="non-virtual"><scope>CompactList</scope><name>MemPool</name></member>
+      <member refid="classCompactList_1a4d8a377231911d48af42ef669fff7c12" prot="private" virt="non-virtual"><scope>CompactList</scope><name>MemPool</name></member>
+      <member refid="classCompactList_1a76104fc8e56f0c173137ec4c63b12313" prot="public" virt="non-virtual"><scope>CompactList</scope><name>operator[]</name></member>
+      <member refid="classCompactList_1a76104fc8e56f0c173137ec4c63b12313" prot="public" virt="non-virtual"><scope>CompactList</scope><name>operator[]</name></member>
+      <member refid="classCompactList_1acf1cc57ceabf08e88b344ee70b416c0d" prot="private" virt="non-virtual"><scope>CompactList</scope><name>remove</name></member>
+      <member refid="classCompactList_1a711d2c5abce60ba70681e1f529b9d044" prot="private" virt="non-virtual"><scope>CompactList</scope><name>remove</name></member>
+      <member refid="classCompactList_1a4087f3f282577c5983e3303ca3dd1e9a" prot="private" virt="non-virtual"><scope>CompactList</scope><name>remove_all</name></member>
+      <member refid="classCompactList_1a46aed44a67f7f003f32aff2563426dfb" prot="private" virt="non-virtual"><scope>CompactList</scope><name>remove_all</name></member>
+      <member refid="classCompactList_1a88844853b9ed142ca1413cf354fe6cc7" prot="public" virt="non-virtual"><scope>CompactList</scope><name>remove_element</name></member>
+      <member refid="classCompactList_1aedc9e2f81ff4d7af5ba5cf1f21d51888" prot="public" virt="non-virtual"><scope>CompactList</scope><name>remove_element</name></member>
+      <member refid="classCompactList_1aa05bb7296bf6303961ce7c30d8a6436c" prot="public" virt="non-virtual"><scope>CompactList</scope><name>size</name></member>
+      <member refid="classCompactList_1aa05bb7296bf6303961ce7c30d8a6436c" prot="public" virt="non-virtual"><scope>CompactList</scope><name>size</name></member>
+      <member refid="classCompactList_1abbbb9bd0140365ecd622969836abcf05" prot="public" virt="non-virtual"><scope>CompactList</scope><name>~CompactList</name></member>
+      <member refid="classCompactList_1a80782915e4ebeb9ba57674de687b7c42" prot="public" virt="non-virtual"><scope>CompactList</scope><name>~CompactList</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

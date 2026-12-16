@@ -1,0 +1,831 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="mesh_8hpp" kind="file" language="C++">
+    <compoundname>mesh.hpp</compoundname>
+    <includes refid="types_8hpp" local="yes">types.hpp</includes>
+    <includes refid="geometry_8hpp" local="yes">geometry.hpp</includes>
+    <includes refid="edge_8hpp" local="yes">edge.hpp</includes>
+    <includes refid="surface_8hpp" local="yes">surface.hpp</includes>
+    <includes refid="linalg_8hpp" local="yes">linalg.hpp</includes>
+    <includedby refid="geometry_8cpp" local="yes">/home/runner/work/corticalsim/corticalsim/src/geometry.cpp</includedby>
+    <includedby refid="mesh_8cpp" local="yes">/home/runner/work/corticalsim/corticalsim/src/mesh.cpp</includedby>
+    <includedby refid="system_8cpp" local="yes">/home/runner/work/corticalsim/corticalsim/src/system.cpp</includedby>
+    <incdepgraph>
+      <node id="25">
+        <label>CompactList.hpp</label>
+        <link refid="CompactList_8hpp_source"/>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>CompactList_old_impl.hpp</label>
+        <link refid="CompactList__old__impl_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+      </node>
+      <node id="21">
+        <label>DLList.hpp</label>
+        <link refid="DLList_8hpp_source"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>DLList_old_impl.hpp</label>
+        <link refid="DLList__old__impl_8hpp_source"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="37">
+        <label>edge.hpp</label>
+        <link refid="edge_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>geometry.hpp</label>
+        <link refid="geometry_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="36">
+        <label>intersection.hpp</label>
+        <link refid="intersection_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>linalg.hpp</label>
+        <link refid="linalg_8hpp_source"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/runner/work/corticalsim/corticalsim/include/mesh.hpp</label>
+        <link refid="mesh_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>parameters.hpp</label>
+        <link refid="parameters_8hpp_source"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>randhub.hpp</label>
+        <link refid="randhub_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>surface.hpp</label>
+        <link refid="surface_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="35">
+        <label>trajectory.hpp</label>
+        <link refid="trajectory_8hpp_source"/>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>types.hpp</label>
+        <link refid="types_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>Eigen/Dense</label>
+      </node>
+      <node id="23">
+        <label>boost/pool/singleton_pool.hpp</label>
+      </node>
+      <node id="18">
+        <label>chrono</label>
+      </node>
+      <node id="10">
+        <label>cmath</label>
+      </node>
+      <node id="15">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>cstdint</label>
+      </node>
+      <node id="9">
+        <label>cstring</label>
+      </node>
+      <node id="33">
+        <label>filesystem</label>
+      </node>
+      <node id="13">
+        <label>float.h</label>
+      </node>
+      <node id="12">
+        <label>fstream</label>
+      </node>
+      <node id="11">
+        <label>iomanip</label>
+      </node>
+      <node id="27">
+        <label>iostream</label>
+      </node>
+      <node id="17">
+        <label>limits</label>
+      </node>
+      <node id="5">
+        <label>list</label>
+      </node>
+      <node id="6">
+        <label>map</label>
+      </node>
+      <node id="24">
+        <label>new</label>
+      </node>
+      <node id="34">
+        <label>numbers</label>
+      </node>
+      <node id="19">
+        <label>numeric</label>
+      </node>
+      <node id="7">
+        <label>queue</label>
+      </node>
+      <node id="20">
+        <label>random</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="14">
+        <label>sys/stat.h</label>
+      </node>
+      <node id="4">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="classTriangle3D" prot="public">Triangle3D</innerclass>
+    <innerclass refid="structEdgeRecord" prot="public">EdgeRecord</innerclass>
+    <innerclass refid="classEdgeOfficer" prot="public">EdgeOfficer</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="mesh_8hpp_1a00d5dbf0637eead4252255be3ef66387" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; split</definition>
+        <argsstring>(std::string, char)</argsstring>
+        <name>split</name>
+        <param>
+          <type>std::string</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>char</type>
+          <declname>delimiter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="88" column="13" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1786" bodyend="1798" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="88" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a517a7784cf24b72e41eae94e615de9ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double find_norm</definition>
+        <argsstring>(Eigen::VectorXd &amp;)</argsstring>
+        <name>find_norm</name>
+        <param>
+          <type>Eigen::VectorXd &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="90" column="8" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="90" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a278d6b18cccb60737204059dd21b6dbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool check_eular</definition>
+        <argsstring>(int, int, int)</argsstring>
+        <name>check_eular</name>
+        <param>
+          <type>int</type>
+          <declname>f</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>v</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="92" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="884" bodyend="903" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="92" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a1326f92a683da2871762e5a8288de445" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void pickup_shape</definition>
+        <argsstring>(Geometry *)</argsstring>
+        <name>pickup_shape</name>
+        <param>
+          <type><ref refid="classGeometry" kindref="compound">Geometry</ref> *</type>
+          <declname>g</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>1st</para>
+<para>2nd</para>
+<para>3rd</para>
+<para>4th</para>
+<para>PBC for 2D-plane</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="94" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="169" bodyend="725" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="94" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a8739da37c71189ab8bd7ad506040eca8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool check_surface_orientation</definition>
+        <argsstring>(std::vector&lt; Triangle3D * &gt; &amp;)</argsstring>
+        <name>check_surface_orientation</name>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="96" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="854" bodyend="882" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="96" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1abc01833f0d545a11a773f2df1f7e6a3e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void image_3d_to_2d</definition>
+        <argsstring>(std::vector&lt; Region * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, const std::vector&lt; double &gt; &amp;p_cat_curv_list)</argsstring>
+        <name>image_3d_to_2d</name>
+        <param>
+          <type>std::vector&lt; <ref refid="classRegion" kindref="compound">Region</ref> * &gt; &amp;</type>
+          <declname>regions</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; double &gt; &amp;</type>
+          <declname>p_cat_curv_list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="98" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1225" bodyend="1525" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="98" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a8500e93db6680447ead25695afb90b5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void orient_surface</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;)</argsstring>
+        <name>orient_surface</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>view_triangle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="100" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="796" bodyend="836" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="100" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a621df601c13276984d63f3b4d1231749" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void connect_with_globe</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;)</argsstring>
+        <name>connect_with_globe</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="102" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1207" bodyend="1223" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="102" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a1e89c51d156e82ae413b436ee725541f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void make_graph</definition>
+        <argsstring>(int, std::vector&lt; ElementList * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;)</argsstring>
+        <name>make_graph</name>
+        <param>
+          <type>int</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structElementList" kindref="compound">ElementList</ref> * &gt; &amp;</type>
+          <declname>e_list</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="104" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="727" bodyend="794" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="104" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a55ec7dffd97574206e4eedd7414c418a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void edge_descriptors</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; ElementList * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;)</argsstring>
+        <name>edge_descriptors</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structElementList" kindref="compound">ElementList</ref> * &gt; &amp;</type>
+          <declname>e_list</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>Calculate perimeter for each triangle elements</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="106" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1129" bodyend="1205" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="106" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1aafb3987c4da51fc926b6a3da7395af08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void establish_pbc</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, std::vector&lt; ElementList * &gt; &amp;, double)</argsstring>
+        <name>establish_pbc</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>vertices</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>triangles</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>view_triangles</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structElementList" kindref="compound">ElementList</ref> * &gt; &amp;</type>
+          <declname>e_list</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>size_factor</declname>
+        </param>
+        <briefdescription>
+<para>PBC for 2D-plane and disc. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>find the boundary edges</para>
+<para>delete PPB communicating triangles</para>
+<para>boundary edge (clock/anti-clock wise) sorting</para>
+<para>remove un-necessary vertices</para>
+<para>establish top-botton PBC connectivity</para>
+<para>establish left-right PBC connectivity</para>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="108" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1801" bodyend="2002" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="108" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a35429a740c5dc3d0a6be2e80e6831567" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void rigid_body_properties</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, Eigen::Vector3d &amp;, Eigen::Vector3d &amp;, Eigen::Vector3d &amp;, Eigen::Vector3d &amp;)</argsstring>
+        <name>rigid_body_properties</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>cm</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>pax</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>pbx</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>pcx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="111" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="905" bodyend="1127" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="111" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1abe9fe8043a5c2009a29223017d8b52d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void view_graph</definition>
+        <argsstring>(std::vector&lt; Vertices * &gt; &amp;, std::vector&lt; Triangle3D * &gt; &amp;, Eigen::Vector3d &amp;, std::string)</argsstring>
+        <name>view_graph</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> * &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classTriangle3D" kindref="compound">Triangle3D</ref> * &gt; &amp;</type>
+          <declname>element_3d</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>centroid</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>output_dir</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="118" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1527" bodyend="1566" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="118" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1affebec39641140452bd3d64ab42c8bca" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool line_plane_intersect</definition>
+        <argsstring>(Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d &amp;)</argsstring>
+        <name>line_plane_intersect</name>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>p</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d &amp;</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="120" column="6" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1568" bodyend="1586" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="120" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a8165e2bd93b06f24010aa02267d477b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double area_polygon_3d</definition>
+        <argsstring>(std::vector&lt; Vertices &gt; &amp;, Eigen::Vector3d)</argsstring>
+        <name>area_polygon_3d</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> &gt; &amp;</type>
+          <declname>v</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="122" column="8" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1588" bodyend="1674" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="122" declcolumn="8"/>
+      </memberdef>
+      <memberdef kind="function" id="mesh_8hpp_1a36983956dfcb8f2f76fe5ec607d28de3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>double</type>
+        <definition>double intersecting_polygon</definition>
+        <argsstring>(std::vector&lt; Vertices &gt; &amp;, std::vector&lt; Vertices &gt; &amp;, std::vector&lt; Region * &gt; &amp;, std::vector&lt; ElementList &gt; &amp;, Eigen::Vector3d, Eigen::Vector3d, std::string)</argsstring>
+        <name>intersecting_polygon</name>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> &gt; &amp;</type>
+          <declname>polygon</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structVertices" kindref="compound">Vertices</ref> &gt; &amp;</type>
+          <declname>gvertex</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="classRegion" kindref="compound">Region</ref> * &gt; &amp;</type>
+          <declname>regions</declname>
+        </param>
+        <param>
+          <type>std::vector&lt; <ref refid="structElementList" kindref="compound">ElementList</ref> &gt; &amp;</type>
+          <declname>e_list</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>np</declname>
+        </param>
+        <param>
+          <type>Eigen::Vector3d</type>
+          <declname>cp</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>shape_type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="124" column="8" bodyfile="/home/runner/work/corticalsim/corticalsim/src/mesh.cpp" bodystart="1676" bodyend="1784" declfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" declline="124" declcolumn="8"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;types.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;geometry.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;edge.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;surface.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;linalg.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="classTriangle3D" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">Triangle3D</highlight></codeline>
+<codeline lineno="8"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>element_id;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>edge_tag;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>face_tag;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>poly_intersect_mark;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>periodic_tag;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>area;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>peri_meter;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>edg_ang_norm;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>pcat_edge_weight;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Vector3d<sp/>mid_point;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>Eigen::Vector3d<sp/>given_normal;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;Edge&gt;<sp/>side;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;int&gt;<sp/>vertex_ids;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;int&gt;<sp/>intersect_edg;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;Eigen::Vector3d&gt;<sp/>vertex;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;int,<sp/>int&gt;<sp/>side_map;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;int,<sp/>int&gt;<sp/>side_rev_map;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;int,<sp/>int&gt;<sp/>vertex_ids_map;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>std::map&lt;int,<sp/>int&gt;<sp/>side_to_edge;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>Triangle3D()</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>element_id<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>edge_tag<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>face_tag<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>poly_intersect_mark<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>periodic_tag<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>area<sp/>=<sp/>0.000001;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>peri_meter<sp/>=<sp/>0.000001;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>edg_ang_norm<sp/>=<sp/>0.000001;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pcat_edge_weight<sp/>=<sp/>0.000001;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mid_point<sp/>&lt;&lt;<sp/>0.0,<sp/>0.0,<sp/>0.0;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>given_normal<sp/>&lt;&lt;<sp/>0.0,<sp/>0.0,<sp/>0.0;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>3;<sp/>i++)</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>side.push_back(<ref refid="classEdge" kindref="compound">Edge</ref>());</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vertex_ids.push_back(0);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vertex.push_back(Eigen::Vector3d(0,<sp/>0,<sp/>0));</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="structEdgeRecord" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structEdgeRecord" kindref="compound">EdgeRecord</ref></highlight></codeline>
+<codeline lineno="60"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;int&gt;<sp/>key;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cell_id;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>edge_index;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structEdgeRecord" kindref="compound">EdgeRecord</ref>*<sp/>next;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67" refid="classEdgeOfficer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">EdgeOfficer</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cur;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>mean_edg_angle;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;int&gt;<sp/>elements;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;int&gt;<sp/>edge_sp_store;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;std::vector&lt;int&gt;&gt;<sp/>edgeface_store;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>EdgeOfficer(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>c)</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cur<sp/>=<sp/>c;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>mean_edg_angle<sp/>=<sp/>0.0;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>2;<sp/>i++)</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>edgeface_store.push_back(std::vector&lt;int&gt;());</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal">std::vector&lt;std::string&gt;<sp/>split(std::string,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>find_norm(Eigen::VectorXd&amp;);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>check_eular(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>pickup_shape(<ref refid="classGeometry" kindref="compound">Geometry</ref>*);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>check_surface_orientation(std::vector&lt;Triangle3D*&gt;&amp;);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>image_3d_to_2d(std::vector&lt;Region*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;double&gt;&amp;<sp/>p_cat_curv_list);</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>orient_surface(std::vector&lt;Vertices*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>connect_with_globe(std::vector&lt;Vertices*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>make_graph(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">,<sp/>std::vector&lt;ElementList*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>edge_descriptors(std::vector&lt;Vertices*&gt;&amp;,<sp/>std::vector&lt;ElementList*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>establish_pbc(</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">std::vector&lt;Vertices*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;,<sp/>std::vector&lt;ElementList*&gt;&amp;,<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>rigid_body_properties(std::vector&lt;Vertices*&gt;&amp;,</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Triangle3D*&gt;&amp;,</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d&amp;,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d&amp;,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d&amp;,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d&amp;);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>view_graph(std::vector&lt;Vertices*&gt;&amp;,<sp/>std::vector&lt;Triangle3D*&gt;&amp;,<sp/>Eigen::Vector3d&amp;,<sp/>std::string);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>line_plane_intersect(Eigen::Vector3d,<sp/>Eigen::Vector3d,<sp/>Eigen::Vector3d,<sp/>Eigen::Vector3d,<sp/>Eigen::Vector3d&amp;);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>area_polygon_3d(std::vector&lt;Vertices&gt;&amp;,<sp/>Eigen::Vector3d);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>intersecting_polygon(std::vector&lt;Vertices&gt;&amp;,</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Vertices&gt;&amp;,</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;Region*&gt;&amp;,</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::vector&lt;ElementList&gt;&amp;,</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d,</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Eigen::Vector3d,</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string);</highlight></codeline>
+    </programlisting>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp"/>
+  </compounddef>
+</doxygen>

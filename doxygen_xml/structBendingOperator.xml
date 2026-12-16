@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structBendingOperator" kind="struct" language="C++" prot="public">
+    <compoundname>BendingOperator</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structBendingOperator_1ac7f9a692490a0e81fe2a90306143c87a" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double BendingOperator::cos_theta</definition>
+        <argsstring></argsstring>
+        <name>cos_theta</name>
+        <qualifiedname>BendingOperator::cos_theta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="25" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structBendingOperator_1af7cbe78848b142d51003f4c514c103b0" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double BendingOperator::sin_theta</definition>
+        <argsstring></argsstring>
+        <name>sin_theta</name>
+        <qualifiedname>BendingOperator::sin_theta</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="26" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structBendingOperator_1af7a9f6fb36c1dc0f5a3d93130e7b1e29" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector3d</type>
+        <definition>Eigen::Vector3d BendingOperator::axis</definition>
+        <argsstring></argsstring>
+        <name>axis</name>
+        <qualifiedname>BendingOperator::axis</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="28" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structBendingOperator_1acf04b66c47340fea05c314b6d90f8f78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>BendingOperator::BendingOperator</definition>
+        <argsstring>()</argsstring>
+        <name>BendingOperator</name>
+        <qualifiedname>BendingOperator::BendingOperator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="30" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="30" bodyend="36"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" line="22" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/surface.hpp" bodystart="23" bodyend="37"/>
+    <listofallmembers>
+      <member refid="structBendingOperator_1af7a9f6fb36c1dc0f5a3d93130e7b1e29" prot="public" virt="non-virtual"><scope>BendingOperator</scope><name>axis</name></member>
+      <member refid="structBendingOperator_1acf04b66c47340fea05c314b6d90f8f78" prot="public" virt="non-virtual"><scope>BendingOperator</scope><name>BendingOperator</name></member>
+      <member refid="structBendingOperator_1ac7f9a692490a0e81fe2a90306143c87a" prot="public" virt="non-virtual"><scope>BendingOperator</scope><name>cos_theta</name></member>
+      <member refid="structBendingOperator_1af7cbe78848b142d51003f4c514c103b0" prot="public" virt="non-virtual"><scope>BendingOperator</scope><name>sin_theta</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

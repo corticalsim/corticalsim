@@ -1,0 +1,317 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classTriangle3D" kind="class" language="C++" prot="public">
+    <compoundname>Triangle3D</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classTriangle3D_1a4be98ee3bac4f412ce52e9d65f7b51a2" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Triangle3D::element_id</definition>
+        <argsstring></argsstring>
+        <name>element_id</name>
+        <qualifiedname>Triangle3D::element_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="11" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a2e8345a96efcc1bcfe253dcaccc91e0e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Triangle3D::edge_tag</definition>
+        <argsstring></argsstring>
+        <name>edge_tag</name>
+        <qualifiedname>Triangle3D::edge_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="12" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a8467da0efd05e6d094cafea557d1e12d" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Triangle3D::face_tag</definition>
+        <argsstring></argsstring>
+        <name>face_tag</name>
+        <qualifiedname>Triangle3D::face_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="13" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1aef4d663ef6b27376169a40a31f0824b3" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Triangle3D::poly_intersect_mark</definition>
+        <argsstring></argsstring>
+        <name>poly_intersect_mark</name>
+        <qualifiedname>Triangle3D::poly_intersect_mark</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="14" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1ab5f99aa2742dcae3ee36fbfd4a294d95" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Triangle3D::periodic_tag</definition>
+        <argsstring></argsstring>
+        <name>periodic_tag</name>
+        <qualifiedname>Triangle3D::periodic_tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="15" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1aeb3c251f0c221aa02db1a2ce1588871e" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Triangle3D::area</definition>
+        <argsstring></argsstring>
+        <name>area</name>
+        <qualifiedname>Triangle3D::area</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="17" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a022386b2168eed7bbba43ee8adbd2e78" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Triangle3D::peri_meter</definition>
+        <argsstring></argsstring>
+        <name>peri_meter</name>
+        <qualifiedname>Triangle3D::peri_meter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="18" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a5ac0718291d184a733b77c392003c7a0" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Triangle3D::edg_ang_norm</definition>
+        <argsstring></argsstring>
+        <name>edg_ang_norm</name>
+        <qualifiedname>Triangle3D::edg_ang_norm</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="19" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a74392cbd3279c7b32c52aa799ff73b98" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Triangle3D::pcat_edge_weight</definition>
+        <argsstring></argsstring>
+        <name>pcat_edge_weight</name>
+        <qualifiedname>Triangle3D::pcat_edge_weight</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="20" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1ad8deee57245def777e5dc86c87f59c1d" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector3d</type>
+        <definition>Eigen::Vector3d Triangle3D::mid_point</definition>
+        <argsstring></argsstring>
+        <name>mid_point</name>
+        <qualifiedname>Triangle3D::mid_point</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="22" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a031090af857c51d288c17f231226c251" prot="public" static="no" mutable="no">
+        <type>Eigen::Vector3d</type>
+        <definition>Eigen::Vector3d Triangle3D::given_normal</definition>
+        <argsstring></argsstring>
+        <name>given_normal</name>
+        <qualifiedname>Triangle3D::given_normal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="23" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a57c35889b0ac7f2e9c21abccf129f07d" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classEdge" kindref="compound">Edge</ref> &gt;</type>
+        <definition>std::vector&lt;Edge&gt; Triangle3D::side</definition>
+        <argsstring></argsstring>
+        <name>side</name>
+        <qualifiedname>Triangle3D::side</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="25" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a8b5d3ab47ef41b362f8366f32049c7b5" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; Triangle3D::vertex_ids</definition>
+        <argsstring></argsstring>
+        <name>vertex_ids</name>
+        <qualifiedname>Triangle3D::vertex_ids</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="26" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a13dd6b13712373ba7cfb4bb227d4b8f4" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; Triangle3D::intersect_edg</definition>
+        <argsstring></argsstring>
+        <name>intersect_edg</name>
+        <qualifiedname>Triangle3D::intersect_edg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="27" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a36a26bad265aa49098f705f4feb462b6" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; Eigen::Vector3d &gt;</type>
+        <definition>std::vector&lt;Eigen::Vector3d&gt; Triangle3D::vertex</definition>
+        <argsstring></argsstring>
+        <name>vertex</name>
+        <qualifiedname>Triangle3D::vertex</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="28" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1acee8f421877400acef77eaf06842d453" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Triangle3D::side_map</definition>
+        <argsstring></argsstring>
+        <name>side_map</name>
+        <qualifiedname>Triangle3D::side_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="30" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a79d2dfe845bada58b6d5c98a5d4ed325" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Triangle3D::side_rev_map</definition>
+        <argsstring></argsstring>
+        <name>side_rev_map</name>
+        <qualifiedname>Triangle3D::side_rev_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="31" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a12a6de24df348a232fdd59929bea52b8" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Triangle3D::vertex_ids_map</definition>
+        <argsstring></argsstring>
+        <name>vertex_ids_map</name>
+        <qualifiedname>Triangle3D::vertex_ids_map</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="32" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classTriangle3D_1a7e09eac14e08d2efdde08d2da24ef4d9" prot="public" static="no" mutable="no">
+        <type>std::map&lt; int, int &gt;</type>
+        <definition>std::map&lt;int, int&gt; Triangle3D::side_to_edge</definition>
+        <argsstring></argsstring>
+        <name>side_to_edge</name>
+        <qualifiedname>Triangle3D::side_to_edge</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="33" column="14" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classTriangle3D_1aea37d99dc1a04a461fe490119eb64322" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Triangle3D::Triangle3D</definition>
+        <argsstring>()</argsstring>
+        <name>Triangle3D</name>
+        <qualifiedname>Triangle3D::Triangle3D</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="35" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="35" bodyend="56"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="7" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="8" bodyend="57"/>
+    <listofallmembers>
+      <member refid="classTriangle3D_1aeb3c251f0c221aa02db1a2ce1588871e" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>area</name></member>
+      <member refid="classTriangle3D_1a5ac0718291d184a733b77c392003c7a0" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>edg_ang_norm</name></member>
+      <member refid="classTriangle3D_1a2e8345a96efcc1bcfe253dcaccc91e0e" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>edge_tag</name></member>
+      <member refid="classTriangle3D_1a4be98ee3bac4f412ce52e9d65f7b51a2" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>element_id</name></member>
+      <member refid="classTriangle3D_1a8467da0efd05e6d094cafea557d1e12d" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>face_tag</name></member>
+      <member refid="classTriangle3D_1a031090af857c51d288c17f231226c251" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>given_normal</name></member>
+      <member refid="classTriangle3D_1a13dd6b13712373ba7cfb4bb227d4b8f4" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>intersect_edg</name></member>
+      <member refid="classTriangle3D_1ad8deee57245def777e5dc86c87f59c1d" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>mid_point</name></member>
+      <member refid="classTriangle3D_1a74392cbd3279c7b32c52aa799ff73b98" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>pcat_edge_weight</name></member>
+      <member refid="classTriangle3D_1a022386b2168eed7bbba43ee8adbd2e78" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>peri_meter</name></member>
+      <member refid="classTriangle3D_1ab5f99aa2742dcae3ee36fbfd4a294d95" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>periodic_tag</name></member>
+      <member refid="classTriangle3D_1aef4d663ef6b27376169a40a31f0824b3" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>poly_intersect_mark</name></member>
+      <member refid="classTriangle3D_1a57c35889b0ac7f2e9c21abccf129f07d" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>side</name></member>
+      <member refid="classTriangle3D_1acee8f421877400acef77eaf06842d453" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>side_map</name></member>
+      <member refid="classTriangle3D_1a79d2dfe845bada58b6d5c98a5d4ed325" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>side_rev_map</name></member>
+      <member refid="classTriangle3D_1a7e09eac14e08d2efdde08d2da24ef4d9" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>side_to_edge</name></member>
+      <member refid="classTriangle3D_1aea37d99dc1a04a461fe490119eb64322" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>Triangle3D</name></member>
+      <member refid="classTriangle3D_1a36a26bad265aa49098f705f4feb462b6" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>vertex</name></member>
+      <member refid="classTriangle3D_1a8b5d3ab47ef41b362f8366f32049c7b5" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>vertex_ids</name></member>
+      <member refid="classTriangle3D_1a12a6de24df348a232fdd59929bea52b8" prot="public" virt="non-virtual"><scope>Triangle3D</scope><name>vertex_ids_map</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

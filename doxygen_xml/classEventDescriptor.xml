@@ -1,0 +1,385 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classEventDescriptor" kind="class" language="C++" prot="public">
+    <compoundname>EventDescriptor</compoundname>
+    <includes refid="event_8hpp" local="no">event.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classEventDescriptor_1ad45b84e7bf5639418cea2606c287fd51" prot="public" static="no">
+        <type>int</type>
+        <definition>using EventDescriptor::Index =  int</definition>
+        <argsstring></argsstring>
+        <name>Index</name>
+        <qualifiedname>EventDescriptor::Index</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="21" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classEventDescriptor_1a85753eb96a27c16dfb7780b8852a508a" prot="public" static="no" mutable="no">
+        <type>Index</type>
+        <definition>Index EventDescriptor::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>EventDescriptor::index</qualifiedname>
+        <briefdescription>
+<para>index of this object in the EventDescriptorMap (necessary for removal) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="23" column="11" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventDescriptor_1a1e9f2ed4dd5d051ca003548bf8b31347" prot="public" static="no" mutable="no">
+        <type><ref refid="classMicrotubule" kindref="compound">Microtubule</ref> *const</type>
+        <definition>Microtubule* const EventDescriptor::mt</definition>
+        <argsstring></argsstring>
+        <name>mt</name>
+        <qualifiedname>EventDescriptor::mt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="24" column="23" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventDescriptor_1a2dcff2e8e303cf8bbcd0b16484bff200" prot="public" static="no" mutable="no">
+        <type>DeterministicEventType</type>
+        <definition>DeterministicEventType EventDescriptor::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>EventDescriptor::type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="27" column="28" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventDescriptor_1a2bc0e56fc960c51c26059e889e05a484" prot="public" static="no" mutable="no">
+        <type>EventTrackingTag</type>
+        <definition>EventTrackingTag EventDescriptor::tag</definition>
+        <argsstring></argsstring>
+        <name>tag</name>
+        <qualifiedname>EventDescriptor::tag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="30" column="22" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventDescriptor_1a62ab0da6a18b8fd3850f2791fbfc9447" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double EventDescriptor::distance_scale_factor</definition>
+        <argsstring></argsstring>
+        <name>distance_scale_factor</name>
+        <qualifiedname>EventDescriptor::distance_scale_factor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="33" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classEventDescriptor_1a4c673f60d911c84216a325ce92834f57" prot="public" static="no" mutable="no">
+        <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> *</type>
+        <definition>DeterministicQueue* EventDescriptor::queue</definition>
+        <argsstring></argsstring>
+        <name>queue</name>
+        <qualifiedname>EventDescriptor::queue</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="34" column="24" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classEventDescriptor_1aed8015a38a862d4ba27dc2f05a48e0b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EventDescriptor::EventDescriptor</definition>
+        <argsstring>(Microtubule *, DeterministicQueue *, double)</argsstring>
+        <name>EventDescriptor</name>
+        <qualifiedname>EventDescriptor::EventDescriptor</qualifiedname>
+        <param>
+          <type><ref refid="classMicrotubule" kindref="compound">Microtubule</ref> *</type>
+          <defname>m</defname>
+        </param>
+        <param>
+          <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> *</type>
+          <defname>q</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>velocity</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="35" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="102" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventDescriptor_1af63e6ba24f90f61263eacb1c82cc40d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>EventDescriptor::~EventDescriptor</definition>
+        <argsstring>()</argsstring>
+        <name>~EventDescriptor</name>
+        <qualifiedname>EventDescriptor::~EventDescriptor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="36" column="5" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="135" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventDescriptor_1a8e883f183b6ac79b5e7bd1c94f3cdd6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventDescriptor::reinitialize</definition>
+        <argsstring>(DeterministicQueue *, double)</argsstring>
+        <name>reinitialize</name>
+        <qualifiedname>EventDescriptor::reinitialize</qualifiedname>
+        <param>
+          <type><ref refid="classDeterministicQueue" kindref="compound">DeterministicQueue</ref> *</type>
+          <defname>q</defname>
+        </param>
+        <param>
+          <type>double</type>
+          <defname>velocity</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="39" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="142" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventDescriptor_1a592a4f14e1ed3d88023450192bf7c015" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventDescriptor::push_on_queue</definition>
+        <argsstring>(double, DeterministicEventType)</argsstring>
+        <name>push_on_queue</name>
+        <qualifiedname>EventDescriptor::push_on_queue</qualifiedname>
+        <param>
+          <type>double</type>
+          <defname>dist</defname>
+        </param>
+        <param>
+          <type>DeterministicEventType</type>
+          <defname>t</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="42" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="165" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="classEventDescriptor_1a61a4c4d090596a7127a43db246f781b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void EventDescriptor::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>EventDescriptor::clear</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="45" column="10" bodyfile="/home/runner/work/corticalsim/corticalsim/src/deterministic_queue.cpp" bodystart="183" bodyend="189"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>microtubule-side interface to the event queues. The <ref refid="classEventDescriptor" kindref="compound">EventDescriptor</ref> stores information about the upcoming event, and is used as an entry-point for the event handler when this event is executed. Every microtubule has three of these objects: one on every tip and one to keep track of &apos;ev_disappear&apos; events, when the two tips annihilate each other. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="7">
+        <label>CompactList&lt; OccupiedIntersection, OCCUPIED_INTERSECTION_GRANULARITY &gt;</label>
+        <link refid="classCompactList"/>
+      </node>
+      <node id="3">
+        <label>DLBaseItem&lt; Microtubule &gt;</label>
+        <link refid="classDLBaseItem"/>
+      </node>
+      <node id="13">
+        <label>DLBaseItem&lt; Trajectory &gt;</label>
+        <link refid="classDLBaseItem"/>
+      </node>
+      <node id="6">
+        <label>DLList&lt; Microtubule, MICROTUBULE_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="18">
+        <label>DLList&lt; Segment &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="16">
+        <label>DLList&lt; Trajectory, TRAJECTORY_GRANULARITY &gt;</label>
+        <link refid="classDLList"/>
+      </node>
+      <node id="10">
+        <label>DeterministicQueue</label>
+        <link refid="classDeterministicQueue"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>EventDescriptor</label>
+        <link refid="classEventDescriptor"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>mt</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Geometry</label>
+        <link refid="classGeometry"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="11">
+        <label>MTTip</label>
+        <link refid="classMTTip"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>mt</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>trajectory</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>event</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Microtubule</label>
+        <link refid="classMicrotubule"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>minus</edgelabel>
+          <edgelabel>plus</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>disappear_event</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>segments</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Parameters</label>
+        <link refid="classParameters"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>system</edgelabel>
+        </childnode>
+      </node>
+      <node id="9">
+        <label>RandHub&lt; Real, Int &gt;</label>
+        <link refid="classRandHub"/>
+      </node>
+      <node id="15">
+        <label>Region</label>
+        <link refid="classRegion"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>trajectories</edgelabel>
+        </childnode>
+      </node>
+      <node id="14">
+        <label>SurfaceVector</label>
+        <link refid="structSurfaceVector"/>
+        <childnode refid="15" relation="usage">
+          <edgelabel>region</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>System</label>
+        <link refid="classSystem"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>geometry</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>growing_mts</edgelabel>
+          <edgelabel>shrinking_mts</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>occupied_intersection_list</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>p</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>random_gen</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>time_queue</edgelabel>
+          <edgelabel>v_plus_queue</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>Trajectory</label>
+        <link refid="classTrajectory"/>
+        <childnode refid="13" relation="public-inheritance">
+        </childnode>
+        <childnode refid="14" relation="usage">
+          <edgelabel>base</edgelabel>
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>next_tr</edgelabel>
+          <edgelabel>prev_tr</edgelabel>
+          <edgelabel>this_tr</edgelabel>
+        </childnode>
+      </node>
+      <node id="17">
+        <label>TrajectoryVector</label>
+        <link refid="classTrajectoryVector"/>
+        <childnode refid="12" relation="usage">
+          <edgelabel>trajectory</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/event.hpp" line="16" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/event.hpp" bodystart="17" bodyend="46"/>
+    <listofallmembers>
+      <member refid="classEventDescriptor_1a61a4c4d090596a7127a43db246f781b7" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>clear</name></member>
+      <member refid="classEventDescriptor_1a62ab0da6a18b8fd3850f2791fbfc9447" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>distance_scale_factor</name></member>
+      <member refid="classEventDescriptor_1aed8015a38a862d4ba27dc2f05a48e0b9" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>EventDescriptor</name></member>
+      <member refid="classEventDescriptor_1ad45b84e7bf5639418cea2606c287fd51" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>Index</name></member>
+      <member refid="classEventDescriptor_1a85753eb96a27c16dfb7780b8852a508a" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>index</name></member>
+      <member refid="classEventDescriptor_1a1e9f2ed4dd5d051ca003548bf8b31347" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>mt</name></member>
+      <member refid="classEventDescriptor_1a592a4f14e1ed3d88023450192bf7c015" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>push_on_queue</name></member>
+      <member refid="classEventDescriptor_1a4c673f60d911c84216a325ce92834f57" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>queue</name></member>
+      <member refid="classEventDescriptor_1a8e883f183b6ac79b5e7bd1c94f3cdd6b" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>reinitialize</name></member>
+      <member refid="classEventDescriptor_1a2bc0e56fc960c51c26059e889e05a484" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>tag</name></member>
+      <member refid="classEventDescriptor_1a2dcff2e8e303cf8bbcd0b16484bff200" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>type</name></member>
+      <member refid="classEventDescriptor_1af63e6ba24f90f61263eacb1c82cc40d9" prot="public" virt="non-virtual"><scope>EventDescriptor</scope><name>~EventDescriptor</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

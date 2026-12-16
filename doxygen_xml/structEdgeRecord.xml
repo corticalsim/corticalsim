@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structEdgeRecord" kind="struct" language="C++" prot="public">
+    <compoundname>EdgeRecord</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structEdgeRecord_1a97a30f7d8623b75d2834e1679e18c8a0" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; int &gt;</type>
+        <definition>std::vector&lt;int&gt; EdgeRecord::key</definition>
+        <argsstring></argsstring>
+        <name>key</name>
+        <qualifiedname>EdgeRecord::key</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="61" column="17" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structEdgeRecord_1acd8f140f638f96b669657170bc27723f" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int EdgeRecord::cell_id</definition>
+        <argsstring></argsstring>
+        <name>cell_id</name>
+        <qualifiedname>EdgeRecord::cell_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="62" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structEdgeRecord_1aef06c259d154fc7aa399657b894de844" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int EdgeRecord::edge_index</definition>
+        <argsstring></argsstring>
+        <name>edge_index</name>
+        <qualifiedname>EdgeRecord::edge_index</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="63" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structEdgeRecord_1aa1acb7df6bc10df40c5fc451fab6c5da" prot="public" static="no" mutable="no">
+        <type><ref refid="structEdgeRecord" kindref="compound">EdgeRecord</ref> *</type>
+        <definition>EdgeRecord* EdgeRecord::next</definition>
+        <argsstring></argsstring>
+        <name>next</name>
+        <qualifiedname>EdgeRecord::next</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="64" column="16" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>EdgeRecord</label>
+        <link refid="structEdgeRecord"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>next</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" line="59" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/mesh.hpp" bodystart="60" bodyend="65"/>
+    <listofallmembers>
+      <member refid="structEdgeRecord_1acd8f140f638f96b669657170bc27723f" prot="public" virt="non-virtual"><scope>EdgeRecord</scope><name>cell_id</name></member>
+      <member refid="structEdgeRecord_1aef06c259d154fc7aa399657b894de844" prot="public" virt="non-virtual"><scope>EdgeRecord</scope><name>edge_index</name></member>
+      <member refid="structEdgeRecord_1a97a30f7d8623b75d2834e1679e18c8a0" prot="public" virt="non-virtual"><scope>EdgeRecord</scope><name>key</name></member>
+      <member refid="structEdgeRecord_1aa1acb7df6bc10df40c5fc451fab6c5da" prot="public" virt="non-virtual"><scope>EdgeRecord</scope><name>next</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

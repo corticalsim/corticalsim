@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classMeasurement" kind="class" language="C++" prot="public">
+    <compoundname>Measurement</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classMeasurement_1afdb778561f18e42e74fed9b1494472e5" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::time</definition>
+        <argsstring></argsstring>
+        <name>time</name>
+        <qualifiedname>Measurement::time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="11" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a95fbcd8d75bc21d92d8f8ba988f71f96" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::length_density</definition>
+        <argsstring></argsstring>
+        <name>length_density</name>
+        <qualifiedname>Measurement::length_density</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="12" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a6b6745a50997e652e46b019e5bc67a83" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::optical_density</definition>
+        <argsstring></argsstring>
+        <name>optical_density</name>
+        <qualifiedname>Measurement::optical_density</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="13" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1afa355ce651e2d56e384e2fbfbf7ae3b3" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::average_length</definition>
+        <argsstring></argsstring>
+        <name>average_length</name>
+        <qualifiedname>Measurement::average_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="14" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1aafcd7c769d47b495ec1b3773c30f1cee" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::number_of_m_ts</definition>
+        <argsstring></argsstring>
+        <name>number_of_m_ts</name>
+        <qualifiedname>Measurement::number_of_m_ts</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="15" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a48a258cd173c429329fe8814170f6591" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::segments_per_mt</definition>
+        <argsstring></argsstring>
+        <name>segments_per_mt</name>
+        <qualifiedname>Measurement::segments_per_mt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="16" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a9935d8eb3dfe370b3f2506dac0bf807b" prot="public" static="no" mutable="no">
+        <type><ref refid="structOrderParameters" kindref="compound">OrderParameters</ref></type>
+        <definition>OrderParameters Measurement::order</definition>
+        <argsstring></argsstring>
+        <name>order</name>
+        <qualifiedname>Measurement::order</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="17" column="21" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a55608b07bdd60c67cf50f8854e31f8a4" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::growing_number</definition>
+        <argsstring></argsstring>
+        <name>growing_number</name>
+        <qualifiedname>Measurement::growing_number</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="18" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a58a5c56c3d582d7e929d5a06581e5db7" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::shrinking_number</definition>
+        <argsstring></argsstring>
+        <name>shrinking_number</name>
+        <qualifiedname>Measurement::shrinking_number</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="19" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a1f587fe918ad9465923dab9525c48061" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::segments</definition>
+        <argsstring></argsstring>
+        <name>segments</name>
+        <qualifiedname>Measurement::segments</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="20" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a15d4e5a8adfe1c2c722b7ff7d468f773" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::trajectories</definition>
+        <argsstring></argsstring>
+        <name>trajectories</name>
+        <qualifiedname>Measurement::trajectories</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="21" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a5c1510c119ae962f0ac4f7feb70e24b8" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::zipper_count</definition>
+        <argsstring></argsstring>
+        <name>zipper_count</name>
+        <qualifiedname>Measurement::zipper_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="22" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a6d8ba76e478357bd70d003f11455f197" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::crossover_count</definition>
+        <argsstring></argsstring>
+        <name>crossover_count</name>
+        <qualifiedname>Measurement::crossover_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="23" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1aa6bb96691707b7b7cab4f960da5ed6ee" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::induced_catastrophe_count</definition>
+        <argsstring></argsstring>
+        <name>induced_catastrophe_count</name>
+        <qualifiedname>Measurement::induced_catastrophe_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="24" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1adf7c6ac5eee4f16d562daf7276a9cdb1" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::valid_d_event_count</definition>
+        <argsstring></argsstring>
+        <name>valid_d_event_count</name>
+        <qualifiedname>Measurement::valid_d_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="25" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a645b116d850ef86efd4069d06d724cf3" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::invalid_d_event_count</definition>
+        <argsstring></argsstring>
+        <name>invalid_d_event_count</name>
+        <qualifiedname>Measurement::invalid_d_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="26" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a755fe2aae91bd6547c1095eda4530aa4" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::s_event_count</definition>
+        <argsstring></argsstring>
+        <name>s_event_count</name>
+        <qualifiedname>Measurement::s_event_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="27" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1aa1dff34623ad09cbd27e930a7233dc06" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::length_severing_count</definition>
+        <argsstring></argsstring>
+        <name>length_severing_count</name>
+        <qualifiedname>Measurement::length_severing_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="28" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1add80b3c208188a68c10b1b55c396b7af" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::intersection_severing_count</definition>
+        <argsstring></argsstring>
+        <name>intersection_severing_count</name>
+        <qualifiedname>Measurement::intersection_severing_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="29" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1a18a8669c7d9d3542e92fda66f0792874" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Measurement::occupied_intersection_count</definition>
+        <argsstring></argsstring>
+        <name>occupied_intersection_count</name>
+        <qualifiedname>Measurement::occupied_intersection_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="30" column="9" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classMeasurement_1ad9fbdad53718f5a17c6e2363f5ece007" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Measurement::g_eff_adjust</definition>
+        <argsstring></argsstring>
+        <name>g_eff_adjust</name>
+        <qualifiedname>Measurement::g_eff_adjust</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="31" column="12" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>Measurement</label>
+        <link refid="classMeasurement"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>order</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>OrderParameters</label>
+        <link refid="structOrderParameters"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" line="7" column="1" bodyfile="/home/runner/work/corticalsim/corticalsim/include/measurement.hpp" bodystart="8" bodyend="32"/>
+    <listofallmembers>
+      <member refid="classMeasurement_1afa355ce651e2d56e384e2fbfbf7ae3b3" prot="public" virt="non-virtual"><scope>Measurement</scope><name>average_length</name></member>
+      <member refid="classMeasurement_1a6d8ba76e478357bd70d003f11455f197" prot="public" virt="non-virtual"><scope>Measurement</scope><name>crossover_count</name></member>
+      <member refid="classMeasurement_1ad9fbdad53718f5a17c6e2363f5ece007" prot="public" virt="non-virtual"><scope>Measurement</scope><name>g_eff_adjust</name></member>
+      <member refid="classMeasurement_1a55608b07bdd60c67cf50f8854e31f8a4" prot="public" virt="non-virtual"><scope>Measurement</scope><name>growing_number</name></member>
+      <member refid="classMeasurement_1aa6bb96691707b7b7cab4f960da5ed6ee" prot="public" virt="non-virtual"><scope>Measurement</scope><name>induced_catastrophe_count</name></member>
+      <member refid="classMeasurement_1add80b3c208188a68c10b1b55c396b7af" prot="public" virt="non-virtual"><scope>Measurement</scope><name>intersection_severing_count</name></member>
+      <member refid="classMeasurement_1a645b116d850ef86efd4069d06d724cf3" prot="public" virt="non-virtual"><scope>Measurement</scope><name>invalid_d_event_count</name></member>
+      <member refid="classMeasurement_1a95fbcd8d75bc21d92d8f8ba988f71f96" prot="public" virt="non-virtual"><scope>Measurement</scope><name>length_density</name></member>
+      <member refid="classMeasurement_1aa1dff34623ad09cbd27e930a7233dc06" prot="public" virt="non-virtual"><scope>Measurement</scope><name>length_severing_count</name></member>
+      <member refid="classMeasurement_1aafcd7c769d47b495ec1b3773c30f1cee" prot="public" virt="non-virtual"><scope>Measurement</scope><name>number_of_m_ts</name></member>
+      <member refid="classMeasurement_1a18a8669c7d9d3542e92fda66f0792874" prot="public" virt="non-virtual"><scope>Measurement</scope><name>occupied_intersection_count</name></member>
+      <member refid="classMeasurement_1a6b6745a50997e652e46b019e5bc67a83" prot="public" virt="non-virtual"><scope>Measurement</scope><name>optical_density</name></member>
+      <member refid="classMeasurement_1a9935d8eb3dfe370b3f2506dac0bf807b" prot="public" virt="non-virtual"><scope>Measurement</scope><name>order</name></member>
+      <member refid="classMeasurement_1a755fe2aae91bd6547c1095eda4530aa4" prot="public" virt="non-virtual"><scope>Measurement</scope><name>s_event_count</name></member>
+      <member refid="classMeasurement_1a1f587fe918ad9465923dab9525c48061" prot="public" virt="non-virtual"><scope>Measurement</scope><name>segments</name></member>
+      <member refid="classMeasurement_1a48a258cd173c429329fe8814170f6591" prot="public" virt="non-virtual"><scope>Measurement</scope><name>segments_per_mt</name></member>
+      <member refid="classMeasurement_1a58a5c56c3d582d7e929d5a06581e5db7" prot="public" virt="non-virtual"><scope>Measurement</scope><name>shrinking_number</name></member>
+      <member refid="classMeasurement_1afdb778561f18e42e74fed9b1494472e5" prot="public" virt="non-virtual"><scope>Measurement</scope><name>time</name></member>
+      <member refid="classMeasurement_1a15d4e5a8adfe1c2c722b7ff7d468f773" prot="public" virt="non-virtual"><scope>Measurement</scope><name>trajectories</name></member>
+      <member refid="classMeasurement_1adf7c6ac5eee4f16d562daf7276a9cdb1" prot="public" virt="non-virtual"><scope>Measurement</scope><name>valid_d_event_count</name></member>
+      <member refid="classMeasurement_1a5c1510c119ae962f0ac4f7feb70e24b8" prot="public" virt="non-virtual"><scope>Measurement</scope><name>zipper_count</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
