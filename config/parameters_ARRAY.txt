@@ -3,7 +3,6 @@
 #########################
 inputDir 	data
 outputDir 	data
-createSubdir 0
 ##################################
 ### changing parameters on fly ###
 ##################################

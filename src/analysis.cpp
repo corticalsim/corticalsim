@@ -42,31 +42,6 @@ void write_measurement_descriptors(std::ostream& o)
 void System::initialize_output()
 {
 
-    // if create sub-directory in enabled
-    if (p.create_subdir)
-    {
-        std::string identifier;
-        time_t time_raw;
-        struct tm* time_struct;
-        char time_name[100];
-
-        time(&time_raw);
-        time_struct = localtime(&time_raw);
-        strftime(time_name, 100, "%c", time_struct);
-
-        // create subdirectory with a time Tag, to isolate each data folder
-        p.output_dir += "/" + p.geometry + "/outputData" + std::string(time_name);
-        int i = std::filesystem::create_directories(p.output_dir.c_str());
-
-        // if the sub-directory path is invalid
-        if (i)
-        {
-            std::cerr << "ERROR: creating output directory " << p.output_dir << " ; " << strerror(i) << "\n";
-            exit(-1);
-        }
-    }
-
-
     open_file(p.output_data_path, "parameters.txt", parameter_file);
     open_file(p.output_data_path, "measurements.txt", measurement_file);
     open_file(p.output_data_path, "Draw_MT_segments.txt", movie_file);
