@@ -54,7 +54,6 @@ Parameters::Parameters(System* s):
     memory_limit(10000000),
     input_dir("."),
     output_dir("."),
-    create_subdir(1),
     new_parameter_read_interval(VERY_LARGE),
     new_parameter_file(""),
     movie_enabled(0),
@@ -108,7 +107,8 @@ bool Parameters::write_to_file()
     of << "inputDir\t" << input_dir << "\r\n";
     of << "outputDir\t" << output_dir << "\r\n";
     of << "newParameterReadInterval\t" << new_parameter_read_interval << "\r\n";
-    of << "createSubdir\t" << create_subdir << "\r\n";
+    // this is only kept for backward compatibility with the golden output
+    of << "createSubdir\t" << 0 << "\r\n";
     of << "newParameterFile\t" << new_parameter_file << "\r\n";
     of << "########## Dynamic parameters ##########\r\n";
     of << "kSev\t" << k_sev << "\r\n";
@@ -322,7 +322,6 @@ bool Parameters::read_from_file(const std::string& param_file_path, bool initial
 
             load_param(recognized, par_file, id, "outputDir", output_dir);
             load_param(recognized, par_file, id, "inputDir", input_dir);
-            load_param(recognized, par_file, id, "createSubdir", create_subdir);
             load_param(recognized, par_file, id, "newParameterReadInterval", new_parameter_read_interval);
             load_param(recognized, par_file, id, "newParameterFile", new_parameter_file);
             load_param(recognized, par_file, id, "zippering", zippering_enabled);
