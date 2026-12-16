@@ -115,7 +115,10 @@ void rigid_body_properties(std::vector<Vertices*>&,
                            Eigen::Vector3d&,
                            Eigen::Vector3d&);
 
-void view_graph(std::vector<Vertices*>&, std::vector<Triangle3D*>&, Eigen::Vector3d&, std::string);
+void view_graph(std::vector<Vertices*>&,
+                std::vector<Triangle3D*>&,
+                Eigen::Vector3d&,
+                const std::filesystem::path& output_dir);
 
 bool line_plane_intersect(Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d, Eigen::Vector3d&);
 

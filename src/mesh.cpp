@@ -201,7 +201,6 @@ void pickup_shape(Geometry* g)
     int vmax(0), trimax(0), spf(0), cur(0);
     std::string str;
 
-    std::string filename;
     double x(0), y(0), z(0), e_norm, e_ang(0.0);
 
     if (in_file == "cubeReal")
@@ -598,8 +597,8 @@ void pickup_shape(Geometry* g)
 
     // summary of the mesh properties
     std::fstream fp;
-    filename = g->system->p.output_data_path / std::filesystem::path{ "MeshInfo.txt" };
-    fp.open(filename.c_str(), std::ios::out);
+    std::filesystem::path filename = g->system->p.output_data_path / "MeshInfo.txt";
+    fp.open(filename, std::ios::out);
 
     fp << "CellIndex\t" << g->system->p.geom_param << std::endl;
     fp << "TriangleNumbers\t" << element_3d.size() << std::endl;
@@ -1527,42 +1526,33 @@ void image_3d_to_2d(std::vector<Region*>& regions,
 void view_graph(std::vector<Vertices*>& gvertex,
                 std::vector<Triangle3D*>& element_3d,
                 Eigen::Vector3d& centroid,
-                std::string output_dir)
+                const std::filesystem::path& output_dir)
 {
-    std::string filename1(output_dir + "/ViewMeshDefault.off");
-    std::string filename2(output_dir + "/ViewMeshFaceTag.dat");
-    std::string filename3(output_dir + "/ViewMeshEdgeTag.dat");
-    std::fstream fp1, fp2, fp3;
-
-    fp1.open(filename1.c_str(), std::ios::out);
-    fp2.open(filename2.c_str(), std::ios::out);
-    fp3.open(filename3.c_str(), std::ios::out);
+    std::fstream fp1{ output_dir / "ViewMeshDefault.off", std::ios::out };
+    std::fstream fp2{ output_dir / "ViewMeshFaceTag.dat", std::ios::out };
+    std::fstream fp3{ output_dir / "ViewMeshEdgeTag.dat", std::ios::out };
 
     fp1 << "OFF" << std::endl;
     fp1 << gvertex.size() << " " << element_3d.size() << " " << 0 << std::endl;
 
-    for (size_t i = 0; i < gvertex.size(); i++)
+    for (const auto& vertex : gvertex)
     {
-        fp1 << gvertex[i]->x + centroid(0, 0) << " " << gvertex[i]->y + centroid(1, 0) << " "
-            << gvertex[i]->z + centroid(2, 0) << std::endl;
+        fp1 << vertex->x + centroid(0, 0) << " " << vertex->y + centroid(1, 0) << " " << vertex->z + centroid(2, 0)
+            << '\n';
     }
 
-    for (size_t i = 0; i < element_3d.size(); i++)
+    for (const auto& element_3d : element_3d)
     {
         fp1 << 3 << " ";
-        for (size_t j = 0; j < 3; j++)
+        for (std::size_t j = 0; j < 3; j++)
         {
-            fp1 << element_3d[i]->vertex_ids[j] << " ";
+            fp1 << element_3d->vertex_ids[j] << " ";
         }
-        fp1 << std::endl;
+        fp1 << '\n';
 
-        fp2 << element_3d[i]->face_tag << " ";
-        fp3 << element_3d[i]->edge_tag << " ";
+        fp2 << element_3d->face_tag << " ";
+        fp3 << element_3d->edge_tag << " ";
     }
-
-    fp1.close();
-    fp2.close();
-    fp3.close();
 }
 
 bool line_plane_intersect(
