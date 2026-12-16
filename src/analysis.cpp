@@ -5,21 +5,18 @@
 #include "system.hpp"
 #include "linalg.hpp"
 
-namespace
+auto open_file(const std::filesystem::path& output_dir_path, std::string_view file_name, std::ofstream& file_handle)
 {
-    auto open_file(const std::filesystem::path& output_dir_path, std::string_view file_name, std::ofstream& file_handle)
-    {
-        std::filesystem::path file_path = output_dir_path / std::filesystem::path{ file_name };
+    std::filesystem::path file_path = output_dir_path / std::filesystem::path{ file_name };
 
-        file_handle.open(file_path.c_str());
-        if (!file_handle)
-        {
-            std::cout << "ERROR: cannot open file for output (" << file_name << ")\n";
-            std::cout << "Attempted path: " << file_path << '\n';
-            exit(1);
-        }
-    };
-} // namespace
+    file_handle.open(file_path.c_str());
+    if (!file_handle)
+    {
+        std::cout << "ERROR: cannot open file for output (" << file_name << ")\n";
+        std::cout << "Attempted path: " << file_path << '\n';
+        exit(1);
+    }
+};
 
 std::ostream& operator<<(std::ostream& o, const Measurement& m)
 {

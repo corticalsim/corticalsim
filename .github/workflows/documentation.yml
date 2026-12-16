@@ -25,6 +25,8 @@ jobs:
           workflow: coverage.yml
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        with:
+            python-version: '3.14'
       - name: Install dependencies
         run: |
           sudo apt install doxygen
@@ -33,9 +35,6 @@ jobs:
       - name: Configure meson build
         run: |
           meson setup build/debug . --buildtype debug
-      - name: Sphinx build
-        run: |
-          ninja -C build/debug sphinx-build
       - name: Download the latest clang-tidy findings artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,6 +43,9 @@ jobs:
           gh run download "$run_id" --dir build/debug/doc_build --name clang-tidy-log
           run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=coveragereport" --jq '[.artifacts[] | select(.expired == false)] | .[0].workflow_run.id')
           gh run download "$run_id" --dir build/debug/doc_build/coveragereport --name coveragereport
+      - name: Sphinx build
+        run: |
+          meson compile -C build/debug sphinx-build
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         if: ${{ github.event_name != 'pull_request' }}
