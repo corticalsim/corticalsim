@@ -1,6 +1,7 @@
 #ifndef PARAMETERS_HPP
 #define PARAMETERS_HPP
 
+#include <filesystem>
 #include <cstddef>
 #include <numbers>
 #include "types.hpp"
@@ -88,7 +89,7 @@ class Parameters
     std::string input_dir;
     std::string output_dir;
     std::string movie_dir;
-    int create_subdir;
+    std::filesystem::path output_data_path;
     double new_parameter_read_interval;
     std::string new_parameter_file;
     int movie_enabled;

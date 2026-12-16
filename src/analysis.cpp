@@ -66,13 +66,11 @@ void System::initialize_output()
         }
     }
 
-    std::filesystem::path output_dir_path = p.output_dir + "/" + p.geometry + "/outputData/";
-    std::filesystem::create_directories(output_dir_path);
 
-    open_file(output_dir_path, "parameters.txt", parameter_file);
-    open_file(output_dir_path, "measurements.txt", measurement_file);
-    open_file(output_dir_path, "Draw_MT_segments.txt", movie_file);
-    open_file(output_dir_path, "heatMapOrder.txt", heat_map_file);
+    open_file(p.output_data_path, "parameters.txt", parameter_file);
+    open_file(p.output_data_path, "measurements.txt", measurement_file);
+    open_file(p.output_data_path, "Draw_MT_segments.txt", movie_file);
+    open_file(p.output_data_path, "heatMapOrder.txt", heat_map_file);
 
     // write in measurement file
     write_measurement_descriptors(measurement_file);

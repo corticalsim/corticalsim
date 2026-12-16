@@ -3,7 +3,9 @@
 #include "system.hpp"
 #include "mt_tip.hpp"
 #include "parameters.hpp"
+
 #include <string_view>
+#include <filesystem>
 
 void System::collision_probabilities(double angle, double& pcat, double& pzip)
 {
@@ -310,6 +312,8 @@ System::System(std::string_view par_file):
 {
     /// read parameters
     p.initialize(par_file);
+
+    std::filesystem::create_directories(p.output_data_path);
 
     // initialize number of growing tips in different faces
     for (int d_tag = 0; d_tag <= p.face_number; d_tag++)

@@ -556,7 +556,7 @@ void pickup_shape(Geometry* g)
     }
 
     // visualize mesh in meshLab
-    view_graph(gvertex, view_triangle, centroid, g->system->p.output_dir + "/" + g->system->p.geometry + "/outputData");
+    view_graph(gvertex, view_triangle, centroid, g->system->p.output_data_path);
 
     double total_area(0.0);
     for (size_t eno = 0; eno < element_3d.size(); eno++)
@@ -598,7 +598,7 @@ void pickup_shape(Geometry* g)
 
     // summary of the mesh properties
     std::fstream fp;
-    filename = g->system->p.output_dir + "/" + g->system->p.geometry + "/outputData" + std::string("/MeshInfo.txt");
+    filename = g->system->p.output_data_path / std::filesystem::path{ "MeshInfo.txt" };
     fp.open(filename.c_str(), std::ios::out);
 
     fp << "CellIndex\t" << g->system->p.geom_param << std::endl;

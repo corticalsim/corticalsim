@@ -77,6 +77,9 @@ void Parameters::initialize(std::string_view param_file_path)
         std::cout << "Failed to load parameters from file [" << param_file_path << "]. Aborting\n";
         exit(-1);
     }
+
+    output_data_path = output_dir + "/" + geometry + "/outputData/";
+
     verify_parameters();
     calc_theory_parameters();
 
