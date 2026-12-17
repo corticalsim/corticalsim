@@ -1,8 +1,8 @@
-name: clang-tidy
+name: quality metrics
 
 on:
   push:
-    branches: [main, dev]
+    branches: main
   pull_request:
   workflow_dispatch:
 
@@ -14,14 +14,14 @@ permissions:
   contents: read
 
 env:
-  runner: ubuntu-small
+  runner: &runner ubuntu-slim
   compiler: llvm-22
   build_dir: build
   log_name: clang-tidy.log
 
 jobs:
   clang-tidy:
-    runs-on: ubuntu-latest
+    runs-on: *runner
     outputs:
       artifact-name: clang-tidy-findings
 
@@ -46,4 +46,33 @@ jobs:
           path: ${{ env.build_dir }}/${{ env.log_name }}
           retention-days: 90
           if-no-files-found: error
+
+  coverage:
+    runs-on: *runner
+    outputs:
+      artifact-name: coveragereport
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/reusable-setup
+        with:
+          runner: ${{ env.runner }}
+          compiler: ${{ env.compiler }}
+          meson-build-dir: ${{ env.build_dir }}
+          install-gcovr: true
+
+      - name: Run unit tests
+        run: meson test -C ${{ env.build_dir }} --print-errorlogs --suite unit
+
+      - name: Run Coverage
+        run: ninja -C ${{ env.build_dir }} coverage
+
+      - name: Upload coverage artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: coveragereport
+          path: ${{ env.build_dir }}/meson-logs/coveragereport
+          retention-days: 90
+          if-no-files-found: error
+
 

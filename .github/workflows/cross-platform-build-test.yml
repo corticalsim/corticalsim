@@ -1,9 +1,26 @@
 name: cross platform build/test
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
+  schedule:
+  - cron: "17 4 3 * *"
+    #       * * * * *
+    #       | | | | |
+    #       | | | | +-- Day of week (0-6, Sunday=0)
+    #       | | | +---- Month (1-12)
+    #       | | +------ Day of month (1-31)
+    #       | +-------- Hour (0-23, UTC)
+    #       +---------- Minute (0-59)
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full matrix"
+        type: boolean
+        default: false
+
+env:
+  build_dir: build
 
 jobs:
   build-and-test:
@@ -11,37 +28,41 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { runner: ubuntu-latest,  compiler: gcc, shell: bash }
-          - { runner: ubuntu-latest,  compiler: llvm, shell: bash }
-          - { runner: macos-latest,   compiler: apple-clang, shell: bash }
-          - { runner: macos-latest,   compiler: llvm, shell: bash }
-          - { runner: macos-latest,   compiler: gcc, shell: bash }
-          - { runner: windows-latest, compiler: msvc, shell: pwsh } # using bash on windows leads to confusions with the linkers. gcc's link.exe is first in PATH
-          - { runner: windows-latest, compiler: llvm, shell: bash }
-          - { runner: windows-latest, compiler: gcc, shell: bash }
+        include: >-
+                ${{ fromJSON(format('[{0}{1}]',
+                '{"runner": "ubuntu-latest",  "compiler": "gcc",      "shell": "bash"},
+                {"runner": "ubuntu-latest",  "compiler": "llvm",     "shell": "bash"}',
+                (github.event_name == 'schedule' || inputs.full) && ',
+                {"runner": "macos-latest",   "compiler": "apple-clang", "shell": "bash"},
+                {"runner": "macos-latest",   "compiler": "llvm",     "shell": "bash"},
+                {"runner": "macos-latest",   "compiler": "gcc",      "shell": "bash"},
+                {"runner": "windows-latest", "compiler": "msvc",        "shell": "pwsh"},
+                {"runner": "windows-latest", "compiler": "llvm",     "shell": "bash"},
+                {"runner": "windows-latest", "compiler": "gcc",      "shell": "bash"}'
+                || '')) }}
+
     runs-on: ${{ matrix.runner }}
     defaults:
       run:
         shell: ${{ matrix.shell }}
     steps:
+
       - uses: actions/checkout@v6
       - uses: ./.github/workflows/reusable-setup
         with:
           runner: ${{ matrix.runner }}
           compiler: ${{ matrix.compiler }}
           shell: ${{ matrix.shell }}
-          # build-type: "debug" # default is release
-          # meson-options: "-Dwarning_level=3" # any meson option can be forwarded default is ""
+
       - name: Unit Tests
-        run: meson test -C build --print-errorlogs --suite unit
+        run: meson test -C ${{ env.build_dir }} --print-errorlogs --suite unit
       - name: e2e Tests
-        run: meson test -C build --print-errorlogs --suite e2e
+        run: meson test -C ${{ env.build_dir }} --print-errorlogs --suite e2e
 
       - name: Upload meson logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: meson-logs-${{ matrix.runner }}-${{ matrix.compiler }}
-          path: build/meson-logs/
+          path: ${{ env.build_dir }}/meson-logs/
 

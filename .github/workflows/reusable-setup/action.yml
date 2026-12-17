@@ -21,6 +21,9 @@ inputs:
     description: "Extra arguments passed to 'meson setup', e.g. '-Dtests=true'"
     type: string
     default: ""
+  install-gcovr:
+    type: boolean
+    default: false
   shell:
     type: string
     default: "bash"
@@ -47,6 +50,11 @@ runs:
       run: |
         python -m pip install --upgrade pip
         python -m pip install meson
+    - name: Install gcovr
+      if: ${{ inputs.install-gcovr }}
+      shell: ${{ inputs.shell }}
+      run: |
+        python -m pip install gcovr
 
     - name: Check Versions
       shell: ${{ inputs.shell }}
