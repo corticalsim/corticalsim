@@ -2,7 +2,7 @@ name: clang-tidy
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -13,41 +13,37 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  runner: ubuntu-small
+  compiler: llvm-22
+  build_dir: build
+  log_name: clang-tidy.log
+
 jobs:
   clang-tidy:
     runs-on: ubuntu-latest
     outputs:
       artifact-name: clang-tidy-findings
-      errors: ${{ steps.findings.outputs.errors }}
-      warnings: ${{ steps.findings.outputs.warnings }}
-      conclusion: ${{ steps.set-conclusion.outputs.conclusion }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6.0.2
-      - name: Set up Python
-        uses: actions/setup-python@v5
-      - name: Setup LLVM
-        uses: ZhongRuoyu/setup-llvm@v0.2.0
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/reusable-setup
         with:
-          llvm-version: 22
-      - name: Set up Meson Ninja, GCC and CMake
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y meson ninja-build gcc cmake
-
+          runner: ${{ env.runner }}
+          compiler: ${{ env.compiler }}
+          meson-build-dir: ${{ env.build_dir }}
+          shell: bash
       - name: Run clang-tidy target
         run: |
-          meson setup build/debug . --buildtype debug --reconfigure
-          meson compile -C build/debug tidy
-          echo $(date) >> build/debug/clang-tidy.log
-          echo "git-sha: ${{ github.sha }}" >> build/debug/clang-tidy.log
+          meson compile -C build tidy
+          echo $(date) >> ${{ env.build_dir }}/${{ env.log_name }}
+          echo "git-sha: ${{ github.sha }}" >> ${{ env.build_dir }}/${{ env.log_name }}
 
       - name: Upload clang-tidy artifacts
         uses: actions/upload-artifact@v7
         with:
           name: clang-tidy-log
-          path: build/debug/clang-tidy.log
+          path: ${{ env.build_dir }}/${{ env.log_name }}
           retention-days: 90
           if-no-files-found: error
 
