@@ -1,4 +1,4 @@
-name: Reusable setup and build action
+name: Reusable setup of the meson build system
 
 inputs:
   runner:
@@ -13,6 +13,10 @@ inputs:
     description: "Compiler for aminya/setup-cpp, e.g. gcc-14, llvm-18, msvc, apple-clang"
     type: string
     default: "release"
+  meson-build-dir:
+    description: "directory in which meson builds tj"
+    type: string
+    default: "build"
   meson-options:
     description: "Extra arguments passed to 'meson setup', e.g. '-Dtests=true'"
     type: string
@@ -57,9 +61,4 @@ runs:
       shell: ${{ inputs.shell }}
       # NOTE: the last command compiles as static on windows this is necessary because dynamic linking fails because MSVC and
       # clang on windows do not export any symbols
-      run: meson setup build --buildtype=${{ inputs.build-type }} ${{ inputs.meson-options }} ${{ runner.os == 'Windows' && '-Ddefault_library=static' || '' }}
-
-    - name: Build
-      shell: ${{ inputs.shell }}
-      run: meson compile -C build
-
+      run: meson setup ${{ inputs.meson-build-dir }} --buildtype=${{ inputs.build-type }} ${{ inputs.meson-options }} ${{ runner.os == 'Windows' && '-Ddefault_library=static' || '' }}
