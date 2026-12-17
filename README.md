@@ -23,6 +23,23 @@ For more information about CorticalSim and its use in various applications see t
 
 Currently, `corticalsim` depends on Eigen and Boost (although the latter is planned for removal as a dependency). These dependencies are managed automatically by [Meson](https://mesonbuild.com/index.html), which is also used to build the executables. You do need a fairly recent C++ compiler (GCC or Clang) supporting the C++20 standard. The following instructions outline the process of installing the core dependencies on different platforms, as well as compiling and installing `corticalsim` itself.
 
+## Supported platforms
+
+In order to guarantee cross-platform support, we run our tests on different combinations of operating systems and
+compilers.
+
+|                 | gcc | llvm-clang | apple-clang | MSVC |
+|:--              | --  | --         | --          | --   |
+| Linux (ubuntu)  | ✅  |  ✅        |  ❌         | ❌   |
+| MacOs (M1)      | ✅  |  ✅        |  ✅         | ❌   |
+| Windows         | ✅  |  ✅*       |  ❌         | ✅*  |
+
+(*) on windows gcc compiles without issues, however MSVC and clang fail during dynamic linking. So currently only
+statically linked libraries work. Static linking can be specified during meson setup step:
+```
+run: meson setup build --buildtype=<build-type> -Ddefault_library=static
+```
+More details on compiling with meson follow later.
 ### Linux
 
 The dependencies are handled by Meson, so the only packages that you need to install manually are GCC, Meson, Ninja and CMake.
@@ -64,25 +81,7 @@ git clone https://github.com/corticalsim/corticalsim
 cd corticalsim
 ```
 
-### Build script
-
-You can use the build script located under the `scripts` directory:
-
-```shell
-./scripts/build.sh
-```
-
-The script will create a build directory for the default build type (`release`). The script supports the following arguments:
-
-
-| Option                    | Description                                                                                                                                                         | Default                   |
-| :------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `--reconfigure`           | Reconfigure the build directory. This option is passed on to `meson setup`.                                                                                         | -                         |
-| `--clean`                 | Clean the build directory before compiling. This option is passed on to `meson compile`.                                                                            | -                         |
-| `--buildtype <BUILDTYPE>` | Specify the build type to use. Valid options are `plain`, `debug`, `debugoptimized` and `release`.                                                                  | `release`                 |
-| `--builddir <DIRECTORY>`  | Specify a custom build directory. Please note that in any case the _actual_ build directory will be `<DIRECTORY>/<BUILDTYPE>` (see the `--buildtype` option above). | `<repository root>/build` |
-
-### Manual build
+### Meson build system
 
 Alternatively, you can run all the setup and compilation steps manually by following the steps below:
 
@@ -152,3 +151,26 @@ corticalSim vBC.2018
 Total running time: 3 seconds.
 stochastic events: 1784, deterministic events: 56882.
 ```
+
+
+### Build script
+
+> [!NOTE]
+> This build only works in POSIX complaint shells.
+
+You can use the build script located under the `scripts` directory:
+
+```shell
+./scripts/build.sh
+```
+
+The script will create a build directory for the default build type (`release`). The script supports the following arguments:
+
+
+| Option                    | Description                                                                                                                                                         | Default                   |
+| :------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `--reconfigure`           | Reconfigure the build directory. This option is passed on to `meson setup`.                                                                                         | -                         |
+| `--clean`                 | Clean the build directory before compiling. This option is passed on to `meson compile`.                                                                            | -                         |
+| `--buildtype <BUILDTYPE>` | Specify the build type to use. Valid options are `plain`, `debug`, `debugoptimized` and `release`.                                                                  | `release`                 |
+| `--builddir <DIRECTORY>`  | Specify a custom build directory. Please note that in any case the _actual_ build directory will be `<DIRECTORY>/<BUILDTYPE>` (see the `--buildtype` option above). | `<repository root>/build` |
+
