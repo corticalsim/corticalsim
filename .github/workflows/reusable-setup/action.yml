@@ -1,0 +1,72 @@
+name: Reusable setup of the meson build system
+
+inputs:
+  runner:
+    description: "Runner label, e.g. ubuntu-latest, macos-latest, windows-latest"
+    required: true
+    type: string
+  compiler:
+    description: "Compiler for aminya/setup-cpp, e.g. gcc-14, llvm-18, msvc, apple-clang"
+    required: true
+    type: string
+  build-type:
+    description: "Compiler for aminya/setup-cpp, e.g. gcc-14, llvm-18, msvc, apple-clang"
+    type: string
+    default: "release"
+  meson-build-dir:
+    description: "directory in which meson builds tj"
+    type: string
+    default: "build"
+  meson-options:
+    description: "Extra arguments passed to 'meson setup', e.g. '-Dtests=true'"
+    type: string
+    default: ""
+  install-gcovr:
+    type: boolean
+    default: false
+  shell:
+    type: string
+    default: "bash"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v6
+
+    - name: Install compiler
+      uses: aminya/setup-cpp@v1
+      with:
+        compiler: ${{ inputs.compiler }}
+        vcvarsall: ${{ contains(inputs.compiler, 'msvc') }}
+        cmake: true
+        ninja: true
+
+    - uses: actions/checkout@v6.0.2
+      with:
+        python-version: "3.14"
+
+    - name: Install meson
+      shell: ${{ inputs.shell }}
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install meson
+    - name: Install gcovr
+      if: ${{ inputs.install-gcovr }}
+      shell: ${{ inputs.shell }}
+      run: |
+        python -m pip install gcovr
+
+    - name: Check Versions
+      shell: ${{ inputs.shell }}
+      run: |
+        python --version
+        meson --version
+        ninja --version
+        cmake --version
+        echo "CC=${CC:-<unset>} CXX=${CXX:-<unset>}"
+
+    - name: Configure
+      shell: ${{ inputs.shell }}
+      # NOTE: the last command compiles as static on windows this is necessary because dynamic linking fails because MSVC and
+      # clang on windows do not export any symbols
+      run: meson setup ${{ inputs.meson-build-dir }} --buildtype=${{ inputs.build-type }} ${{ inputs.meson-options }} ${{ runner.os == 'Windows' && '-Ddefault_library=static' || '' }}

@@ -302,8 +302,11 @@ System::System(std::string_view par_file):
     count_segments(0),
     count_trajectories(0),
     count_intersections(0),
-    time_queue(this, &System::identity, &System::identity),
-    v_plus_queue(this, &System::v_plus_to_time, &System::time_to_v_plus),
+    time_queue(&System::identity, &System::identity),
+    // WARN : the lifetime of the queue is bound to the lifetime of the system, because of this the `this` pointers will
+    // never dangle, unlsess the deterministic_queue leaks it.
+    v_plus_queue([this](double t) { return this->v_plus_to_time(t); },
+                 [this](double t) { return this->time_to_v_plus(t); }),
     next_status_event_time(0),
     next_snapshot_event_time(0),
     event_descriptor_id(0),
@@ -475,7 +478,7 @@ int System::estimate_memory_footprint()
     total += count_segments * (sizeof(Segment) + sizeof(Segment*));
     total += count_trajectories * (sizeof(Trajectory));
     total += count_intersections * (2 * (sizeof(std::pair<double, Intersection>) + 3 * sizeof(void*)));
-    total += (time_queue.queue.size() + v_plus_queue.queue.size()) * (sizeof(DeterministicEvent) + 2 * sizeof(void*));
+    total += (time_queue.size() + v_plus_queue.size()) * (sizeof(DeterministicEvent) + 2 * sizeof(void*));
     total += measurement_history.size() * sizeof(Measurement);
 
     return total;
@@ -568,8 +571,8 @@ void System::flush_and_reload(bool refresh_parameter_event)
     system_time_offset += time_offset;
 
     system_time = 0;
-    time_queue.flush();
-    v_plus_queue.flush();
+    time_queue.flush(this->current_time_tag);
+    v_plus_queue.flush(this->current_time_tag);
     event_descriptor_map.clear();
     event_id = 0;
     event_descriptor_id = 0;
@@ -716,7 +719,7 @@ double lambert_w(double x)
 double System::v_plus_to_time(double dist)
 {
     // for infinite pool (implimented as identity function)
-    if (p.restricted_pool == 0)
+    if (not p.restricted_pool)
     {
         return dist;
     }
@@ -768,7 +771,7 @@ double System::v_plus_to_time(double dist)
 double System::time_to_v_plus(double time)
 {
     // for infinite pool (implimented as identity function)
-    if (p.restricted_pool == 0)
+    if (not p.restricted_pool)
     {
         return time;
     }
@@ -797,8 +800,8 @@ void System::advance_time(double new_time)
 #endif
 
     // make a jump in time step (taking advantage of using event-driven algorithm)
-    time_queue.advance_time(new_time);
-    v_plus_queue.advance_time(new_time);
+    time_queue.advance_time(system_time, new_time);
+    v_plus_queue.advance_time(system_time, new_time);
     system_time = new_time;
     total_length += time_queue.progression(current_time_tag)
                     * (p.v_min * shrinking_mts.size() - p.v_tm * (growing_mts.size() + shrinking_mts.size()))
@@ -874,12 +877,12 @@ void System::next_event()
     // maybe clean up a little
     if (!time_queue.empty())
     {
-        tq_value = time_queue.first_event_time();
+        tq_value = time_queue.first_event_time(system_time);
     }
 
     if (!v_plus_queue.empty())
     {
-        dq_value = v_plus_queue.first_event_time();
+        dq_value = v_plus_queue.first_event_time(system_time);
     }
 
     if ((next_stochastic_event_time < tq_value) && (next_stochastic_event_time < dq_value))
@@ -1432,8 +1435,7 @@ void System::handle_nucleation_event()
 {
     // if there is a finite tubulin pool and vPlus is essentially the same as vTM : leading to moving microtubules with
     // zero length, causing ordering problems on collisions
-    if ((p.restricted_pool != 0)
-        && (p.v_tm / (p.v_plus * (1. - total_length / (p.pool_density * geometry->area))) > 0.9999))
+    if (p.restricted_pool && (p.v_tm / (p.v_plus * (1. - total_length / (p.pool_density * geometry->area))) > 0.9999))
     {
         return;
     }
@@ -1479,7 +1481,7 @@ void System::determine_stochastic_event()
     double log_random(0.0);
     double temp(0.0);
 
-    if ((growing_mts.size() == 0) || (p.restricted_pool == 0))
+    if ((growing_mts.size() == 0) || (not p.restricted_pool))
     {
         double const_rate(0.0);
         double slope_rate(0.0);

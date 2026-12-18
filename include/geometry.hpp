@@ -74,10 +74,10 @@ class TriMeshGeometry: public Geometry
   public:
 
     TriMeshGeometry(System*);
-    TrajectoryVector extend_trajectory(Trajectory*, Direction);
-    void get_order_parameters(OrderParameters&);
-    void output_snapshot(std::ostream&);
-    void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&);
+    TrajectoryVector extend_trajectory(Trajectory*, Direction) override;
+    void get_order_parameters(OrderParameters&) override;
+    void output_snapshot(std::ostream&) override;
+    void output_order_heat_map(std::ostream&, std::vector<double>&, std::vector<Eigen::Vector3d>&) override;
 };
 
 #endif // GEOMETRY_HPP

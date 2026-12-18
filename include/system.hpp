@@ -68,7 +68,7 @@ class System
     // queue object for vPlus-defined events (regulated by tubulin pool size)
     DeterministicQueue v_plus_queue;
 
-    double identity(double i) { return i; }
+    static double identity(double i) { return i; }
 
     // distance to time conversion for growing tips
     double v_plus_to_time(double);

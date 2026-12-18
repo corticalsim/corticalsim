@@ -9,48 +9,52 @@ on:
 permissions:
   contents: write
 
+env:
+  runner: &runner ubuntu-slim
+  compiler: llvm-22
+  build_type: debug
+  build_dir: build
+  log_name: clang-tidy.log
+  docs_build_dir: doc_build
+
 jobs:
   documentation:
-    runs-on: ubuntu-latest
+    runs-on: *runner
     steps:
-      - name: Wait for clang-tidy to finish
+      - name: Wait for the quality-metrics job to finish and produce it's artifacts
         if: ${{ github.event_name == 'pull_request' }}
         uses: ArcticLampyrid/action-wait-for-workflow@v1
         with:
-          workflow: clang-tidy.yml
-      - name: Wait for coverage to finish
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: ArcticLampyrid/action-wait-for-workflow@v1
+          workflow: quality-metrics.yml
+      - uses: actions/checkout@v6
+      - uses: ./.github/workflows/reusable-setup
         with:
-          workflow: coverage.yml
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-            python-version: '3.14'
-      - name: Install dependencies
+          runner: ${{ env.runner }}
+          compiler: ${{ env.compiler }}
+          meson-build-dir: ${{ env.build_dir }}
+          build-type: ${{ env.build_type }}
+
+      - name: install docs build dependencies (this step assumes that the reusable-setup will install python)
         run: |
           sudo apt install doxygen
           pip install -r doc/requirements.txt
-          sudo apt-get install -y meson ninja-build
-      - name: Configure meson build
-        run: |
-          meson setup build/debug . --buildtype debug
+          meson setup ${{ env.build_dir }} --buildtype=${{ env.build_type }} --reconfigure --wipe
       - name: Download the latest clang-tidy findings artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=clang-tidy-log" --jq '[.artifacts[] | select(.expired == false)] | .[0].workflow_run.id')
-          gh run download "$run_id" --dir build/debug/doc_build --name clang-tidy-log
+          gh run download "$run_id" --dir ${{ env.build_dir }}/${{ env.docs_build_dir }} --name clang-tidy-log
           run_id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=coveragereport" --jq '[.artifacts[] | select(.expired == false)] | .[0].workflow_run.id')
-          gh run download "$run_id" --dir build/debug/doc_build/coveragereport --name coveragereport
+          gh run download "$run_id" --dir ${{ env.build_dir }}/${{ env.docs_build_dir }}/coveragereport --name coveragereport
       - name: Sphinx build
         run: |
-          meson compile -C build/debug sphinx-build
+          meson compile -C ${{ env.build_dir }} sphinx-build
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         if: ${{ github.event_name != 'pull_request' }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: build/debug/doc_build/
+          publish_dir: ${{ env.build_dir }}/${{ env.docs_build_dir }}
           force_orphan: true
