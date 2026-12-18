@@ -719,7 +719,7 @@ double lambert_w(double x)
 double System::v_plus_to_time(double dist)
 {
     // for infinite pool (implimented as identity function)
-    if (p.restricted_pool == 0)
+    if (not p.restricted_pool)
     {
         return dist;
     }
@@ -771,7 +771,7 @@ double System::v_plus_to_time(double dist)
 double System::time_to_v_plus(double time)
 {
     // for infinite pool (implimented as identity function)
-    if (p.restricted_pool == 0)
+    if (not p.restricted_pool)
     {
         return time;
     }
@@ -1435,8 +1435,7 @@ void System::handle_nucleation_event()
 {
     // if there is a finite tubulin pool and vPlus is essentially the same as vTM : leading to moving microtubules with
     // zero length, causing ordering problems on collisions
-    if ((p.restricted_pool != 0)
-        && (p.v_tm / (p.v_plus * (1. - total_length / (p.pool_density * geometry->area))) > 0.9999))
+    if (p.restricted_pool && (p.v_tm / (p.v_plus * (1. - total_length / (p.pool_density * geometry->area))) > 0.9999))
     {
         return;
     }
@@ -1482,7 +1481,7 @@ void System::determine_stochastic_event()
     double log_random(0.0);
     double temp(0.0);
 
-    if ((growing_mts.size() == 0) || (p.restricted_pool == 0))
+    if ((growing_mts.size() == 0) || (not p.restricted_pool))
     {
         double const_rate(0.0);
         double slope_rate(0.0);

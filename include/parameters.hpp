@@ -59,7 +59,7 @@ class Parameters
     int cross_severing_top;
     double cross_severing_start_angle;
     int ppb;
-    int restricted_pool;
+    bool restricted_pool;
     int edge_catastrophe_enabled;
     int edge_catastrophe_smooth;
     double p_cat_special_edge_max;

@@ -28,7 +28,7 @@ Parameters::Parameters(System* s):
     cross_severing_top(1),
     cross_severing_start_angle(0),
     ppb(0),
-    restricted_pool(0),
+    restricted_pool(false),
     edge_catastrophe_enabled(0),
     edge_catastrophe_smooth(0),
     p_cat_special_edge_max(0.0),
