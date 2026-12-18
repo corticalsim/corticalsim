@@ -10,7 +10,7 @@
 // numeric parameters
 // const double PI = 3.141592653589793;
 const double PI = std::numbers::pi_v<double>;
-const double ZERO_CUTOFF = 1000000 * std::numeric_limits<double>::epsilon(); // approx 10E-10;//
+const double ZERO_CUTOFF = 1e6 * std::numeric_limits<double>::epsilon(); // approx 10E-10;//
 const double VERY_LARGE = 10E100;
 const int MAXBINOM = 100;
 

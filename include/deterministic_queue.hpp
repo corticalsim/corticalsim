@@ -13,9 +13,6 @@ class DeterministicQueue
 
   public:
 
-    /// pointer to containing system
-    System* const system;
-
     /// special constructors and asignement operators are explecetely deleted,
     /// since they were implied by the constant member variable.
     DeterministicQueue(const DeterministicQueue&) = default;
@@ -23,12 +20,12 @@ class DeterministicQueue
     DeterministicQueue& operator=(const DeterministicQueue&) = delete;
     DeterministicQueue& operator=(DeterministicQueue&&) = delete;
 
-    DeterministicQueue(System*, double (System::*dt_func)(double), double (System::*td_func)(double));
+    DeterministicQueue(double (System::*dt_func)(double), double (System::*td_func)(double));
 
-    double current_pos() { return current_base; }
+    [[nodiscard]] double current_pos() const { return current_base; }
 
     /// \brief advances the parameters to the current system time
-    void advance_time(double);
+    void advance_time(System* system, double t);
     /// \brief  store 'currentBase' in the cache at a given tag position
     /// \param tag position in the cache
     void store_time(int tag);
@@ -37,19 +34,19 @@ class DeterministicQueue
 
     /// \brief returns the progress of 'currentBase' relative to a given time tag
     /// \return the system time of the first scheduled event
-    double first_event_time();
+    double first_event_time(System* system);
     /// \brief returns and removes the first scheduled event
     DeterministicEvent pop();
 
     /// \brief checks whether the queue is empty
-    bool empty();
+    [[nodiscard]] bool empty() const { return queue.empty(); }
 
     /// \brief empties the queue and resets currentBase
-    void flush();
+    void flush(int current_time_tag);
     /// \brief pushes a global event onto the queue at a certain distance
     void push_global(double timedist, GlobalEventType type);
     /// \brief pushes a deterministic (MT) event onto the queue at a certain distance
-    EventTrackingTag push_deterministic(double timedist, EventDescriptor::Index idx);
+    EventTrackingTag push_deterministic(double timedist, EventDescriptor::Index idx, EventTrackingTag event_tag);
 
     /// \brief returns the size of the underlaying queue
     [[nodiscard]] std::size_t size() const { return queue.size(); }

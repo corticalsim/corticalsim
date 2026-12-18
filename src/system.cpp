@@ -302,8 +302,8 @@ System::System(std::string_view par_file):
     count_segments(0),
     count_trajectories(0),
     count_intersections(0),
-    time_queue(this, &System::identity, &System::identity),
-    v_plus_queue(this, &System::v_plus_to_time, &System::time_to_v_plus),
+    time_queue(&System::identity, &System::identity),
+    v_plus_queue(&System::v_plus_to_time, &System::time_to_v_plus),
     next_status_event_time(0),
     next_snapshot_event_time(0),
     event_descriptor_id(0),
@@ -568,8 +568,8 @@ void System::flush_and_reload(bool refresh_parameter_event)
     system_time_offset += time_offset;
 
     system_time = 0;
-    time_queue.flush();
-    v_plus_queue.flush();
+    time_queue.flush(this->current_time_tag);
+    v_plus_queue.flush(this->current_time_tag);
     event_descriptor_map.clear();
     event_id = 0;
     event_descriptor_id = 0;
@@ -797,8 +797,8 @@ void System::advance_time(double new_time)
 #endif
 
     // make a jump in time step (taking advantage of using event-driven algorithm)
-    time_queue.advance_time(new_time);
-    v_plus_queue.advance_time(new_time);
+    time_queue.advance_time(this, new_time);
+    v_plus_queue.advance_time(this, new_time);
     system_time = new_time;
     total_length += time_queue.progression(current_time_tag)
                     * (p.v_min * shrinking_mts.size() - p.v_tm * (growing_mts.size() + shrinking_mts.size()))
@@ -874,12 +874,12 @@ void System::next_event()
     // maybe clean up a little
     if (!time_queue.empty())
     {
-        tq_value = time_queue.first_event_time();
+        tq_value = time_queue.first_event_time(this);
     }
 
     if (!v_plus_queue.empty())
     {
-        dq_value = v_plus_queue.first_event_time();
+        dq_value = v_plus_queue.first_event_time(this);
     }
 
     if ((next_stochastic_event_time < tq_value) && (next_stochastic_event_time < dq_value))

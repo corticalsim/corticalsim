@@ -10,14 +10,13 @@ EventDescriptor::EventDescriptor(Microtubule* m, DeterministicQueue* q, double v
     queue(q)
 {
     // after creation, register the object as a valid event descriptor
-    index = q->system->register_event_descriptor(this);
+    index = m->system->register_event_descriptor(this);
 
     if (std::abs(velocity) > ZERO_CUTOFF)
     {
         distance_scale_factor = 1.0 / velocity;
         return;
     }
-    // ToDo (george): what is this code doing? there are redundandt if statements here
     if (velocity == 0.0)
     {
         distance_scale_factor = -VERY_LARGE;
@@ -66,10 +65,9 @@ void EventDescriptor::push_on_queue(double dist, DeterministicEventType t)
 #endif
 
     type = t;
-
     // store deterministic event into the queue
-    tag = queue->push_deterministic(queue->current_pos() + dist * distance_scale_factor, index);
-    return;
+    tag = queue->push_deterministic(
+    queue->current_pos() + dist * distance_scale_factor, index, mt->system->get_event_tag());
 }
 
 void EventDescriptor::clear()
@@ -77,5 +75,4 @@ void EventDescriptor::clear()
     // clear event descriptor
     tag = -1;
     type = DeterministicEventType::NONE;
-    return;
 }
