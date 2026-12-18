@@ -13,12 +13,6 @@ class DeterministicQueue
 
   public:
 
-    /// special constructors and asignement operators are explecetely deleted,
-    /// since they were implied by the constant member variable.
-    DeterministicQueue(const DeterministicQueue&) = default;
-    DeterministicQueue(DeterministicQueue&&) = delete;
-    DeterministicQueue& operator=(const DeterministicQueue&) = delete;
-    DeterministicQueue& operator=(DeterministicQueue&&) = delete;
 
     DeterministicQueue(double (System::*dt_func)(double), double (System::*td_func)(double));
 
