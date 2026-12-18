@@ -1,6 +1,7 @@
 lib_sources = files(
     'analysis.cpp',
     'deterministic_queue.cpp',
+    'event.cpp',
     'geometry.cpp',
     'linalg.cpp',
     'mesh.cpp',
