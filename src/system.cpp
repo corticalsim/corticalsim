@@ -475,7 +475,7 @@ int System::estimate_memory_footprint()
     total += count_segments * (sizeof(Segment) + sizeof(Segment*));
     total += count_trajectories * (sizeof(Trajectory));
     total += count_intersections * (2 * (sizeof(std::pair<double, Intersection>) + 3 * sizeof(void*)));
-    total += (time_queue.queue.size() + v_plus_queue.queue.size()) * (sizeof(DeterministicEvent) + 2 * sizeof(void*));
+    total += (time_queue.size() + v_plus_queue.size()) * (sizeof(DeterministicEvent) + 2 * sizeof(void*));
     total += measurement_history.size() * sizeof(Measurement);
 
     return total;

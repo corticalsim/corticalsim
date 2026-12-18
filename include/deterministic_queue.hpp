@@ -51,9 +51,11 @@ class DeterministicQueue
     /// \brief pushes a deterministic (MT) event onto the queue at a certain distance
     EventTrackingTag push_deterministic(double timedist, EventDescriptor::Index idx);
 
+    /// \brief returns the size of the underlaying queue
+    [[nodiscard]] std::size_t size() const { return queue.size(); }
+
   private:
 
-    friend class System;
     /// the queue itself
     std::priority_queue<DeterministicEvent> queue;
     /// the current 'distance'
