@@ -5,6 +5,7 @@
 #include "event.hpp"
 #include "parameters.hpp"
 #include <array>
+#include <functional>
 
 /// \class DeterministicQueue
 /// \brief 'Smart' queue object that contains logic to transform to and from the system time.
@@ -13,13 +14,12 @@ class DeterministicQueue
 
   public:
 
-
-    DeterministicQueue(double (System::*dt_func)(double), double (System::*td_func)(double));
+    DeterministicQueue(const std::function<double(double)>& dt_func, const std::function<double(double)>& td_func);
 
     [[nodiscard]] double current_pos() const { return current_base; }
 
     /// \brief advances the parameters to the current system time
-    void advance_time(System* system, double t);
+    void advance_time(double system_time, double t);
     /// \brief  store 'currentBase' in the cache at a given tag position
     /// \param tag position in the cache
     void store_time(int tag);
@@ -28,7 +28,7 @@ class DeterministicQueue
 
     /// \brief returns the progress of 'currentBase' relative to a given time tag
     /// \return the system time of the first scheduled event
-    double first_event_time(System* system);
+    double first_event_time(double system_time);
     /// \brief returns and removes the first scheduled event
     DeterministicEvent pop();
 
@@ -53,10 +53,10 @@ class DeterministicQueue
     double current_base;
 
     /// cache of previous 'distance' values
-    std::array<double, POSITION_CACHE_SIZE> value_cache;
-    double (System::* const distance_time_conversion_function)(double);
+    std::array<double, POSITION_CACHE_SIZE> value_cache{};
+    std::function<double(double)> distance_time_conversion_function;
     /// pointer to a function that converts a distance to a time
-    double (System::* const time_distance_conversion_function)(double);
+    std::function<double(double)> time_distance_conversion_function;
     /// pointer to a function that converts a time to a distance
 };
 

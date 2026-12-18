@@ -1,17 +1,18 @@
 #include "deterministic_queue.hpp"
-#include "system.hpp"
 #include "types.hpp"
 
-DeterministicQueue::DeterministicQueue(double (System::*dt_func)(double), double (System::*td_func)(double)):
+DeterministicQueue::DeterministicQueue(const std::function<double(double)>& dt_func,
+                                       const std::function<double(double)>& td_func):
+
     current_base(0),
-    distance_time_conversion_function(dt_func),
-    time_distance_conversion_function(td_func)
+    distance_time_conversion_function{ dt_func },
+    time_distance_conversion_function{ td_func }
 {
-    // do not use the system pointer here, as it has not been initialized
-    value_cache[0] = 0;
+
+    std::ranges::fill(value_cache, 0.0);
 }
 
-double DeterministicQueue::first_event_time(System* system)
+double DeterministicQueue::first_event_time(double system_time)
 {
     DeterministicEvent event = queue.top();
 
@@ -25,8 +26,7 @@ double DeterministicQueue::first_event_time(System* system)
 #endif
 
 #ifdef DBG_ACID_TEST
-    double diff = (system->*timeDistanceConversionFunction)(
-                  (system->*distanceTimeConversionFunction)(event.eventTimeDist - currentBase))
+    double diff = timeDistanceConversionFunction(distanceTimeConversionFunction(event.eventTimeDist - currentBase))
                   - (event.eventTimeDist - currentBase);
     if (std::abs(diff) > 10 * ZERO_CUTOFF)
     {
@@ -34,7 +34,7 @@ double DeterministicQueue::first_event_time(System* system)
     }
 #endif
 
-    return system->system_time + (system->*distance_time_conversion_function)(event.event_time_dist - current_base);
+    return system_time + distance_time_conversion_function(event.event_time_dist - current_base);
 }
 
 void DeterministicQueue::flush(int current_time_tag)
@@ -46,7 +46,7 @@ void DeterministicQueue::flush(int current_time_tag)
     }
 
     current_base = 0;
-    value_cache[current_time_tag] = 0;
+    value_cache.at(current_time_tag) = 0;
 }
 
 DeterministicEvent DeterministicQueue::pop()
@@ -58,10 +58,10 @@ DeterministicEvent DeterministicQueue::pop()
     return event;
 }
 
-void DeterministicQueue::advance_time(System* system, double t)
+void DeterministicQueue::advance_time(double system_time, double t)
 {
-    // get advanced in time
-    current_base += (system->*time_distance_conversion_function)(t - system->system_time);
+
+    current_base += time_distance_conversion_function(t - system_time);
 }
 
 void DeterministicQueue::store_time(int tag) { value_cache[tag] = current_base; }
